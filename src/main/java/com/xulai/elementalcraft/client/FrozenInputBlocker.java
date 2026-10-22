@@ -3,6 +3,7 @@ package com.xulai.elementalcraft.client;
 import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.potion.ModMobEffects;
 import com.xulai.elementalcraft.util.MobEffectLookup;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -11,7 +12,6 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Set;
 
@@ -27,10 +27,10 @@ public class FrozenInputBlocker {
             "key.chat", "key.command");
 
     private static boolean isAllowedKey(int keyCode) {
-        return keyCode == GLFW.GLFW_KEY_ESCAPE
-            || keyCode == GLFW.GLFW_KEY_F2
-            || keyCode == GLFW.GLFW_KEY_F3
-            || keyCode == GLFW.GLFW_KEY_F5;
+        return keyCode == InputConstants.KEY_ESCAPE
+            || keyCode == InputConstants.KEY_F2
+            || keyCode == InputConstants.KEY_F3
+            || keyCode == InputConstants.KEY_F5;
     }
 
     private static boolean isAllowedKeyName(String name) {

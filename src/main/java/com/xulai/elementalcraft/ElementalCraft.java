@@ -38,7 +38,7 @@ public class ElementalCraft {
     public ElementalCraft(IEventBus modEventBus, ModContainer modContainer) {
         migrateConfigFiles();
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, ElementalConfig.SPEC, "Elemental_Reactions/elemental-common.toml");
+        modContainer.registerConfig(ModConfig.Type.LOCAL, ElementalConfig.SPEC, "Elemental_Reactions/elemental-common.toml");
         ForcedItemConfig.register(modContainer, "Elemental_Reactions/elemental-forced-items.toml");
         ElementalFireNatureReactionsConfig.register(modContainer, "Elemental_Reactions/elemental-fire-nature-reactions.toml");
         ElementalVisualConfig.register(modContainer, "Elemental_Reactions/elemental-visuals.toml");

@@ -153,7 +153,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 20 / 默认：20")
                 .defineInRange("thunder_strength_threshold", 20, 0, 10000);
 
-        BUILDER.comment(" ");
 
         STATIC_BASE_CHANCE = BUILDER
                 .comment("达到门槛后，攻击触发静电的基础概率。",
@@ -161,7 +160,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.3 (30%) / 默认：0.3（30%）")
                 .defineInRange("static_base_chance", 0.3, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_SCALING_STEP = BUILDER
                 .comment("静电概率成长的属性阶梯值（基于门槛之上计算）。例如门槛20、步长20时，雷霆强化达到40/60/80点都会触发概率提升。",
@@ -169,7 +167,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 20 / 默认：20")
                 .defineInRange("static_scaling_step", 20, 1, 10000);
 
-        BUILDER.comment(" ");
 
         STATIC_SCALING_CHANCE = BUILDER
                 .comment("每达到一个步长增加的额外概率。",
@@ -177,7 +174,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.1 (10%) / 默认：0.1（10%）")
                 .defineInRange("static_scaling_chance", 0.1, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_WETNESS_BONUS_CHANCE_PER_LEVEL = BUILDER
                 .comment("目标身上每层潮湿效果增加的额外概率。",
@@ -185,7 +181,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.05 (5% per level) / 默认：0.05（每级5%）")
                 .defineInRange("static_wetness_bonus_chance_per_level", 0.05, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_STACKING_BONUS_CHANCE = BUILDER
                 .comment("目标已存在静电效果时的额外叠加概率。",
@@ -193,7 +188,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.05 (5%) / 默认：0.05（5%）")
                 .defineInRange("static_stacking_bonus_chance", 0.05, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_THUNDERSTORM_BONUS_CHANCE = BUILDER
                 .comment("雷雨天气中静电效果的额外触发概率。仅在露天（能看到天空）时生效。",
@@ -201,7 +195,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.3 / 默认：0.3")
                 .defineInRange("static_thunderstorm_bonus_chance", 0.3, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_MAX_STACKS_PER_ATTACK = BUILDER
                 .comment("单次攻击最多可施加的静电层数。",
@@ -209,7 +202,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1 / 默认：1")
                 .defineInRange("static_max_stacks_per_attack", 1, 1, 100);
 
-        BUILDER.comment(" ");
 
         STATIC_MAX_TOTAL_STACKS = BUILDER
                 .comment("目标身上静电的最大总层数。达到上限后无法继续叠加。",
@@ -217,7 +209,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 5 / 默认：5")
                 .defineInRange("static_max_total_stacks", 5, 1, 1000);
 
-        BUILDER.comment(" ");
 
         STATIC_DURATION_PER_STACK_TICKS = BUILDER
                 .comment("每层静电的基础持续时间（以刻为单位）。20刻 = 1秒。",
@@ -238,7 +229,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 80 / 默认：80")
                 .defineInRange("static_resist_immunity_threshold", 80, 1, 10000);
 
-        BUILDER.comment(" ");
 
         STATIC_IMMUNITY_BLACKLIST = BUILDER
                 .comment("处于此黑名单中的实体完全免疫静电效果（无法被施加）。",
@@ -262,7 +252,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("static_damage_min", 1.0, 0.0, 10000.0);
 
-        BUILDER.comment(" ");
 
         STATIC_DAMAGE_MAX = BUILDER
                 .comment("每次伤害的最大值（以半心为单位，1.0 = 1心）。",
@@ -270,7 +259,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 5.0 / 默认：5.0")
                 .defineInRange("static_damage_max", 5.0, 0.0, 10000.0);
 
-        BUILDER.comment(" ");
 
         STATIC_DAMAGE_INTERVAL_TICKS = BUILDER
                 .comment("每次静电伤害触发的间隔时间（以刻为单位）。20刻 = 1秒。",
@@ -293,7 +281,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("static_damage_fire_multiplier", 1.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         STATIC_DAMAGE_NATURE_MULTIPLIER = BUILDER
                 .comment("自然属性生物受到静电伤害时的伤害倍率。0.5 = 50%伤害。",
@@ -301,7 +288,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("static_damage_nature_multiplier", 0.5, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         STATIC_DAMAGE_THUNDER_MULTIPLIER = BUILDER
                 .comment("雷霆属性生物受到静电伤害时的伤害倍率。",
@@ -309,7 +295,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("static_damage_thunder_multiplier", 1.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         STATIC_DAMAGE_FROST_MULTIPLIER = BUILDER
                 .comment("冰霜属性生物受到静电伤害时的伤害倍率。2.0 = 200%伤害。",
@@ -334,7 +319,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 3 / 默认：3")
                 .defineInRange("static_aura_threshold", 3, 0, 100);
 
-        BUILDER.comment(" ");
 
         STATIC_AURA_BASE_RANGE = BUILDER
                 .comment("每层静电对应的光环范围（以方块为单位）。总范围 = 层数 × 该值。",
@@ -342,7 +326,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("static_aura_base_range", 1.0, 0.1, 20.0);
 
-        BUILDER.comment(" ");
 
         STATIC_AURA_HEIGHT_CEILING = BUILDER
                 .comment("静电光环可影响生物的最大高度差（格）。超过此 Y 偏移量的目标免疫光环伤害和效果。",
@@ -367,7 +350,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.30 (30%) / 默认：0.30（30%）")
                 .defineInRange("base_chance", 0.30, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_SPORE_BLAST_PER_STATIC_STACK = BUILDER
                 .comment("目标每层静电增加的额外概率。",
@@ -375,7 +357,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.10 (10%) / 默认：0.10（10%）")
                 .defineInRange("per_static_stack", 0.10, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_SPORE_BLAST_PER_SPORE_STACK = BUILDER
                 .comment("目标每层孢子增加的额外概率。",
@@ -417,7 +398,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.50 (50%) / 默认：0.50（50%）")
                 .defineInRange("static_max_projectile_prot_cap", 0.50, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         STATIC_MAX_PROT_CAP = BUILDER
                 .comment("保护附魔对静电伤害的最大减免比例。",
@@ -435,7 +415,6 @@ public final class ElementalThunderFrostReactionsConfig {
                         "雷霆属性生物在低血量时受到伤害触发的反制机制：释放扩散雷暴，周期性劈击范围内所有实体并施加静电效果。",
                         "A counter-attack triggered when a Thunder entity takes damage at low health: releases an expanding thunder storm that periodically strikes all entities in range and applies Static Shock.")
                 .push("thunder_counter");
-        BUILDER.comment(" ");
 
         THUNDER_COUNTER_BLOOD_THRESHOLD = BUILDER
                 .comment("触发雷霆反制所需的血量阈值（百分比）。雷霆属性生物血量低于此比例时受伤才会触发。设为0则关闭雷霆反制。",
@@ -443,14 +422,12 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("blood_threshold", 0.5, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         THUNDER_COUNTER_STRENGTH_THRESHOLD = BUILDER
                 .comment("触发雷霆反制所需的最小雷霆属性强化点数。",
                          "Minimum Thunder points required to trigger Thunder Counter.",
                          "Default: 50 / 默认：50")
                 .defineInRange("strength_threshold", 50, 0, 10000);
-        BUILDER.comment(" ");
 
         THUNDER_COUNTER_HEALTH_RECOVERY_THRESHOLD = BUILDER
                 .comment("触发雷霆反制后，生命值需要恢复到多少比例才能再次触发。例如0.8表示生命值恢复到80%后才可再次触发。",
@@ -458,7 +435,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.8 / 默认：0.8")
                 .defineInRange("health_recovery_threshold", 0.8, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         COUNTER_LIGHTNING_DAMAGE = BUILDER
                 .comment("雷霆反制召唤的闪电造成的伤害。",
@@ -466,7 +442,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("lightning_damage", 2.0, 0.0, 100.0);
 
-        BUILDER.comment(" ");
 
         THUNDER_COUNTER_RADIUS = BUILDER
                 .comment("雷霆反制的范围半径（格）。",
@@ -474,7 +449,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 8.0 / 默认：8.0")
                 .defineInRange("radius", 8.0, 1.0, 32.0);
 
-        BUILDER.comment(" ");
 
         THUNDER_COUNTER_EXPANSION_SPEED = BUILDER
                 .comment("雷霆风暴圈的扩散速度（格/秒）。",
@@ -482,7 +456,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("expansion_speed", 2.0, 0.1, 20.0);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -501,7 +474,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 5 / 默认：5")
                 .defineInRange("paralysis_max_stacks", 5, 0, 1000);
 
-        BUILDER.comment(" ");
 
         PARALYSIS_DURATION_PER_STACK_TICKS = BUILDER
                 .comment("每层麻痹的基础持续时间（以刻为单位）。20刻 = 1秒。",
@@ -509,7 +481,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 40 (2 seconds) / 默认：40（2秒）")
                 .defineInRange("paralysis_duration_per_stack_ticks", 40, 1, 72000);
 
-        BUILDER.comment(" ");
 
         PARALYSIS_DAMAGE_PERCENTAGE = BUILDER
                 .comment("触发麻痹时，静电剩余伤害的百分比。0.5 = 50%。",
@@ -517,7 +488,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("paralysis_damage_percentage", 0.5, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         PARALYSIS_COOLDOWN_TICKS = BUILDER
                 .comment("目标在麻痹结束后，再次进入麻痹流程所需的冷却时间（刻）。\n" +
@@ -553,7 +523,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1 / 默认：1")
                 .defineInRange("static_steam_cloud_trigger_stacks", 1, 0, 1000);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -572,7 +541,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 3.0 / 默认：3.0")
                 .defineInRange("water_electrification_range_base", 3.0, 0.0, 50.0);
 
-        BUILDER.comment(" ");
 
         WATER_ELECTRIFICATION_RANGE_PER_STACK = BUILDER
                 .comment("源实体每层静电增加的范围，从第2层开始叠加。",
@@ -580,7 +548,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("water_electrification_range_per_stack", 1.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         WATER_ELECTRIFICATION_PARALYSIS_DURATION = BUILDER
                 .comment("感电水域对水中生物施加的麻痹持续时间（以刻为单位）。",
@@ -590,7 +557,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 100 (5 seconds) / 默认：100（5秒）")
                 .defineInRange("water_electrification_paralysis_duration", 100, 0, 200);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -614,7 +580,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 20 / 默认：20")
                 .defineInRange("frost_strength_threshold", 20.0, 0.0, 10000.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_BASE_CHANCE = BUILDER
                 .comment("达到门槛后，攻击触发霜冻的基础概率。",
@@ -622,7 +587,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.2 (20%) / 默认：0.2（20%）")
                 .defineInRange("frostbite_base_chance", 0.2, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_SCALING_STEP = BUILDER
                 .comment("霜冻概率成长的属性阶梯值（基于门槛之上计算）。例如门槛20、步长20时，冰霜强化达到40/60/80点都会触发概率提升。",
@@ -630,7 +594,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 20 / 默认：20")
                 .defineInRange("frostbite_scaling_step", 20.0, 1.0, 10000.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_SCALING_CHANCE = BUILDER
                 .comment("每达到一个步长增加的额外概率。",
@@ -638,7 +601,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.1 (10%) / 默认：0.1（10%）")
                 .defineInRange("frostbite_scaling_chance", 0.1, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_WETNESS_BONUS_CHANCE = BUILDER
                 .comment("目标身上每层潮湿效果增加的额外概率。",
@@ -646,7 +608,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.05 (5% per level) / 默认：0.05（每级5%）")
                 .defineInRange("frostbite_wetness_bonus_chance", 0.05, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_STACKING_BONUS_CHANCE = BUILDER
                 .comment("目标已存在霜冻效果时的额外叠加概率。",
@@ -654,7 +615,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.05 (5%) / 默认：0.05（5%）")
                 .defineInRange("frostbite_stacking_bonus_chance", 0.05, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_HOT_BIOME_CHANCE_PENALTY = BUILDER
                 .comment("炎热生物群系（温度 ≥ 2.0）中霜冻触发概率减少。0.3 = 减少30%。",
@@ -662,7 +622,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.3 / 默认：0.3")
                 .defineInRange("frostbite_hot_biome_chance_penalty", 0.3, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_COLD_BIOME_CHANCE_BONUS = BUILDER
                 .comment("寒冷生物群系（温度 ≤ 0.3）中霜冻触发概率增加。0.3 = 增加30%。",
@@ -670,7 +629,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.3 / 默认：0.3")
                 .defineInRange("frostbite_cold_biome_chance_bonus", 0.3, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_MAX_STACKS_PER_ATTACK = BUILDER
                 .comment("单次攻击最多可施加的霜冻层数。",
@@ -678,7 +636,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1 / 默认：1")
                 .defineInRange("frostbite_max_stacks_per_attack", 1, 1, 100);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_MAX_TOTAL_STACKS = BUILDER
                 .comment("目标身上霜冻的最大总层数。",
@@ -686,7 +643,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 5 / 默认：5")
                 .defineInRange("frostbite_max_total_stacks", 5, 1, 1000);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_BASE_DURATION_TICKS = BUILDER
                 .comment("霜冻首层的基础持续时间（以刻为单位）。20刻 = 1秒。",
@@ -694,7 +650,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 200 (10 seconds) / 默认：200（10秒）")
                 .defineInRange("frostbite_base_duration_ticks", 200, 1, 72000);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_DURATION_PER_EXTRA_STACK_TICKS = BUILDER
                 .comment("超过首层后，每层霜冻额外增加的持续时间（以刻为单位）。20刻 = 1秒。",
@@ -702,7 +657,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 100 (5 seconds) / 默认：100（5秒）")
                 .defineInRange("frostbite_duration_per_extra_stack_ticks", 100, 1, 72000);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_SPEED_REDUCTION_PER_STACK = BUILDER
                 .comment("每层霜冻降低的移动速度和攻击速度比例。0.1 = 10%减速。0 = 关闭。上限90%。",
@@ -710,7 +664,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.1 (10%) / 默认：0.1（10%）")
                 .defineInRange("frostbite_speed_reduction_per_stack", 0.1, 0.0, 0.9);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_PERIODIC_DAMAGE = BUILDER
                 .comment("霜冻周期性伤害的伤害值（每隔 frostbite_damage_interval_ticks 触发一次）。",
@@ -718,7 +671,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("frostbite_periodic_damage", 2.0, 0.0, 10000.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_DAMAGE_INTERVAL_TICKS = BUILDER
                 .comment("霜冻周期性伤害的间隔时间（以刻为单位）。20刻 = 1秒。",
@@ -726,7 +678,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 100 (5 seconds) / 默认：100（5秒）")
                 .defineInRange("frostbite_damage_interval_ticks", 100, 1, 72000);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_RESIST_IMMUNITY_THRESHOLD = BUILDER
                 .comment("实体完全免疫霜冻所需的冰霜抗性点数。",
@@ -734,7 +685,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 80 / 默认：80")
                 .defineInRange("frostbite_resist_immunity_threshold", 80, 1, 10000);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_IMMUNITY_BLACKLIST = BUILDER
                 .comment("处于此黑名单中的实体完全免疫霜冻效果。",
@@ -743,7 +693,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "也支持模组命名空间格式：[\"iceandfire\"] 会屏蔽该模组全部实体。 / Also supports mod namespace format: [\"iceandfire\"] to blacklist all entities from that mod.")
                 .defineListAllowEmpty("frostbite_immunity_blacklist", List.of(), o -> o instanceof String);
 
-        BUILDER.comment(" ");
 
 
         BUILDER.push("damage_multipliers");
@@ -754,7 +703,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.5 / 默认：1.5")
                 .defineInRange("frostbite_damage_fire_multiplier", 1.5, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_DAMAGE_NATURE_MULTIPLIER = BUILDER
                 .comment("自然属性生物受到霜冻周期性/光环伤害时的伤害倍率。",
@@ -762,7 +710,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("frostbite_damage_nature_multiplier", 2.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_DAMAGE_THUNDER_MULTIPLIER = BUILDER
                 .comment("雷霆属性生物受到霜冻周期性/光环伤害时的伤害倍率。",
@@ -770,7 +717,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("frostbite_damage_thunder_multiplier", 0.5, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_DAMAGE_FROST_MULTIPLIER = BUILDER
                 .comment("冰霜属性生物受到霜冻周期性/光环伤害时的伤害倍率。",
@@ -797,7 +743,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 3 / 默认：3")
                 .defineInRange("frostbite_aura_threshold", 3, 0, 100);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_AURA_BASE_RANGE = BUILDER
                 .comment("霜冻层数等于阈值时的基础光环半径（以方块为单位）。",
@@ -805,7 +750,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 3.0 / 默认：3.0")
                 .defineInRange("frostbite_aura_base_range", 3.0, 1.0, 50.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_AURA_RANGE_PER_STACK = BUILDER
                 .comment("超过阈值后，每层霜冻增加的光环范围（以方块为单位）。",
@@ -813,7 +757,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("frostbite_aura_range_per_stack", 1.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -851,7 +794,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 10.0 / 默认：10.0")
                 .defineInRange("frostbite_spore_decay_speed", 10.0, 0.0, 100.0);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -870,7 +812,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: true / 默认：true")
                 .define("frostbite_clear_by_heat_enabled", true);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_HEAT_SEARCH_RADIUS = BUILDER
                 .comment("检测周围热源（熔岩/岩浆块）清除霜冻的半径范围（格）。岩浆块的检测半径会减少1格。",
@@ -878,7 +819,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("frostbite_heat_search_radius", 2.0, 1.0, 16.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_FIRE_STAND_CLEARING_TIME = BUILDER
                 .comment("站在火中（普通火或灵魂火）清除所有霜冻效果所需的秒数。",
@@ -886,7 +826,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2 / 默认：2")
                 .defineInRange("frostbite_fire_stand_clearing_time", 2, 1, 600);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_HEAT_ACCELERATE_MULTIPLIER = BUILDER
                 .comment("营火/点燃的熔炉/高炉/烟熏炉旁边，霜冻倒计时加速倍率。1.0 = 不加速。",
@@ -894,7 +833,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("frostbite_heat_accelerate_multiplier", 2.0, 1.0, 10.0);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_HEAT_ACCELERATE_RADIUS = BUILDER
                 .comment("检测营火/熔炉等热源的范围（格）。设为0则关闭此功能。",
@@ -902,7 +840,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("frostbite_heat_accelerate_radius", 2.0, 0.0, 16.0);
 
-        BUILDER.comment(" ");
 
         BUILDER.pop();
 
@@ -926,7 +863,6 @@ public final class ElementalThunderFrostReactionsConfig {
                         "A counter-attack triggered when a Frost entity takes damage at low health: releases an Ice Burst frost ring that freezes enemies in range.")
                 .push("frost_counter");
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_BLOOD_THRESHOLD = BUILDER
                 .comment("触发冰霜反制所需的血量阈值（百分比）。冰霜属性生物血量低于此比例时受伤才会触发。设为0则关闭。",
@@ -934,7 +870,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("blood_threshold", 0.5, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_STRENGTH_THRESHOLD = BUILDER
                 .comment("触发冰霜反制所需的最小冰霜属性强化点数。",
@@ -942,7 +877,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 50 / 默认：50")
                 .defineInRange("strength_threshold", 50, 0, 10000);
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_HEALTH_RECOVERY_THRESHOLD = BUILDER
                 .comment("触发冰霜反制后，生命值需要恢复到多少比例才能再次触发。例如0.8表示生命值恢复到80%后才可再次触发。",
@@ -950,7 +884,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.8 / 默认：0.8")
                 .defineInRange("health_recovery_threshold", 0.8, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_MAX_RADIUS = BUILDER
                 .comment("冰暴霜冻环的最大半径（格）。达到此半径后霜冻环消失。",
@@ -958,7 +891,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 8.0 / 默认：8.0")
                 .defineInRange("max_radius", 8.0, 1.0, 50.0);
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_EXPANSION_SPEED = BUILDER
                 .comment("冰暴霜冻环的扩大速度（格/秒）。",
@@ -966,7 +898,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("expansion_speed", 2.0, 0.1, 20.0);
 
-        BUILDER.comment(" ");
 
         FROST_COUNTER_HEIGHT_CEILING = BUILDER
                 .comment("冰暴可影响生物的最大高度差（格）。超过此偏移的目标不受霜冻效果影响。",
@@ -991,7 +922,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 5 / 默认：5")
                 .defineInRange("freeze_max_stacks", 5, 0, 1000);
 
-        BUILDER.comment(" ");
 
         FREEZE_DURATION_PER_STACK_TICKS = BUILDER
                 .comment("每层冻结的基础持续时间（以刻为单位）。20刻 = 1秒。",
@@ -999,7 +929,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 20 (1 second) / 默认：20（1秒）")
                 .defineInRange("freeze_duration_per_stack_ticks", 20, 1, 72000);
 
-        BUILDER.comment(" ");
 
         FREEZE_SETTLEMENT_DAMAGE_PER_STACK = BUILDER
                 .comment("触发冻结时每层霜冻结算的伤害倍率（基于frostbite_periodic_damage的百分比）。1.0 = 100%，0.5 = 50%，2.0 = 200%。",
@@ -1007,7 +936,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1.0 / 默认：1.0")
                 .defineInRange("freeze_settlement_damage_per_stack", 1.0, 0.0, 10.0);
 
-        BUILDER.comment(" ");
 
         FREEZE_COOLDOWN_TICKS = BUILDER
                 .comment("冻结结束后再次被冻结所需的冷却时间（刻）。",
@@ -1015,7 +943,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 200 (10 seconds) / 默认：200（10秒）")
                 .defineInRange("freeze_cooldown_ticks", 200, 0, 72000);
 
-        BUILDER.comment(" ");
 
         FREEZE_IMMUNITY_BLACKLIST = BUILDER
                 .comment("处于此黑名单中的实体免疫冻结（但不免疫霜冻减速）。",
@@ -1024,7 +951,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "也支持模组命名空间格式：[\"iceandfire\"] 会屏蔽该模组全部实体。 / Also supports mod namespace format: [\"iceandfire\"] to blacklist all entities from that mod.")
                 .defineListAllowEmpty("freeze_immunity_blacklist", List.of(), o -> o instanceof String);
 
-        BUILDER.comment(" ");
 
         THUNDER_BREAK_FREEZE_CHANCE = BUILDER
                 .comment("每层静电解除冰冻的概率。总概率 = 层数 × 此值。0 = 关闭。",
@@ -1032,7 +958,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 0.2 (20% per stack) / 默认：0.2（每层20%）")
                 .defineInRange("thunder_break_freeze_chance", 0.2, 0.0, 1.0);
 
-        BUILDER.comment(" ");
 
         THUNDER_BREAK_FREEZE_TO_WETNESS_RATIO = BUILDER
                 .comment("静电解冻后每层冻结转化为潮湿的倍率。0 = 关闭此功能。",
@@ -1040,7 +965,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 1 (1:1) / 默认：1（1：1）")
                 .defineInRange("thunder_break_freeze_to_wetness_ratio", 1, 0, 10);
 
-        BUILDER.comment(" ");
 
         FROSTBITE_FIRE_STEAM_THRESHOLD = BUILDER
                 .comment("赤焰属性攻击冰冻目标解除冻结并转化为潮湿所需的最低赤焰强化（固定值，不随冻结层数变化），设为0则关闭此反应。",
@@ -1048,7 +972,6 @@ public final class ElementalThunderFrostReactionsConfig {
                          "Default: 50 / 默认：50")
                 .defineInRange("frostbite_fire_steam_threshold", 50, 0, 10000);
 
-        BUILDER.comment(" ");
 
         FIRE_FROST_MELT_DAMAGE_MULT = BUILDER
                 .comment("赤焰攻击冰冻(Frozen)目标触发融冰时，属性伤害的倍率。",
@@ -1057,21 +980,18 @@ public final class ElementalThunderFrostReactionsConfig {
                          "0.5 = 50% of original elemental damage (50% reduction).",
                          "Default: 0.5 / 默认：0.5")
                 .defineInRange("fire_frost_melt_damage_mult", 0.5, 0.0, 1.0);
-                BUILDER.comment(" ");
 
         FIRE_FROST_MELT_WETNESS_RATIO = BUILDER
                 .comment("赤焰融冰后每层冻结转化为潮湿的倍率。0 = 关闭此功能。",
                          "Ratio per freeze stack to convert to wetness layers after Fire Freeze Melt. 0 = disabled.",
                          "Default: 1 (1:1) / 默认：1（1：1）")
                  .defineInRange("fire_frost_melt_wetness_ratio", 1, 0, 10);
-    BUILDER.comment(" ");
 
     WETNESS_COLD_BIOME_FREEZE_CHANCE = BUILDER
             .comment("寒冷群系中（温度 ≤ 0.3），如果生物有潮湿效果且头顶无遮挡（露天），雨雪天气时每 20 tick 触发冻结的概率。",
                     "If entity has Wetness + open sky. In cold biome (temperature ≤ 0.3) + rain/snow, per-check freeze chance.",
                     "Default: 0.3 / 默认：0.3")
             .defineInRange("wetness_cold_biome_freeze_chance", 0.3, 0.0, 1.0);
-    BUILDER.comment(" ");
 
     WETNESS_COLD_BIOME_FREEZE_LEVEL_BONUS = BUILDER
             .comment("每层潮湿额外增加的冻结触发概率。最终概率 = wetness_cold_biome_freeze_chance + (潮湿层数 - 1) × 此值。",
@@ -1221,7 +1141,7 @@ public final class ElementalThunderFrostReactionsConfig {
     public static double frostCounterHeightCeiling;
 
     public static void register(ModContainer container, String configPath) {
-        container.registerConfig(ModConfig.Type.COMMON, SPEC, configPath);
+        container.registerConfig(ModConfig.Type.LOCAL, SPEC, configPath);
     }
 
     public static void refreshCache() {

@@ -63,6 +63,6 @@ public final class ForcedItemConfig {
     }
 
     public static void register(ModContainer container, String configPath) {
-        container.registerConfig(ModConfig.Type.COMMON, SPEC, configPath);
+        container.registerConfig(ModConfig.Type.LOCAL, SPEC, configPath);
     }
 }

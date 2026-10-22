@@ -100,7 +100,7 @@ public class ConfigAutoSync {
             FILE_TIMESTAMPS.put(fileName, currentModified);
 
             try {
-                ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
+                ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.LOCAL, FMLPaths.CONFIGDIR.get());
                 onReload.run();
             } catch (Exception e) {
                 ElementalCraft.LOGGER.error("[ElementalCraft] Failed to auto-reload config: {}", fileName, e);
@@ -109,7 +109,7 @@ public class ConfigAutoSync {
     }
 
     public static void reloadAll() {
-        ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
+        ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.LOCAL, FMLPaths.CONFIGDIR.get());
 
         ElementalConfig.refreshCache();
         CustomBiomeBias.clearCache();
