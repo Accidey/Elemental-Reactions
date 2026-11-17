@@ -940,6 +940,10 @@ public class ScorchedHandler {
     }
 
     private static void clearOwnerState(LivingEntity owner) {
+        clearOwnerState(owner, true);
+    }
+
+    private static void clearOwnerState(LivingEntity owner, boolean notifyClient) {
         CompoundTag data = owner.getPersistentData();
         if (owner instanceof Mob mob) {
             double savedSpeed = data.getDouble(NBT_FIRE_COUNTER_SAVED_SPEED);
@@ -950,7 +954,7 @@ public class ScorchedHandler {
             data.remove(NBT_FIRE_COUNTER_SAVED_SPEED);
             data.remove(NBT_FIRE_COUNTER_SPEED_TIME);
         }
-        if (owner instanceof net.minecraft.server.level.ServerPlayer sp) {
+        if (notifyClient && owner instanceof net.minecraft.server.level.ServerPlayer sp) {
             PacketDistributor.sendToPlayer(sp, new FireCounterLockPacket(false));
         }
         data.remove(NBT_FIRE_COUNTER_INVULN);
@@ -964,7 +968,7 @@ public class ScorchedHandler {
             if (level == null) continue;
             Entity owner = level.getEntity(entry.getValue().ownerUUID);
             if (owner instanceof LivingEntity living) {
-                clearOwnerState(living);
+                clearOwnerState(living, false);
             }
         }
         activeFireCounters.clear();
@@ -976,7 +980,7 @@ public class ScorchedHandler {
         if (!(event.getEntity() instanceof LivingEntity living)) return;
         if (!living.getPersistentData().getBoolean(NBT_FIRE_COUNTER_INVULN)) return;
         if (isFireCounterOwner(living)) return;
-        clearOwnerState(living);
+        clearOwnerState(living, false);
     }
 
     private static void collectAndLock(ServerLevel level, ActiveFireCounter fc, LivingEntity owner) {
