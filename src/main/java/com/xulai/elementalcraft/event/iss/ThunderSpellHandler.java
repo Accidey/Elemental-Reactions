@@ -60,6 +60,7 @@ public class ThunderSpellHandler {
     private static final String NBT_ISS_ACTIVE = "EC_ISS_Active";
     private static final String NBT_ISS_DAMAGE = "EC_ISS_Damage";
     private static final String NBT_ISS_ATTACKER = "EC_ISS_Attacker";
+    private static final String NBT_ISS_ATTACKER_LIST = "EC_ISS_Attackers";
     private static final String NBT_ISS_MAINHAND_ENCH = "EC_ISS_MainhandEnch";
     private static final String NBT_ISS_OFFHAND_ENCH = "EC_ISS_OffhandEnch";
     private static final String NBT_ISS_PARALYSIS_CD = "EC_ISS_ParalysisCooldown";
@@ -70,6 +71,12 @@ public class ThunderSpellHandler {
             BlockPos center, double range, long startTick, int duration,
             float recordedDamage, Set<UUID> damagedEntities, long lastParticleTick
     ) {}
+
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        ACTIVE_WATERS.clear();
+        ELECTROCUTING_CASTERS.clear();
+    }
 
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
@@ -201,11 +208,13 @@ public class ThunderSpellHandler {
             mob.getPersistentData().putBoolean("EC_ISS_SpellHit", true);
 
             CompoundTag data = event.getEntity().getPersistentData();
-            saveAndClearEnchantments(attacker.getMainHandItem(), data, NBT_ISS_MAINHAND_ENCH);
-            saveAndClearEnchantments(attacker.getOffhandItem(), data, NBT_ISS_OFFHAND_ENCH);
-            data.putBoolean(NBT_ISS_ATTACKER + "Most", true);
+            String enchSuffix = "_" + attacker.getUUID();
+            saveAndClearEnchantments(attacker.getMainHandItem(), data, NBT_ISS_MAINHAND_ENCH + enchSuffix);
+            saveAndClearEnchantments(attacker.getOffhandItem(), data, NBT_ISS_OFFHAND_ENCH + enchSuffix);
+            data.putBoolean(NBT_ISS_ATTACKER + "Most" + enchSuffix, true);
             data.putBoolean(NBT_ISS_ACTIVE, true);
             data.putUUID(NBT_ISS_ATTACKER, attacker.getUUID());
+            rememberAttacker(data, attacker.getUUID());
             if (ElementUtils.getDisplayEnhancement(attacker, ElementType.THUNDER) > 0) {
                 data.putFloat(NBT_ISS_DAMAGE, event.getAmount());
             }
@@ -566,11 +575,38 @@ public class ThunderSpellHandler {
         }
     }
 
+    private static void rememberAttacker(CompoundTag data, UUID attackerId) {
+        String id = attackerId.toString();
+        ListTag list = data.getList(NBT_ISS_ATTACKER_LIST, 8);
+        for (int i = 0; i < list.size(); i++) {
+            if (id.equals(list.getString(i))) return;
+        }
+        list.add(net.minecraft.nbt.StringTag.valueOf(id));
+        data.put(NBT_ISS_ATTACKER_LIST, list);
+    }
+
     private static void restoreAttackerEnchantments(LivingEntity target, CompoundTag data) {
+        ListTag list = data.getList(NBT_ISS_ATTACKER_LIST, 8);
+        if (!list.isEmpty()) {
+            for (int i = 0; i < list.size(); i++) {
+                try {
+                    restoreEnchantmentsFor(target, data, UUID.fromString(list.getString(i)));
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            data.remove(NBT_ISS_ATTACKER_LIST);
+            return;
+        }
         if (!data.contains(NBT_ISS_ATTACKER + "Most")) return;
         UUID attackerId = data.getUUID(NBT_ISS_ATTACKER);
-        data.remove(NBT_ISS_ATTACKER + "Most");
-        data.remove(NBT_ISS_ATTACKER + "Least");
+        restoreEnchantmentsFor(target, data, attackerId);
+    }
+
+    private static void restoreEnchantmentsFor(LivingEntity target, CompoundTag data, UUID attackerId) {
+        String enchSuffix = "_" + attackerId;
+        if (!data.getBoolean(NBT_ISS_ATTACKER + "Most" + enchSuffix)) return;
+        data.remove(NBT_ISS_ATTACKER + "Most" + enchSuffix);
+        data.remove(NBT_ISS_ATTACKER + "Least" + enchSuffix);
 
         Entity attackerEntity = target.getServer() != null
                 ? target.getServer().getPlayerList().getPlayer(attackerId) : null;
@@ -579,8 +615,8 @@ public class ThunderSpellHandler {
         }
         if (!(attackerEntity instanceof LivingEntity attacker)) return;
 
-        restoreEnchantments(attacker.getMainHandItem(), data, NBT_ISS_MAINHAND_ENCH);
-        restoreEnchantments(attacker.getOffhandItem(), data, NBT_ISS_OFFHAND_ENCH);
+        restoreEnchantments(attacker.getMainHandItem(), data, NBT_ISS_MAINHAND_ENCH + enchSuffix);
+        restoreEnchantments(attacker.getOffhandItem(), data, NBT_ISS_OFFHAND_ENCH + enchSuffix);
     }
 
     private static void restoreEnchantments(ItemStack stack, CompoundTag data, String key) {

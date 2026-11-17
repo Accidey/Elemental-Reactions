@@ -414,7 +414,7 @@ public class ReactionHandler {
             durationTicks = (int) (durationTicks * ElementalFireNatureReactionsConfig.sporeFrostDurationMultiplier);
         }
         double coldMult = ElementalFireNatureReactionsConfig.sporeColdBiomeDurationMultiplier;
-        if (coldMult < 1.0) {
+        if (coldMult != 1.0) {
             Level level = target.level();
             BlockPos pos = target.blockPosition();
             Biome biome = level.getBiome(pos).value();
@@ -793,7 +793,7 @@ public class ReactionHandler {
         double coldMult = ElementalFireNatureReactionsConfig.sporeColdBiomeChanceMultiplier;
         boolean modified = false;
         CompoundTag data = target.getPersistentData();
-        if (coldMult < 1.0 && !data.getBoolean("EC_SporeBiomeColdLogged")) {
+        if (coldMult != 1.0 && !data.getBoolean("EC_SporeBiomeColdLogged")) {
             Biome biome = target.level().getBiome(target.blockPosition()).value();
             if (biome.getBaseTemperature() <= 0.3) {
                 result *= coldMult;

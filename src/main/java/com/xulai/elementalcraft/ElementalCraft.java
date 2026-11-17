@@ -1,6 +1,7 @@
 package com.xulai.elementalcraft;
 
 import com.mojang.logging.LogUtils;
+import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.xulai.elementalcraft.client.ModParticles;
 import com.xulai.elementalcraft.command.ModCommands;
 import com.xulai.elementalcraft.config.ElementalConfig;
@@ -10,6 +11,7 @@ import com.xulai.elementalcraft.config.ElementalThunderFrostReactionsConfig;
 import com.xulai.elementalcraft.config.ElementalVisualConfig;
 import com.xulai.elementalcraft.config.ForcedItemConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
+import com.xulai.elementalcraft.event.PotionStackHandler;
 import com.xulai.elementalcraft.event.TooltipEvents;
 import com.xulai.elementalcraft.potion.ModMobEffects;
 import com.xulai.elementalcraft.sound.ModSounds;
@@ -30,6 +32,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ConfigTracker;
+import net.minecraftforge.fml.config.IConfigEvent;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -84,8 +88,6 @@ public class ElementalCraft {
         MinecraftForge.EVENT_BUS.register(TooltipEvents.class);
         MinecraftForge.EVENT_BUS.register(ModCommands.class);
         MinecraftForge.EVENT_BUS.addListener(this::onAddReloadListeners);
-
-        LOGGER.info("§a[ElementalCraft] Mod Constructed!");
     }
 
     public static String channelVersion() {
@@ -104,6 +106,7 @@ public class ElementalCraft {
             ElementalConfig.refreshCache();
             CustomBiomeBias.clearCache();
             ForcedAttributeHelper.clearCache();
+            PotionStackHandler.applyCurrentValue();
         });
         ConfigReloadRegistry.register(ForcedItemConfig.SPEC, ConfigReloadRegistry.FORCED_ITEMS, ForcedItemHelper::clearCache);
         ConfigReloadRegistry.register(ElementalFireNatureReactionsConfig.SPEC, ConfigReloadRegistry.FIRE_NATURE,
@@ -129,7 +132,6 @@ public class ElementalCraft {
                     migrateLegacyFilesInside(oldDir, newDir);
                 } else {
                     Files.move(oldDir, newDir);
-                    LOGGER.info("[ElementalCraft] 旧配置目录已重命名为 Elemental_Reactions");
                 }
                 renameLegacyFiles(newDir);
                 return;
@@ -204,31 +206,42 @@ public class ElementalCraft {
             Path newPath = dir.resolve(newFiles[i]);
             if (Files.exists(newPath)) {
                 Files.delete(oldPath);
-                LOGGER.info("[ElementalCraft] 旧配置文件 {} 已删除（新文件已存在）", legacyFiles[i]);
             } else {
                 Files.move(oldPath, newPath);
-                LOGGER.info("[ElementalCraft] 旧配置文件已重命名为 {}", newFiles[i]);
             }
         }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         ConfigReloadRegistry.reloadAll();
-        LOGGER.info("[ElementalCraft] Common Setup: Config cache initialized.");
     }
 
     public void onConfigLoad(ModConfigEvent.Loading event) {
         String path = ConfigReloadRegistry.pathOf(event.getConfig().getSpec());
         if (path == null) return;
         ConfigReloadRegistry.reloadByPath(path);
-        LOGGER.info("[ElementalCraft] Config Loaded: {}", path);
     }
 
     public void onConfigReload(ModConfigEvent.Reloading event) {
         String path = ConfigReloadRegistry.pathOf(event.getConfig().getSpec());
         if (path == null) return;
         ConfigReloadRegistry.reloadByPath(path);
-        LOGGER.info("[ElementalCraft] Config reloaded from file: {}", path);
+    }
+
+    public static void reloadAllConfigs() {
+        for (String path : ConfigReloadRegistry.paths()) {
+            ModConfig modConfig = ConfigTracker.INSTANCE.fileMap().get(path);
+            if (modConfig == null || modConfig.getConfigData() == null) continue;
+            try {
+                ((CommentedFileConfig) modConfig.getConfigData()).load();
+                modConfig.getSpec().afterReload();
+                ModList.get().getModContainerById(MODID).ifPresent(container ->
+                        container.dispatchConfigEvent(IConfigEvent.reloading(modConfig)));
+            } catch (Exception e) {
+                LOGGER.warn("[ElementalCraft] 配置重载失败: {}", path);
+            }
+        }
+        ConfigReloadRegistry.reloadAll();
     }
 
     public void onAddReloadListeners(AddReloadListenerEvent event) {

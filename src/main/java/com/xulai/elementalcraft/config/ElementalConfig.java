@@ -142,11 +142,11 @@ public final class ElementalConfig {
                         "  50~80% → 50~80 点（较强）",
                         "  80~100%→ 80~100 点（精英）",
                         " ",
-                        "The sum of all four does NOT need to equal 1.0.",
-                        "If the sum is less than 1.0, remaining probability defaults to the 80-100% range.",
+                        "The four values are normalized by their sum, so every value participates in the roll.",
+                        "If all four are 0, the four ranges are chosen with equal probability.",
                         " ",
-                        "四个概率的总和不需要等于 1.0。",
-                        "如果总和小于 1.0，剩余概率默认归入 80~100% 区间。");
+                        "四个数值按总和归一化，因此每一项都会参与掷点。",
+                        "如果四项全为 0，则四个区间等概率选取。");
 
         BUILDER.comment(" ");
         CHANCE_0_20 = BUILDER
@@ -185,14 +185,11 @@ public final class ElementalConfig {
         CHANCE_80_100 = BUILDER
                 .comment("在最大值的 80~100% 区间内取值的概率。",
                         "这些是接近满属性的精英级生物。",
-                        "生效权重取本值与前三档未覆盖的剩余概率中较大者；四档总和超过 1 时按比例归一化。",
-                        "例：前三档 0.30/0.30/0.15 时，本值设为 0.25 即与旧版分布一致（30%/30%/15%/25%）。",
+                        "该值与另外三项一起按总和归一化，不再吸收剩余概率。",
                         " ",
                         "Probability of rolling a value in the 80-100% range of max.",
                         "These are elite-tier mobs with near-maximum attributes.",
-                        "Effective weight is the larger of this value and the leftover probability of the other three ranges;",
-                        "all four bands are normalized proportionally when their sum exceeds 1.",
-                        "E.g. with 0.30/0.30/0.15 on the other three, setting 0.25 reproduces the legacy 30%/30%/15%/25% split.",
+                        "Normalized together with the other three values; it no longer absorbs leftover probability.",
                         " ",
                         "Default: 0.10 / 默认：0.10")
                 .defineInRange("chance_80_100", 0.10, 0.0, 1.0);
@@ -436,12 +433,12 @@ public final class ElementalConfig {
 
         BUILDER.comment(" ");
         RESTRAINT_MIN_DAMAGE_PERCENT = BUILDER
-                .comment("即使抗性完全抵消伤害，仍然保留的最低元素伤害百分比。",
-                        "仅在攻击方克制目标 且 抗性将伤害减免至 0 时生效。",
+                .comment("克制伤害的保底下限。抗性减免后的元素伤害低于该值时，提升到该值。",
+                        "仅在攻击方克制目标时生效。",
                         "该值是原始元素伤害（抗性减免前）的百分比。",
                         " ",
-                        "Minimum elemental damage percentage that ALWAYS gets through, even if resistance fully negates it.",
-                        "Only applies when the attacker's element restrains the target AND resistance would reduce damage to 0.",
+                        "Damage floor for restrained targets: if resistance would push the elemental damage below this value, it is raised to this value.",
+                        "Only applies when the attacker's element restrains the target.",
                         "Value is a percentage of the original elemental damage (before resistance).",
                         " ",
                         "Example: Original damage = 3.0, resistance reduces it to 0, min_percent = 0.1",
@@ -472,14 +469,17 @@ public final class ElementalConfig {
                         "默认克制链：赤焰→自然→雷霆→冰霜→赤焰",
                         " ",
                         "You can add, remove, or rearrange entries to change the restraint cycle.",
+                        "An empty list disables every restraint relation: restraint_multiplier and weak_multiplier never apply.",
+                        " ",
                         "你可以添加、删除或重新排列条目来改变克制关系。",
+                        "留空表示关闭全部克制关系：restraint_multiplier 与 weak_multiplier 都不再生效。",
                         " ",
                         "Default:",
                         "  \"fire->nature\"    (Fire restrains Nature / 赤焰克制自然)",
                         "  \"nature->thunder\" (Nature restrains Thunder / 自然克制雷霆)",
                         "  \"thunder->frost\"  (Thunder restrains Frost / 雷霆克制冰霜)",
                         "  \"frost->fire\"     (Frost restrains Fire / 冰霜克制赤焰)")
-                .defineList("element_restraints",
+                .defineListAllowEmpty("element_restraints",
                         List.of("fire->nature", "nature->thunder", "thunder->frost", "frost->fire"),
                         obj -> obj instanceof String s && s.matches("^[a-z]+->[a-z]+$")
                                 && !s.split("->")[0].equals(s.split("->")[1]));
@@ -558,16 +558,16 @@ public final class ElementalConfig {
                         "  - 全套护甲的赤焰强化",
                         "  - 全套护甲的赤焰抗性",
                         " ",
-                        "此选项覆盖正常随机生成，且优先级高于 forced_entities 配置。",
-                        "关闭后回退到正常随机生成或 forced_entities 配置。",
+                        "优先级低于 forced_entities：实体在 forced_entities 中有配置时使用该配置。",
+                        "关闭后回退到正常随机生成。",
                         " ",
                         "When enabled, ALL mobs spawned in the Nether dimension automatically gain:",
                         "  - Fire attack element (if they have a weapon)",
                         "  - Fire strength on all armor",
                         "  - Fire resistance on all armor",
                         " ",
-                        "This overrides normal random generation AND takes priority over forced_entities config.",
-                        "Disable to fall back to normal random generation or forced_entities.",
+                        "This overrides normal random generation but ranks BELOW forced_entities config.",
+                        "Disable to fall back to normal random generation.",
                         " ",
                         "Default: true / 默认：true")
                 .define("nether_dimension_forced_fire", true);
@@ -599,16 +599,16 @@ public final class ElementalConfig {
                         "  - 全套护甲的雷霆强化",
                         "  - 全套护甲的雷霆抗性",
                         " ",
-                        "此选项覆盖正常随机生成，且优先级高于 forced_entities 配置。",
-                        "关闭后回退到正常随机生成或 forced_entities 配置。",
+                        "优先级低于 forced_entities：实体在 forced_entities 中有配置时使用该配置。",
+                        "关闭后回退到正常随机生成。",
                         " ",
                         "When enabled, ALL mobs spawned in The End dimension automatically gain:",
                         "  - Thunder attack element (if they have a weapon)",
                         "  - Thunder strength on all armor",
                         "  - Thunder resistance on all armor",
                         " ",
-                        "This overrides normal random generation AND takes priority over forced_entities config.",
-                        "Disable to fall back to normal random generation or forced_entities.",
+                        "This overrides normal random generation but ranks BELOW forced_entities config.",
+                        "Disable to fall back to normal random generation.",
                         " ",
                         "Default: true / 默认：true")
                 .define("end_dimension_forced_thunder", true);
@@ -763,34 +763,35 @@ public final class ElementalConfig {
                 .push("custom_biome_attribute_bias");
 
         CUSTOM_BIOME_ATTRIBUTE_BIAS = BUILDER
-                .comment("为特定生物群系覆盖或补充默认的属性权重。",
-                        "此处的条目优先于默认的炎热/寒冷/森林偏好（对匹配的群系生效）。",
+                .comment("为特定生物群系补充属性概率。",
+                        "概率按 0~100 的绝对值解释：条目先累计，掷点落在累计区间内即命中对应属性；",
+                        "未被条目占用的概率回退到默认的炎热/寒冷/森林偏好与等概率兜底。",
                         " ",
-                        "Override or supplement the default biome attribute weights for specific biomes.",
-                        "Entries here take priority over the default hot/cold/forest bias for matching biomes.",
+                        "Adds biome-specific element probabilities on top of the default bias.",
+                        "Probabilities are absolute (0-100): entries accumulate, and a roll inside the accumulated range picks that element;",
+                        "probability not covered by any entry falls back to the default hot/cold/forest bias and the uniform fallback.",
                         " ",
                         "Format: \"BiomeID,ElementID,Probability\"",
                         "格式：\"群系ID,属性ID,概率\"",
                         " ",
                         "  BiomeID    - Full biome registry name (e.g., minecraft:desert, minecraft:snowy_plains)",
                         "  BiomeID    - 完整的群系注册名（如 minecraft:desert, minecraft:snowy_plains）",
-                        "  ElementID  - fire / frost / thunder / nature",
-                        "  Probability - 0-100 (%)，weight for this element in this biome",
-                        "  Probability - 0~100（%），该群系中此属性的权重",
+                        "  ElementID  - fire / frost / thunder / nature / all（all = 四种属性各取该概率）",
+                        "  Probability - 0-100 (%)，该群系中此属性的出现概率",
+                        "  Probability - 0~100（%），该群系中此属性的出现概率",
                         " ",
-                        "Multiple entries for the same biome accumulate (summed as weights, then normalized).",
-                        "同一群系的多个条目会叠加权重（累加后归一化）。",
+                        "Multiple entries for the same biome accumulate; the total is capped at 100.",
+                        "同一群系的多个条目累加，总和超过 100 时按 100 计。",
                         " ",
                         "Examples / 示例：",
                         "  \"minecraft:desert,fire,70\"",
-                        "    → Desert: Fire gets 70% weight / 沙漠：赤焰权重 70%",
+                        "    → Desert: Fire 70%, the other 30% uses the default bias / 沙漠：赤焰 70%，其余 30% 走默认判定",
                         "  \"minecraft:desert,frost,30\"",
-                        "    → Desert: Frost also gets 30% weight (Fire 70% + Frost 30% → Fire 70%, Frost 30%)",
-                        "    → 沙漠：冰霜也获得 30% 权重（赤焰 70% + 冰霜 30% → 赤焰 70%，冰霜 30%）",
+                        "    → Desert: Fire 70% + Frost 30% = 100% / 沙漠：赤焰 70% + 冰霜 30%，合计 100%",
                         "  \"minecraft:snowy_plains,frost,80\"",
-                        "    → Snowy Plains: Frost gets 80% weight / 雪原：冰霜权重 80%",
+                        "    → Snowy Plains: Frost 80%, the other 20% uses the default bias / 雪原：冰霜 80%，其余 20% 走默认判定",
                         "  \"minecraft:jungle,nature,60\"",
-                        "    → Jungle: Nature gets 60% weight / 丛林：自然权重 60%")
+                        "    → Jungle: Nature 60%, the other 40% uses the default bias / 丛林：自然 60%，其余 40% 走默认判定")
                 .defineListAllowEmpty("custom_biome_attribute_bias", List.of(),
                         obj -> obj instanceof String s && s.matches("^[a-z0-9_.-]+:[a-z0-9_./-]+,[a-z]+,\\d{1,3}(\\.\\d+)?$"));
 
@@ -931,11 +932,19 @@ public final class ElementalConfig {
     }
 
     public static double[] chanceThresholds() {
-        double base = chance0_20 + chance20_50 + chance50_80;
-        double elite = Math.max(chance80_100, 1.0 - base);
-        double total = base + elite;
-        if (total <= 0.0) total = 1.0;
-        return new double[] { chance0_20 / total, chance20_50 / total, chance50_80 / total };
+        double w1 = Math.max(0.0, chance0_20);
+        double w2 = Math.max(0.0, chance20_50);
+        double w3 = Math.max(0.0, chance50_80);
+        double w4 = Math.max(0.0, chance80_100);
+        double total = w1 + w2 + w3 + w4;
+        if (total <= 0.0) {
+            w1 = 1.0;
+            w2 = 1.0;
+            w3 = 1.0;
+            w4 = 1.0;
+            total = 4.0;
+        }
+        return new double[] { w1 / total, w2 / total, w3 / total };
     }
 
     private static int rollDynamicValue(double[] thresholds, int maxValue) {

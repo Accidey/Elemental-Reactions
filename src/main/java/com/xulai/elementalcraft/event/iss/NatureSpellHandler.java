@@ -33,8 +33,17 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = ElementalCraft.MODID)
 public class NatureSpellHandler {
 
-    private static final net.minecraft.world.effect.MobEffect REND_EFFECT =
-            ForgeRegistries.MOB_EFFECTS.getValue(new net.minecraft.resources.ResourceLocation("irons_spellbooks", "rend"));
+    private static net.minecraft.world.effect.MobEffect rendEffect;
+    private static boolean rendEffectResolved;
+
+    private static net.minecraft.world.effect.MobEffect rendEffect() {
+        if (!rendEffectResolved) {
+            rendEffect = ForgeRegistries.MOB_EFFECTS.getValue(
+                    new net.minecraft.resources.ResourceLocation("irons_spellbooks", "rend"));
+            rendEffectResolved = rendEffect != null;
+        }
+        return rendEffect;
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onNatureSpellHit(LivingDamageEvent event) {
@@ -79,7 +88,6 @@ public class NatureSpellHandler {
                     int natureEnhancement = ElementUtils.getDisplayEnhancement(owner, ElementType.NATURE);
                     int amount = natureEnhancement / perStack;
                     if (amount > 0) {
-                        ElementalCraft.LOGGER.info("[EC ROOT DEBUG] Tick applying {} spores to {}", amount, target.getName().getString());
                         ReactionHandler.stackSporeEffect(target, amount, null);
                     }
                 }
@@ -88,8 +96,6 @@ public class NatureSpellHandler {
         }
 
         if (!ScorchedHandler.isScorched(target)) return;
-
-        ElementalCraft.LOGGER.info("[EC ROOT DEBUG] Tick detected scorched ROOT target, removing ROOT!");
 
         vehicle.ejectPassengers();
         vehicle.discard();
@@ -185,7 +191,7 @@ public class NatureSpellHandler {
             if (target == null || !target.isAlive()) return;
             int phase = data.getInt("EC_ISS_AcidPhase");
             if (phase == 0) {
-                if (REND_EFFECT != null && target.hasEffect(REND_EFFECT)) return;
+                if (rendEffect() != null && target.hasEffect(rendEffect())) return;
                 ISSCore.castSpell(mob, target, false);
                 data.putLong("EC_ISS_PendingCast", gameTime + 40);
                 data.putInt("EC_ISS_AcidPhase", 1);
@@ -193,7 +199,7 @@ public class NatureSpellHandler {
             }
             if (phase == 1) {
                 if (gameTime < data.getLong("EC_ISS_PendingCast")) return;
-                if (REND_EFFECT != null && target.hasEffect(REND_EFFECT)) {
+                if (rendEffect() != null && target.hasEffect(rendEffect())) {
                     data.putInt("EC_ISS_AcidPhase", 3);
                     data.remove("EC_ISS_AcidMisses");
                 } else {
@@ -216,7 +222,7 @@ public class NatureSpellHandler {
                 return;
             }
             if (phase == 3) {
-                if (REND_EFFECT == null || !target.hasEffect(REND_EFFECT)) {
+                if (rendEffect() == null || !target.hasEffect(rendEffect())) {
                     data.putInt("EC_ISS_AcidPhase", 0);
                 }
                 return;

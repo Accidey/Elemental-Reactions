@@ -434,7 +434,7 @@ public class ScorchedHandler {
             int fs = data.getInt(NBT_TEMP_SCORCH_STRENGTH);
             float baseDamage = calculateScorchedDamage(fs, entity);
             ElementType entityElement = ElementUtils.getConsistentAttackElement(entity);
-            float elementMult = getElementDurationMultiplier(entityElement);
+            float elementMult = getElementDamageMultiplier(entityElement);
             applyScorchedTickDamage(entity, baseDamage, entityElement, elementMult, (ServerLevel) entity.level(), false);
             igniteCreeperIfScorched(entity);
         }
@@ -489,7 +489,7 @@ public class ScorchedHandler {
         if (entity.tickCount % 20 == 0) {
             ScorchedDamageResult detail = calculateScorchedDamageDetailed(fireStrength, entity);
             ElementType entityElement = ElementUtils.getConsistentAttackElement(entity);
-            float elementMult = getElementDurationMultiplier(entityElement);
+            float elementMult = getElementDamageMultiplier(entityElement);
             applyScorchedTickDamage(entity, detail.finalDamage, entityElement, elementMult, level, true, detail);
             igniteCreeperIfScorched(entity);
 
@@ -620,7 +620,7 @@ public class ScorchedHandler {
             ScorchedDamageResult detail = calculateScorchedDamageDetailed(fireStrength, target);
             float auraDamage = detail.finalDamage;
             ElementType targetElement = ElementUtils.getConsistentAttackElement(target);
-            float elementMult = getElementDurationMultiplier(targetElement);
+            float elementMult = getElementDamageMultiplier(targetElement);
             auraDamage *= elementMult;
             if (auraDamage > 0) {
                 ElementDamageHelper.applyDamage(target, auraDamage, ModDamageTypes.source(level, ModDamageTypes.LAVA_MAGIC));
@@ -696,6 +696,14 @@ public class ScorchedHandler {
         if (element == ElementType.NATURE) return (float) ElementalFireNatureReactionsConfig.scorchedNatureDurationMultiplier;
         if (element == ElementType.THUNDER) return (float) ElementalFireNatureReactionsConfig.scorchedThunderDurationMultiplier;
         if (element == ElementType.FROST) return (float) ElementalFireNatureReactionsConfig.scorchedFrostDurationMultiplier;
+        return 1.0f;
+    }
+
+    private static float getElementDamageMultiplier(ElementType element) {
+        if (element == ElementType.FIRE) return (float) ElementalFireNatureReactionsConfig.scorchedFireDmgMultiplier;
+        if (element == ElementType.NATURE) return (float) ElementalFireNatureReactionsConfig.scorchedNatureDmgMultiplier;
+        if (element == ElementType.THUNDER) return (float) ElementalFireNatureReactionsConfig.scorchedThunderDmgMultiplier;
+        if (element == ElementType.FROST) return (float) ElementalFireNatureReactionsConfig.scorchedFrostDmgMultiplier;
         return 1.0f;
     }
 
@@ -865,6 +873,11 @@ public class ScorchedHandler {
                     new FireCounterLockPacket(true));
         }
         activeFireCounters.put(target.getUUID(), new ActiveFireCounter(target));
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        activeFireCounters.clear();
     }
 
     public static boolean hasActiveFireCounter(LivingEntity entity) {
