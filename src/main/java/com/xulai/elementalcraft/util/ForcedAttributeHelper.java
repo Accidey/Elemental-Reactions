@@ -51,15 +51,6 @@ public final class ForcedAttributeHelper {
         return Collections.unmodifiableList(result);
     }
 
-    @Deprecated
-    public static ForcedData getForcedData(EntityType<?> type) {
-        List<ForcedData> list = getForcedDataList(type);
-        if (list.isEmpty()) {
-            return null;
-        }
-        return list.get(ThreadLocalRandom.current().nextInt(list.size()));
-    }
-
     private static ForcedData parseLine(String line) {
         String[] parts = line.split(",");
         if (parts.length < 6) {

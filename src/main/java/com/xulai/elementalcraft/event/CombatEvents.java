@@ -52,7 +52,8 @@ public class CombatEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDamageFireCounterReduction(LivingDamageEvent.Pre event) {
         if (event.getEntity().level().isClientSide()) return;
-        if (event.getEntity().getPersistentData().getBooleanOr(ScorchedHandler.NBT_FIRE_COUNTER_INVULN, false)) {
+        if (event.getEntity().getPersistentData().getBooleanOr(ScorchedHandler.NBT_FIRE_COUNTER_INVULN, false)
+                && ScorchedHandler.isFireCounterOwner(event.getEntity())) {
             float reduction = (float) ElementalFireNatureReactionsConfig.fireCounterDamageReduction;
             event.setNewDamage(event.getNewDamage() * (1.0f - reduction));
         }
@@ -271,17 +272,16 @@ public class CombatEvents {
         float finalElementalDmg;
         boolean isFloored = false;
         double minPercent = ElementalConfig.restraintMinDamagePercent;
-        float benchmark = (float) ElementalConfig.getMaxStatCap();
 
-        if (restraintMult > 1.0f && resistancePoints >= benchmark) {
-            float resistRatio = Math.min(resistancePoints / benchmark, 1.0f);
-            double maxReductionAllowed = 1.0 - minPercent;
-            double actualReduction = resistRatio * maxReductionAllowed;
-            finalElementalDmg = attackPart * (float) (1.0 - actualReduction);
-            isFloored = true;
-        } else {
-            float defensePart = baseResistReduction * globalResistMult;
-            finalElementalDmg = Math.max(0.0f, attackPart - defensePart);
+        float defensePart = baseResistReduction * globalResistMult;
+        finalElementalDmg = Math.max(0.0f, attackPart - defensePart);
+
+        if (restraintMult > 1.0f) {
+            float floor = attackPart * (float) minPercent;
+            if (finalElementalDmg < floor) {
+                finalElementalDmg = floor;
+                isFloored = true;
+            }
         }
 
         float remainingAbsorption = target.getAbsorptionAmount();
@@ -344,7 +344,7 @@ public class CombatEvents {
             if (paralysisEffect != null && attacker.hasEffect(paralysisEffect)) {
                 event.setCanceled(true);
             }
-            if (FrostbiteHandler.isFrozen(attacker) && !event.getSource().is(ModDamageTypes.FROSTBITE_THERMAL_SHOCK)) {
+            if (FrostbiteHandler.isFrozen(attacker)) {
                 event.setCanceled(true);
             }
         }

@@ -5,7 +5,6 @@ import com.xulai.elementalcraft.config.ElementalFireNatureReactionsConfig;
 import com.xulai.elementalcraft.config.ElementalThunderFrostReactionsConfig;
 import net.minecraft.ChatFormatting;
 import com.mojang.brigadier.CommandDispatcher;
-import com.xulai.elementalcraft.util.ConfigAutoSync;
 import com.xulai.elementalcraft.util.DebugMode;
 import com.xulai.elementalcraft.util.ElementType;
 import net.minecraft.commands.CommandSourceStack;
@@ -51,7 +50,7 @@ public class DebugCommand {
                         .then(Commands.literal("reload")
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .executes(context -> {
-                                    ConfigAutoSync.reloadAll();
+                                    ElementalCraft.reloadAllConfigs();
                                     context.getSource().sendSuccess(() ->
                                             Component.translatable("command.elementalcraft.reload.success"), true);
                                     return 1;

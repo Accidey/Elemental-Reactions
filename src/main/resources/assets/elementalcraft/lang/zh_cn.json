@@ -428,8 +428,6 @@
   "death.attack.steam_scalding.player": "%1$s 在与 %2$s 战斗时被蒸汽烫死",
   "death.attack.spores": "%1$s 被易燃孢子侵蚀致死",
   "death.attack.spores.player": "%1$s 在与 %2$s 的战斗中被易燃孢子侵蚀致死",
-  "death.attack.frostbite_thermal_shock": "%1$s 被热震蒸汽炸死了",
-  "death.attack.frostbite_thermal_shock.player": "%1$s 在与 %2$s 的战斗中被热震蒸汽炸死",
   "death.attack.toxic_blast": "%1$s 被毒火爆燃炸死",
   "death.attack.toxic_blast.player": "%1$s 被 %2$s 触发的毒火爆燃炸死",
   "effect.elementalcraft.flammable_spores": "易燃孢子",

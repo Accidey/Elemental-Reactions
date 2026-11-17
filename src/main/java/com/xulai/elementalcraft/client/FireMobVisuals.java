@@ -26,7 +26,13 @@ public class FireMobVisuals {
     private FireMobVisuals() {}
 
     private static final double MOVEMENT_THRESHOLD_SQ = 1.0E-6;
+    private static final int MAX_TRACKED_ENTITIES = 4096;
     private static final Map<Integer, Vec3> PREV_POS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onEntityLeaveLevel(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
+        PREV_POS.remove(event.getEntity().getId());
+    }
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
@@ -39,7 +45,10 @@ public class FireMobVisuals {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
 
-        if (!isValidTarget(entity, mc.player)) return;
+        if (!isValidTarget(entity, mc.player)) {
+            PREV_POS.remove(entity.getId());
+            return;
+        }
 
         int id = entity.getId();
         Vec3 pos = entity.position();
@@ -51,6 +60,9 @@ public class FireMobVisuals {
             moving = dx * dx + dz * dz >= MOVEMENT_THRESHOLD_SQ;
         }
         PREV_POS.put(id, pos);
+        if (PREV_POS.size() > MAX_TRACKED_ENTITIES) {
+            PREV_POS.clear();
+        }
 
         if (!moving) return;
 

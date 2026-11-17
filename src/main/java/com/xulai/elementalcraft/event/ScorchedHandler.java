@@ -442,7 +442,7 @@ public class ScorchedHandler {
             int fs = data.getIntOr(NBT_TEMP_SCORCH_STRENGTH, 0);
             float baseDamage = calculateScorchedDamage(fs, entity);
             ElementType entityElement = ElementUtils.getConsistentAttackElement(entity);
-            float elementMult = getElementDurationMultiplier(entityElement);
+            float elementMult = getElementDamageMultiplier(entityElement);
             applyScorchedTickDamage(entity, baseDamage, entityElement, elementMult, (ServerLevel) entity.level(), false);
             igniteCreeperIfScorched(entity);
         }
@@ -497,7 +497,7 @@ public class ScorchedHandler {
         if (entity.tickCount % 20 == 0) {
             ScorchedDamageResult detail = calculateScorchedDamageDetailed(fireStrength, entity);
             ElementType entityElement = ElementUtils.getConsistentAttackElement(entity);
-            float elementMult = getElementDurationMultiplier(entityElement);
+            float elementMult = getElementDamageMultiplier(entityElement);
             applyScorchedTickDamage(entity, detail.finalDamage, entityElement, elementMult, level, true, detail);
             igniteCreeperIfScorched(entity);
 
@@ -628,7 +628,7 @@ public class ScorchedHandler {
             ScorchedDamageResult detail = calculateScorchedDamageDetailed(fireStrength, target);
             float auraDamage = detail.finalDamage;
             ElementType targetElement = ElementUtils.getConsistentAttackElement(target);
-            float elementMult = getElementDurationMultiplier(targetElement);
+            float elementMult = getElementDamageMultiplier(targetElement);
             auraDamage *= elementMult;
             if (auraDamage > 0) {
                 ElementDamageHelper.applyDamage(target, auraDamage, ModDamageTypes.source(level, ModDamageTypes.LAVA_MAGIC));
@@ -705,6 +705,51 @@ public class ScorchedHandler {
         if (element == ElementType.THUNDER) return (float) ElementalFireNatureReactionsConfig.scorchedThunderDurationMultiplier;
         if (element == ElementType.FROST) return (float) ElementalFireNatureReactionsConfig.scorchedFrostDurationMultiplier;
         return 1.0f;
+    }
+
+    private static float getElementDamageMultiplier(ElementType element) {
+        if (element == ElementType.FIRE) return (float) ElementalFireNatureReactionsConfig.scorchedFireDmgMultiplier;
+        if (element == ElementType.NATURE) return (float) ElementalFireNatureReactionsConfig.scorchedNatureDmgMultiplier;
+        if (element == ElementType.THUNDER) return (float) ElementalFireNatureReactionsConfig.scorchedThunderDmgMultiplier;
+        if (element == ElementType.FROST) return (float) ElementalFireNatureReactionsConfig.scorchedFrostDmgMultiplier;
+        return 1.0f;
+    }
+
+    public static boolean isFireCounterOwner(LivingEntity entity) {
+        if (entity == null) return false;
+        ActiveFireCounter fc = activeFireCounters.get(entity.getUUID());
+        return fc != null && fc.dimension.equals(entity.level().dimension());
+    }
+
+    private static void clearOwnerState(LivingEntity owner, boolean notifyClient) {
+        CompoundTag data = owner.getPersistentData();
+        if (owner instanceof Mob mob) {
+            double savedSpeed = data.getDoubleOr(NBT_FIRE_COUNTER_SAVED_SPEED, 0.0);
+            if (savedSpeed > 0) {
+                var attr = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+                if (attr != null) attr.setBaseValue(savedSpeed);
+            }
+            data.remove(NBT_FIRE_COUNTER_SAVED_SPEED);
+            data.remove(NBT_FIRE_COUNTER_SPEED_TIME);
+        }
+        if (notifyClient && owner instanceof net.minecraft.server.level.ServerPlayer sp) {
+            PacketDistributor.sendToPlayer(sp, new FireCounterLockPacket(false));
+        }
+        data.remove(NBT_FIRE_COUNTER_INVULN);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        activeFireCounters.clear();
+    }
+
+    @SubscribeEvent
+    public static void onEntityJoinLevel(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+        if (!(event.getEntity() instanceof LivingEntity living)) return;
+        if (!living.getPersistentData().getBooleanOr(NBT_FIRE_COUNTER_INVULN, false)) return;
+        if (isFireCounterOwner(living)) return;
+        clearOwnerState(living, false);
     }
 
     private static int[] getTotalEnchantmentLevels(LivingEntity entity) {
@@ -922,21 +967,8 @@ public class ScorchedHandler {
             if (sp != null && sp.level() == sl) ownerEntity = sp;
         }
         if (ownerEntity == null || !(ownerEntity instanceof LivingEntity owner) || owner.isDeadOrDying()) {
-            if (ownerEntity instanceof Mob mob) {
-                double savedSpeed = ownerEntity.getPersistentData().getDoubleOr(NBT_FIRE_COUNTER_SAVED_SPEED, 0.0);
-                if (savedSpeed > 0) {
-                    var attr = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
-                    if (attr != null) attr.setBaseValue(savedSpeed);
-                }
-                ownerEntity.getPersistentData().remove(NBT_FIRE_COUNTER_SAVED_SPEED);
-                ownerEntity.getPersistentData().remove(NBT_FIRE_COUNTER_SPEED_TIME);
-            }
-            if (ownerEntity instanceof net.minecraft.server.level.ServerPlayer sp) {
-                PacketDistributor.sendToPlayer(sp,
-                            new FireCounterLockPacket(false));
-            }
-            if (ownerEntity != null) {
-                ownerEntity.getPersistentData().remove(NBT_FIRE_COUNTER_INVULN);
+            if (ownerEntity instanceof LivingEntity livingOwner) {
+                clearOwnerState(livingOwner, true);
             }
             activeFireCounters.remove(fc.ownerUUID);
             return;
@@ -963,20 +995,7 @@ public class ScorchedHandler {
 
             case EXPLODE:
                 doExplosion(sl, fc, owner);
-                owner.getPersistentData().remove(NBT_FIRE_COUNTER_INVULN);
-                if (owner instanceof net.minecraft.server.level.ServerPlayer sp) {
-                    PacketDistributor.sendToPlayer(sp,
-                            new FireCounterLockPacket(false));
-                }
-                if (owner instanceof Mob mob) {
-                    double savedSpeed = owner.getPersistentData().getDoubleOr(NBT_FIRE_COUNTER_SAVED_SPEED, 0.0);
-                    if (savedSpeed > 0) {
-                        var attr = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
-                        if (attr != null) attr.setBaseValue(savedSpeed);
-                    }
-                    owner.getPersistentData().remove(NBT_FIRE_COUNTER_SAVED_SPEED);
-                    owner.getPersistentData().remove(NBT_FIRE_COUNTER_SPEED_TIME);
-                }
+                clearOwnerState(owner, true);
                 activeFireCounters.remove(fc.ownerUUID);
                 break;
         }

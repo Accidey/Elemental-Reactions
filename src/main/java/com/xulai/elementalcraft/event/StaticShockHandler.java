@@ -155,6 +155,13 @@ public class StaticShockHandler {
         return resist >= ElementalThunderFrostReactionsConfig.staticResistImmunityThreshold;
     }
 
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        activeElectrifications.clear();
+        waterElectrificationCooldowns.clear();
+        activeThunderStorms.clear();
+    }
+
     private static boolean isImmuneToParalysis(LivingEntity entity) {
         String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
         return ElementalConfig.matchesBlacklist(ElementalThunderFrostReactionsConfig.cachedParalysisImmunityBlacklist, entityId);

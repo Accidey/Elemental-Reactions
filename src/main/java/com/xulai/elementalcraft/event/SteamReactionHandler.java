@@ -886,6 +886,7 @@ public class SteamReactionHandler {
         float baseRadius = isHighHeat ? (float) ElementalFireNatureReactionsConfig.steamCloudRadius : (float) ElementalFireNatureReactionsConfig.steamCondensationRadius;
         float radiusInc = (float) ElementalFireNatureReactionsConfig.steamRadiusPerLevel;
         float radius = isHighHeat ? baseRadius + (level - 1.0f) * radiusInc : baseRadius;
+        radius = Math.min(radius, 32.0F);
 
         int duration = computeCloudDuration(isHighHeat, level);
 

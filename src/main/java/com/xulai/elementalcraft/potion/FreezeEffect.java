@@ -99,6 +99,10 @@ public class FreezeEffect extends MobEffect {
         if (entity.hasEffect(ModMobEffects.PARALYSIS)) return;
         if (data.getBooleanOr("EC_FleeActive", false)) return;
         boolean wasNoAi = data.getBooleanOr(NBT_SHARED_ORIGINAL_NO_AI, false);
+        if (data.contains("EC_FleeOriginalNoAi")) {
+            wasNoAi = wasNoAi || data.getBooleanOr("EC_FleeOriginalNoAi", false);
+            data.remove("EC_FleeOriginalNoAi");
+        }
         mob.setNoAi(wasNoAi);
         data.remove(NBT_SHARED_ORIGINAL_NO_AI);
     }

@@ -347,10 +347,11 @@ public class ElementalFireNatureReactionsConfig {
     BUILDER.comment(" ");
 
     STEAM_CLOUD_RADIUS = BUILDER
-            .comment("蒸汽云的基础半径（格）。",
-                    "Base radius (blocks) for steam clouds.",
-                    "Default: 2.0 / 默认：2.0")
-            .defineInRange("steam_cloud_radius", 2.0, 0.5, 1000.0);
+            .comment("蒸汽云的基础半径（格），上限 32 格（原版云半径硬上限）。",
+                    "Base radius (blocks) for steam clouds, capped at 32 by the vanilla cloud radius limit.",
+                    "Default: 2.0 / 默认：2.0",
+                    "Range: 0.5 ~ 32.0")
+            .defineInRange("steam_cloud_radius", 2.0, 0.5, 32.0);
     BUILDER.comment(" ");
 
     STEAM_RADIUS_PER_LEVEL = BUILDER
@@ -404,10 +405,11 @@ public class ElementalFireNatureReactionsConfig {
     BUILDER.comment(" ");
 
     STEAM_CONDENSATION_RADIUS = BUILDER
-            .comment("低温蒸汽云的半径（格）。",
-                    "Radius (blocks) for Low-Heat Steam clouds.",
-                    "Default: 3.0 / 默认：3.0")
-            .defineInRange("steam_condensation_radius", 3.0, 0.5, 1000.0);
+            .comment("低温蒸汽云的半径（格），上限 32 格（原版云半径硬上限）。",
+                    "Radius (blocks) for Low-Heat Steam clouds, capped at 32 by the vanilla cloud radius limit.",
+                    "Default: 3.0 / 默认：3.0",
+                    "Range: 0.5 ~ 32.0")
+            .defineInRange("steam_condensation_radius", 3.0, 0.5, 32.0);
     BUILDER.comment(" ");
 
     STEAM_CONDENSATION_DURATION_BASE = BUILDER
@@ -729,7 +731,9 @@ public class ElementalFireNatureReactionsConfig {
 
     BUILDER.push("scorched_damage_multipliers");
     BUILDER.comment("Elemental Damage Multipliers against Scorched Targets",
-                    "对灼烧目标的元素伤害倍率");
+                    "对灼烧目标的元素伤害倍率",
+                    "Also multiplies the per-second Scorched damage tick for targets of that element.",
+                    "同时作为该属性目标每秒灼烧伤害的倍率。");
 
     SCORCHED_FIRE_DMG_MULTIPLIER = BUILDER
             .comment("Damage multiplier when Fire attacks a scorched target.",
