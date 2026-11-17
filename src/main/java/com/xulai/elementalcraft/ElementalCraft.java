@@ -7,7 +7,6 @@ import com.xulai.elementalcraft.config.ElementalFireNatureReactionsConfig;
 import com.xulai.elementalcraft.config.ElementalThunderFrostReactionsConfig;
 import com.xulai.elementalcraft.config.ElementalVisualConfig;
 import com.xulai.elementalcraft.config.ForcedItemConfig;
-import com.xulai.elementalcraft.event.PotionStackHandler;
 import com.xulai.elementalcraft.network.FireCounterLockPacket;
 import com.xulai.elementalcraft.potion.ModMobEffects;
 import com.xulai.elementalcraft.sound.ModSounds;
@@ -159,14 +158,12 @@ public class ElementalCraft {
         ElementalFireNatureReactionsConfig.refreshCache();
         ElementalVisualConfig.refreshCache();
         ElementalThunderFrostReactionsConfig.refreshCache();
-        PotionStackHandler.applyCurrentValue();
     }
 
     public void onConfigLoad(ModConfigEvent.Loading event) {
         if (event.getConfig().getSpec() == ElementalConfig.SPEC) {
             ElementalConfig.refreshCache();
-            PotionStackHandler.applyCurrentValue();
-        }
+            }
         if (event.getConfig().getSpec() == ForcedItemConfig.SPEC) {
             ForcedItemHelper.clearCache();
         }
@@ -186,8 +183,7 @@ public class ElementalCraft {
             ElementalConfig.refreshCache();
             CustomBiomeBias.clearCache();
             ForcedAttributeHelper.clearCache();
-            PotionStackHandler.applyCurrentValue();
-        }
+            }
         if (event.getConfig().getSpec() == ForcedItemConfig.SPEC) {
             ForcedItemHelper.clearCache();
         }
@@ -211,7 +207,6 @@ public class ElementalCraft {
         ElementalFireNatureReactionsConfig.refreshCache();
         ElementalVisualConfig.refreshCache();
         ElementalThunderFrostReactionsConfig.refreshCache();
-        PotionStackHandler.applyCurrentValue();
     }
 
     public void onAddReloadListeners(AddServerReloadListenersEvent event) {

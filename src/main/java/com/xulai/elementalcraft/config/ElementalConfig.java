@@ -813,6 +813,7 @@ public final class ElementalConfig {
     public static List<? extends String> cachedRestraints = List.of();
     public static List<? extends String> cachedBlacklist = List.of();
 
+    public static boolean potionStack64Enabled = true;
     public static boolean mobFleeEnabled = true;
 
     public static boolean mobPotionThrowEnabled = true;
@@ -859,6 +860,7 @@ public final class ElementalConfig {
         cachedRestraints = ELEMENT_RESTRAINTS.get();
         cachedBlacklist = BLACKLISTED_ENTITIES.get();
 
+        potionStack64Enabled = POTION_STACK_64.get();
         mobFleeEnabled = MOB_FLEE_ENABLED.get();
 
         mobPotionThrowEnabled = MOB_POTION_THROW_ENABLED.get();

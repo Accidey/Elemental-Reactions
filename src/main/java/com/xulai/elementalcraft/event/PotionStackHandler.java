@@ -14,8 +14,8 @@ public class PotionStackHandler {
     @SubscribeEvent
     public static void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
         if (!ElementalConfig.POTION_STACK_64.get()) return;
-        event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+        event.modify(Items.POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+        event.modify(Items.SPLASH_POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+        event.modify(Items.LINGERING_POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
     }
 }
