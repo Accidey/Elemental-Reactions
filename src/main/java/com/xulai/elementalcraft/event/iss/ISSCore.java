@@ -134,15 +134,6 @@ public class ISSCore {
     static final String NBT_POLAR_BEAR_CAST = "EC_ISS_PolarBearCast";
     static final String NBT_POLAR_BEAR_COUNT = "EC_ISS_PolarBearCount";
 
-    static final Set<String> NO_AGGRESSIVE_SPELLS = Set.of(
-            "irons_spellbooks:heat_surge",
-            "irons_spellbooks:acid_orb",
-            "irons_spellbooks:oakskin",
-            "irons_spellbooks:fire_breath",
-            "irons_spellbooks:cone_of_cold",
-            "irons_spellbooks:electrocute"
-    );
-
     private static Object spellRegistryGetSpell;
     private static Object spellRegistryNone;
     private static Object abstractSpellOnCast;

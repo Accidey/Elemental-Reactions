@@ -75,6 +75,9 @@ public class SteamReactionHandler {
 
 
     private static final double STEAM_SCAN_RADIUS_MULTIPLIER = 1.0;
+    private static final int STEAM_BLINDNESS_TICKS = 100;
+    private static final int STEAM_BLINDNESS_REFRESH_THRESHOLD = 40;
+    private static final float MAX_VANILLA_CLOUD_RADIUS = 32.0F;
     private static final List<AreaEffectCloud> ACTIVE_STEAM_CLOUDS = new CopyOnWriteArrayList<>();
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -393,10 +396,11 @@ public class SteamReactionHandler {
             }
         }
         if ((isHighHeat || isCondensing) && !isFrostOwner) {
-            if (!entity.getPersistentData().contains(NBT_STEAM_BLINDNESS)) {
-                entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1000000, 0, false, true, true));
-                entity.getPersistentData().putBoolean(NBT_STEAM_BLINDNESS, true);
+            MobEffectInstance blindness = entity.getEffect(MobEffects.BLINDNESS);
+            if (blindness == null || blindness.getDuration() < STEAM_BLINDNESS_REFRESH_THRESHOLD) {
+                entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, STEAM_BLINDNESS_TICKS, 0, false, true, true));
             }
+            entity.getPersistentData().putBoolean(NBT_STEAM_BLINDNESS, true);
         } else {
             if (entity.getPersistentData().contains(NBT_STEAM_BLINDNESS)) {
                 entity.removeEffect(MobEffects.BLINDNESS);
@@ -464,7 +468,7 @@ public class SteamReactionHandler {
                 float finalDamage = damage * (1.0f - enchReduction);
 
                 if (finalDamage > 0 && !checkImmunity(entity)) {
-                    ElementDamageHelper.applyDamage(entity, damage, ModDamageTypes.source(entity.level(), ModDamageTypes.STEAM_SCALDING, heatSource));
+                    ElementDamageHelper.applyDamage(entity, finalDamage, ModDamageTypes.source(entity.level(), ModDamageTypes.STEAM_SCALDING, heatSource));
                     ScorchedHandler.igniteCreeperIfScorched(entity);
                     if (!entity.getPersistentData().getBoolean(NBT_STEAM_SCALDING_LOGGED)) {
                         DebugCommand.sendSteamScaldingTickLog(entity, baseDamage, levelMultiplier, type, elementMultiplier, preEnchDamage, fireProtLevel, genProtLevel, enchReduction, finalDamage);
@@ -883,6 +887,7 @@ public class SteamReactionHandler {
         float baseRadius = isHighHeat ? (float) ElementalFireNatureReactionsConfig.steamCloudRadius : (float) ElementalFireNatureReactionsConfig.steamCondensationRadius;
         float radiusInc = (float) ElementalFireNatureReactionsConfig.steamRadiusPerLevel;
         float radius = isHighHeat ? baseRadius + (level - 1.0f) * radiusInc : baseRadius;
+        radius = Math.min(radius, MAX_VANILLA_CLOUD_RADIUS);
 
         int duration = computeCloudDuration(isHighHeat, level);
 

@@ -148,6 +148,13 @@ public class StaticShockHandler {
         return ElementalConfig.matchesBlacklist(ElementalThunderFrostReactionsConfig.cachedParalysisImmunityBlacklist, entityId);
     }
 
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        activeElectrifications.clear();
+        waterElectrificationCooldowns.clear();
+        activeThunderStorms.clear();
+    }
+
     public static boolean blockStaticIfParalyzed(LivingEntity entity) {
         if (!entity.hasEffect(ModMobEffects.PARALYSIS)) return false;
         int remaining = entity.getEffect(ModMobEffects.PARALYSIS).getDuration();

@@ -183,11 +183,21 @@ public final class ForcedItemHelper {
 
         int rangeDiff = max - min;
 
-        double c1 = ElementalConfig.chance0_20;
-        double c2 = ElementalConfig.chance20_50;
-        double c3 = ElementalConfig.chance50_80;
+        double c1 = Math.max(0.0, ElementalConfig.chance0_20);
+        double c2 = Math.max(0.0, ElementalConfig.chance20_50);
+        double c3 = Math.max(0.0, ElementalConfig.chance50_80);
+        double c4 = Math.max(0.0, ElementalConfig.chance80_100);
 
-        double roll = ThreadLocalRandom.current().nextDouble();
+        double total = c1 + c2 + c3 + c4;
+        if (total <= 0.0) {
+            c1 = 1.0;
+            c2 = 1.0;
+            c3 = 1.0;
+            c4 = 1.0;
+            total = 4.0;
+        }
+
+        double roll = ThreadLocalRandom.current().nextDouble() * total;
         double s1 = c1;
         double s2 = s1 + c2;
         double s3 = s2 + c3;
@@ -214,6 +224,8 @@ public final class ForcedItemHelper {
         if (segmentMax < segmentMin) segmentMax = segmentMin;
 
         int result = segmentMin + ThreadLocalRandom.current().nextInt(segmentMax - segmentMin + 1);
-        return (result / 10) * 10;
+        int rounded = Math.round(result / 5.0f) * 5;
+        if (rounded > max) rounded = max;
+        return rounded;
     }
 }

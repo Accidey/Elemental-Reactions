@@ -65,6 +65,7 @@ public class ThunderSpellHandler {
     private static final String NBT_ISS_ACTIVE = "EC_ISS_Active";
     private static final String NBT_ISS_DAMAGE = "EC_ISS_Damage";
     private static final String NBT_ISS_ATTACKER = "EC_ISS_Attacker";
+    private static final String NBT_ISS_ATTACKER_LIST = "EC_ISS_Attackers";
     private static final String NBT_ISS_MAINHAND_ENCH = "EC_ISS_MainhandEnch";
     private static final String NBT_ISS_OFFHAND_ENCH = "EC_ISS_OffhandEnch";
     private static final String NBT_ISS_PARALYSIS_CD = "EC_ISS_ParalysisCooldown";
@@ -75,6 +76,12 @@ public class ThunderSpellHandler {
             BlockPos center, double range, long startTick, int duration,
             float recordedDamage, Set<UUID> damagedEntities, long lastParticleTick
     ) {}
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        ELECTROCUTING_CASTERS.clear();
+        ACTIVE_WATERS.clear();
+    }
 
     @SubscribeEvent
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
@@ -212,6 +219,7 @@ public class ThunderSpellHandler {
             data.putBoolean(NBT_ISS_ATTACKER + "Most" + enchSuffix, true);
             data.putBoolean(NBT_ISS_ACTIVE, true);
             data.putUUID(NBT_ISS_ATTACKER, attacker.getUUID());
+            rememberAttacker(data, attacker.getUUID());
             if (ElementUtils.getDisplayEnhancement(attacker, ElementType.THUNDER) > 0) {
                 data.putFloat(NBT_ISS_DAMAGE, event.getNewDamage());
             }
@@ -572,9 +580,33 @@ public class ThunderSpellHandler {
         });
     }
 
+    private static void rememberAttacker(CompoundTag data, UUID attackerId) {
+        String id = attackerId.toString();
+        ListTag list = data.getList(NBT_ISS_ATTACKER_LIST, net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); i++) {
+            if (id.equals(list.getString(i))) return;
+        }
+        list.add(net.minecraft.nbt.StringTag.valueOf(id));
+        data.put(NBT_ISS_ATTACKER_LIST, list);
+    }
+
     private static void restoreAttackerEnchantments(LivingEntity target, CompoundTag data) {
+        ListTag list = data.getList(NBT_ISS_ATTACKER_LIST, net.minecraft.nbt.Tag.TAG_STRING);
+        if (!list.isEmpty()) {
+            for (int i = 0; i < list.size(); i++) {
+                try {
+                    restoreEnchantmentsFor(target, data, UUID.fromString(list.getString(i)));
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            data.remove(NBT_ISS_ATTACKER_LIST);
+            return;
+        }
         if (!data.hasUUID(NBT_ISS_ATTACKER)) return;
-        UUID attackerId = data.getUUID(NBT_ISS_ATTACKER);
+        restoreEnchantmentsFor(target, data, data.getUUID(NBT_ISS_ATTACKER));
+    }
+
+    private static void restoreEnchantmentsFor(LivingEntity target, CompoundTag data, UUID attackerId) {
         String enchSuffix = "_" + attackerId;
         if (!data.getBoolean(NBT_ISS_ATTACKER + "Most" + enchSuffix)) return;
         data.remove(NBT_ISS_ATTACKER + "Most" + enchSuffix);

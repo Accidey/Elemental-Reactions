@@ -417,7 +417,7 @@ public class ReactionHandler {
             durationTicks = (int) (durationTicks * ElementalFireNatureReactionsConfig.sporeFrostDurationMultiplier);
         }
         double coldMult = ElementalFireNatureReactionsConfig.sporeColdBiomeDurationMultiplier;
-        if (coldMult < 1.0) {
+        if (coldMult != 1.0) {
             Level level = target.level();
             BlockPos pos = target.blockPosition();
             Biome biome = level.getBiome(pos).value();

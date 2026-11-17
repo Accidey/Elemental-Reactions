@@ -156,12 +156,6 @@ public class EffectHelper {
 
 
 
-    public static void playToxicBlast(Level level, Vec3 pos, double radius) {
-        if (!(level instanceof ServerLevel serverLevel)) return;
-        serverLevel.sendParticles(ParticleTypes.FLASH, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
-        playToxicBlastSmokeFog(serverLevel, pos.x, pos.y, pos.z, radius);
-    }
-
     public static void playToxicBlastSmokeFog(ServerLevel serverLevel, double x, double y, double z, double radius) {
         int totalParticles = (int) (radius * 24);
         int batches = 100;

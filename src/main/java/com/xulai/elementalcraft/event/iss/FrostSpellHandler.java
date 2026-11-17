@@ -23,6 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
@@ -183,9 +184,16 @@ public class FrostSpellHandler {
 
         if (wetnessLevel <= 0) return;
         if (FrostbiteHandler.isOnFreezeCooldown(entity)) return;
+        if (entity instanceof Player player && player.isCreative()) return;
+        if (FrostbiteHandler.isFreezeImmune(entity)) return;
+        int maxFreezeStacks = ElementalThunderFrostReactionsConfig.freezeMaxStacks;
+        if (maxFreezeStacks <= 0) return;
 
         int chilledLevel = chilledEffectInstance.getAmplifier() + 1;
         int freezeStacks = Math.max(chilledLevel, wetnessLevel);
+        if (freezeStacks > maxFreezeStacks) {
+            freezeStacks = maxFreezeStacks;
+        }
         int freezeDuration = freezeStacks * ElementalThunderFrostReactionsConfig.freezeDurationPerStackTicks;
         if (freezeDuration < 20) freezeDuration = 20;
 

@@ -21,7 +21,7 @@
     {
       "type": "patchouli:text",
       "title": "Thunder Counter",
-      "text": "$(#a0f)Thunder$() raises a storm ring around itself, expanding to $(thing)8 blocks$() over four seconds. Everything inside is struck for $(thing)2 damage every second$(), is $(thing)Paralysed$(), and gains $(thing)Static Shock$() charge.$(br2)Back off and wait it out - the ring does not follow you."
+      "text": "$(#a0f)Thunder$() raises a storm ring around itself, expanding to $(thing)8 blocks$() over four seconds. Everything inside is struck for $(thing)2 damage every second$(), is $(thing)Paralysed$(), and gains $(thing)Static Shock$() charge.$(br2)This lightning $(l)ignores$() Thunder resistance and static immunity - only leaving the ring or creative mode avoids it.$(br2)Back off and wait it out - the ring does not follow you."
     },
     {
       "type": "patchouli:text",

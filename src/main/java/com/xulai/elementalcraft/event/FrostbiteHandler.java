@@ -125,6 +125,12 @@ public class FrostbiteHandler {
         }
     }
 
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        activeFrostBursts.clear();
+        removedByClear.clear();
+    }
+
     public static void triggerFrostBurst(LivingEntity source) {
         if (!(source.level() instanceof ServerLevel sl)) return;
         net.minecraft.resources.ResourceKey<Level> dim = source.level().dimension();
@@ -712,7 +718,6 @@ public class FrostbiteHandler {
         }
 
 
-        // Heat source snap
         double heatMult = checkFrostbiteHeatAccelerator(entity, entity.level(), entity.blockPosition());
         boolean hasHeat = heatMult > 1.0;
         boolean hadHeat = data.getBoolean(NBT_FROST_HEAT_ACCEL);
@@ -739,7 +744,6 @@ public class FrostbiteHandler {
             }
         }
 
-        // Normal per-tick decay
         duration--;
         data.putInt(NBT_FROSTBITE_DURATION, duration);
 
@@ -974,8 +978,7 @@ public class FrostbiteHandler {
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide) return;
         if ((event.getEntity().hasEffect(ModMobEffects.FROSTBITE) || isTempFrostbite(event.getEntity()))
-                && event.getSource().is(DamageTypeTags.IS_FREEZING)
-                && !event.getSource().is(ModDamageTypes.FROSTBITE_THERMAL_SHOCK)) {
+                && event.getSource().is(DamageTypeTags.IS_FREEZING)) {
             event.setCanceled(true);
         }
     }
@@ -987,7 +990,7 @@ public class FrostbiteHandler {
 
         if (isFrozen(target)) {
             DamageSource source = event.getSource();
-            boolean isElemental = source.is(DamageTypeTags.IS_FIRE) || source.is(ModDamageTypes.FROSTBITE_THERMAL_SHOCK) || source.is(ModDamageTypes.LAVA_MAGIC) || source.is(ModDamageTypes.STATIC_SHOCK) || source.is(ModDamageTypes.SPORES) || source.is(ModDamageTypes.STEAM_SCALDING) || ISSCore.isISSMagicDamage(source);
+            boolean isElemental = source.is(DamageTypeTags.IS_FIRE) || source.is(ModDamageTypes.LAVA_MAGIC) || source.is(ModDamageTypes.STATIC_SHOCK) || source.is(ModDamageTypes.SPORES) || source.is(ModDamageTypes.STEAM_SCALDING) || ISSCore.isISSMagicDamage(source);
 
             if (source.getEntity() instanceof LivingEntity attacker) {
                 ElementType attackElement = ElementUtils.getConsistentAttackElement(source, attacker);

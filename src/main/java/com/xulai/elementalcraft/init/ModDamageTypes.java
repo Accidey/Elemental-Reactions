@@ -31,11 +31,6 @@ public class ModDamageTypes {
             ResourceLocation.fromNamespaceAndPath(ElementalCraft.MODID, "static_shock")
     );
 
-    public static final ResourceKey<DamageType> FROSTBITE_THERMAL_SHOCK = ResourceKey.create(
-            Registries.DAMAGE_TYPE,
-            ResourceLocation.fromNamespaceAndPath(ElementalCraft.MODID, "frostbite_thermal_shock")
-    );
-
     public static final ResourceKey<DamageType> FROSTBITE = ResourceKey.create(
             Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(ElementalCraft.MODID, "frostbite")

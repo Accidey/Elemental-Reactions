@@ -28,7 +28,7 @@ public class MobPotionThrowLogic {
 
     private static final double THROW_RANGE = 12.0;
     private static final int MAX_MISSES = 3;
-    private static final int ATTEMPT_INTERVAL = 40;
+    private static final int ATTEMPT_INTERVAL = 20;
     private static final int ROUND_THROWS = 3;
 
     private static final String NBT_BOTTLE_ROLLED = "EC_BottleRolled";

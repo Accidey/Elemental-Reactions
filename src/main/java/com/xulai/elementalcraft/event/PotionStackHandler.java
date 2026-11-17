@@ -11,12 +11,13 @@ import net.minecraft.world.item.Items;
 @EventBusSubscriber(modid = ElementalCraft.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class PotionStackHandler {
 
+    static final int STACK_LIMIT = 64;
+
     @SubscribeEvent
     public static void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
         if (!ElementalConfig.POTION_STACK_64.get()) return;
-        event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        ElementalCraft.LOGGER.info("[ElementalCraft] 原版药水堆叠上限已改为 64");
+        event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, STACK_LIMIT));
+        event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, STACK_LIMIT));
+        event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, STACK_LIMIT));
     }
 }

@@ -169,12 +169,6 @@ public class WetnessHandler {
     }
 
     private static void handleWetnessLogic(LivingEntity entity, boolean isSnowing) {
-        if (ScorchedHandler.isScorched(entity)) {
-            if (getWetnessLevel(entity) > 0) {
-                clearWetnessData(entity);
-            }
-            return;
-        }
         if (isImmune(entity)) {
             clearWetnessData(entity);
             return;
@@ -418,11 +412,15 @@ public class WetnessHandler {
         if (level.getGameTime() < cooldownEnd) return;
         int wetnessLevel = getWetnessLevel(entity);
         if (wetnessLevel <= 0) return;
+        int maxFreezeStacks = ElementalThunderFrostReactionsConfig.freezeMaxStacks;
+        if (maxFreezeStacks <= 0) return;
+        if (entity instanceof Player player && player.isCreative()) return;
         double effectiveChance = chance + (wetnessLevel - 1) * ElementalThunderFrostReactionsConfig.wetnessColdBiomeFreezeLevelBonus;
         float roll = RANDOM.nextFloat();
         if (roll < effectiveChance) {
-            int freezeDuration = ElementalThunderFrostReactionsConfig.freezeDurationPerStackTicks * wetnessLevel;
-            int freezeAmplifier = Math.min(wetnessLevel - 1, ElementalThunderFrostReactionsConfig.freezeMaxStacks - 1);
+            int freezeStacks = Math.min(wetnessLevel, maxFreezeStacks);
+            int freezeDuration = ElementalThunderFrostReactionsConfig.freezeDurationPerStackTicks * freezeStacks;
+            int freezeAmplifier = freezeStacks - 1;
             if (DebugMode.hasAnyDebugEnabled() && entity instanceof Player) {
                 double dbTemp = biome.getBaseTemperature();
                 boolean precipitating = level.isRaining() && level.canSeeSky(pos);

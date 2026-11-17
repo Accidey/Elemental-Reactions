@@ -80,6 +80,10 @@ public class NbtCleanupHandler {
         data.remove("EC_SteamCondensationTimer");
         data.remove("EC_SteamAttackerCooldown");
         data.remove("EC_SteamBlindness");
+        net.minecraft.world.effect.MobEffectInstance steamBlindness = player.getEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);
+        if (steamBlindness != null && steamBlindness.getDuration() > 24000) {
+            player.removeEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);
+        }
         data.remove("EC_SteamScaldingLogged");
         data.remove("EC_FrostedCloudUUID");
         data.remove("EC_StaticCloudUUID");

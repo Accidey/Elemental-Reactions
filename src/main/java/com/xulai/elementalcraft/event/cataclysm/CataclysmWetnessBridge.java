@@ -107,7 +107,7 @@ public class CataclysmWetnessBridge {
 
         if (ModMobEffects.SPORES.isBound() && entity.hasEffect(ModMobEffects.SPORES)) {
             boolean hasStatic = data.getInt(StaticShockHandler.NBT_STATIC_STACKS) > 0;
-            boolean hasFrostbite = FrostbiteHandler.isFrozen(entity) || FrostbiteHandler.isTempFrostbite(entity);
+            boolean hasFrostbite = FrostbiteHandler.isFrozen(entity) || FrostbiteHandler.hasFrostbite(entity) || FrostbiteHandler.isTempFrostbite(entity);
             if (!hasStatic && !hasFrostbite) {
                 WetnessHandler.convertWetnessToSpores(entity);
                 return false;

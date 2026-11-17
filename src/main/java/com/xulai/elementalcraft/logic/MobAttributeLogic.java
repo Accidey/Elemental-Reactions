@@ -145,7 +145,7 @@ public class MobAttributeLogic {
         ElementType resistType;
         if (attackType != null && ThreadLocalRandom.current().nextDouble() < ElementalConfig.counterResistChance) {
             resistType = AttributeEquipUtils.getCounterElement(attackType);
-            if (blocked.contains(resistType)) {
+            if (resistType == null || resistType == ElementType.NONE || blocked.contains(resistType)) {
                 resistType = AttributeEquipUtils.randomNonNoneElement(blocked);
             }
         } else {
@@ -363,6 +363,7 @@ public class MobAttributeLogic {
     private static final String NBT_FLEE_STUCK_TICKS = "EC_FleeStuckTicks";
     private static final String NBT_FLEE_LAST_X = "EC_FleeLastX";
     private static final String NBT_FLEE_LAST_Z = "EC_FleeLastZ";
+    private static final String NBT_FLEE_ORIGINAL_NO_AI = "EC_FleeOriginalNoAi";
     private static final int MAX_FLEE_TICKS = 200;
     private static final String NBT_DISORIENTED = "ec_disoriented";
     private static final int DISORIENTED_TICKS = 10;
@@ -457,6 +458,9 @@ public class MobAttributeLogic {
         if (target instanceof Mob mob) {
             mob.setTarget(null);
             mob.setLastHurtByMob(null);
+            if (!data.contains(NBT_FLEE_ORIGINAL_NO_AI)) {
+                data.putBoolean(NBT_FLEE_ORIGINAL_NO_AI, mob.isNoAi());
+            }
             mob.setNoAi(true);
         }
         double moveDx = path[0] - target.getX();
@@ -620,9 +624,9 @@ public class MobAttributeLogic {
         data.putBoolean("EC_FleeActive", false);
         if (entity instanceof Mob mob) {
             boolean aiLocked = entity.hasEffect(ModMobEffects.FREEZE) || entity.hasEffect(ModMobEffects.PARALYSIS);
-            if (!aiLocked) {
-                mob.setNoAi(data.getBoolean("EC_SharedOriginalNoAi"));
-                data.remove("EC_SharedOriginalNoAi");
+            if (!aiLocked && data.contains(NBT_FLEE_ORIGINAL_NO_AI)) {
+                mob.setNoAi(data.getBoolean(NBT_FLEE_ORIGINAL_NO_AI));
+                data.remove(NBT_FLEE_ORIGINAL_NO_AI);
             }
         }
     }
