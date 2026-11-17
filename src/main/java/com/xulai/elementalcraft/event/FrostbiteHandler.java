@@ -990,8 +990,7 @@ duration--;
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide()) return;
         if ((event.getEntity().hasEffect(ModMobEffects.FROSTBITE) || isTempFrostbite(event.getEntity()))
-                && event.getSource().is(DamageTypeTags.IS_FREEZING)
-                && !event.getSource().is(ModDamageTypes.FROSTBITE_THERMAL_SHOCK)) {
+                && event.getSource().is(DamageTypeTags.IS_FREEZING)) {
             event.setCanceled(true);
         }
     }
@@ -1003,7 +1002,7 @@ duration--;
 
         if (isFrozen(target)) {
             DamageSource source = event.getSource();
-            boolean isElemental = source.is(DamageTypeTags.IS_FIRE) || source.is(ModDamageTypes.FROSTBITE_THERMAL_SHOCK) || source.is(ModDamageTypes.LAVA_MAGIC) || source.is(ModDamageTypes.STATIC_SHOCK) || source.is(ModDamageTypes.SPORES) || source.is(ModDamageTypes.STEAM_SCALDING);
+            boolean isElemental = source.is(DamageTypeTags.IS_FIRE) || source.is(ModDamageTypes.LAVA_MAGIC) || source.is(ModDamageTypes.STATIC_SHOCK) || source.is(ModDamageTypes.SPORES) || source.is(ModDamageTypes.STEAM_SCALDING);
 
             if (source.getEntity() instanceof LivingEntity attacker) {
                 ElementType attackElement = ElementUtils.getConsistentAttackElement(source, attacker);

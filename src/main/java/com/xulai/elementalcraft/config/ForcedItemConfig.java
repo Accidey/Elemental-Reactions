@@ -49,6 +49,8 @@ public final class ForcedItemConfig {
                         "Format: \"ItemID,EnhanceID,EnhancePoints,ResistID,ResistPoints\"",
                         "格式：\"物品ID,强化属性,强化点数,抗性属性,抗性点数\"",
                         "Points support fixed values or ranges (e.g., 100 or 50-200). Leave attribute ID empty for none.",
+                        "Range results follow the four chance_* buckets, then round to the nearest multiple of 5.",
+                        "The rolled points are shared by every item of the same type.",
                         "点数支持固定值或范围（如 100 或 50-200），留空属性表示无。",
                         "Examples / 示例：",
                         "  \"minecraft:netherite_chestplate,fire,200,thunder,150\"   # Netherite Chest: Fire Enhance 200 + Thunder Resist 150 / 下界合金胸甲：火强化200 + 雷抗150",

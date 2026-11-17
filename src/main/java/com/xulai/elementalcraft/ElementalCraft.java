@@ -18,6 +18,7 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ConfigTracker;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -55,7 +56,6 @@ public class ElementalCraft {
 
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListeners);
 
-        LOGGER.info("[ElementalCraft] Mod Constructed!");
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
@@ -73,7 +73,6 @@ public class ElementalCraft {
                     migrateLegacyFilesInside(oldDir, newDir);
                 } else {
                     Files.move(oldDir, newDir);
-                    LOGGER.info("[ElementalCraft] 旧配置目录已重命名为 Elemental_Reactions");
                 }
                 renameLegacyFiles(newDir);
                 return;
@@ -148,10 +147,8 @@ public class ElementalCraft {
             Path newPath = dir.resolve(newFiles[i]);
             if (Files.exists(newPath)) {
                 Files.delete(oldPath);
-                LOGGER.info("[ElementalCraft] 旧配置文件 {} 已删除（新文件已存在）", legacyFiles[i]);
             } else {
                 Files.move(oldPath, newPath);
-                LOGGER.info("[ElementalCraft] 旧配置文件已重命名为 {}", newFiles[i]);
             }
         }
     }
@@ -161,7 +158,6 @@ public class ElementalCraft {
         ElementalFireNatureReactionsConfig.refreshCache();
         ElementalVisualConfig.refreshCache();
         ElementalThunderFrostReactionsConfig.refreshCache();
-        LOGGER.info("[ElementalCraft] Common Setup: Config cache initialized.");
     }
 
     public void onConfigLoad(ModConfigEvent.Loading event) {
@@ -169,22 +165,18 @@ public class ElementalCraft {
             ElementalConfig.refreshCache();
             CustomBiomeBias.clearCache();
             ForcedAttributeHelper.clearCache();
-            LOGGER.info("[ElementalCraft] Config Loaded: elemental-common.toml");
         }
         if (event.getConfig().getSpec() == ForcedItemConfig.SPEC) {
             ForcedItemHelper.clearCache();
-            LOGGER.info("[ElementalCraft] Config Loaded: elemental-forced-items.toml");
         }
         if (event.getConfig().getSpec() == ElementalFireNatureReactionsConfig.SPEC) {
             ElementalFireNatureReactionsConfig.refreshCache();
-            LOGGER.info("[ElementalCraft] Config Loaded: elemental-fire-nature-reactions.toml");
         }
         if (event.getConfig().getSpec() == ElementalVisualConfig.SPEC) {
             ElementalVisualConfig.refreshCache();
         }
         if (event.getConfig().getSpec() == ElementalThunderFrostReactionsConfig.SPEC) {
             ElementalThunderFrostReactionsConfig.refreshCache();
-            LOGGER.info("[ElementalCraft] Config Loaded: elemental-thunder-frost-reactions.toml");
         }
     }
 
@@ -193,23 +185,30 @@ public class ElementalCraft {
             ElementalConfig.refreshCache();
             CustomBiomeBias.clearCache();
             ForcedAttributeHelper.clearCache();
-            LOGGER.info("[ElementalCraft] Config reloaded from file: elemental-common.toml");
         }
         if (event.getConfig().getSpec() == ForcedItemConfig.SPEC) {
             ForcedItemHelper.clearCache();
-            LOGGER.info("[ElementalCraft] Config reloaded from file: elemental-forced-items.toml");
         }
         if (event.getConfig().getSpec() == ElementalFireNatureReactionsConfig.SPEC) {
             ElementalFireNatureReactionsConfig.refreshCache();
-            LOGGER.info("[ElementalCraft] Config reloaded from file: elemental-fire-nature-reactions.toml");
         }
         if (event.getConfig().getSpec() == ElementalVisualConfig.SPEC) {
             ElementalVisualConfig.refreshCache();
         }
         if (event.getConfig().getSpec() == ElementalThunderFrostReactionsConfig.SPEC) {
             ElementalThunderFrostReactionsConfig.refreshCache();
-            LOGGER.info("[ElementalCraft] Config reloaded from file: elemental-thunder-frost-reactions.toml");
         }
+    }
+
+    public static void reloadAllConfigs() {
+        ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.LOCAL, FMLPaths.CONFIGDIR.get());
+        ElementalConfig.refreshCache();
+        CustomBiomeBias.clearCache();
+        ForcedAttributeHelper.clearCache();
+        ForcedItemHelper.clearCache();
+        ElementalFireNatureReactionsConfig.refreshCache();
+        ElementalVisualConfig.refreshCache();
+        ElementalThunderFrostReactionsConfig.refreshCache();
     }
 
     public void onAddReloadListeners(AddServerReloadListenersEvent event) {

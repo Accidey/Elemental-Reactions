@@ -322,10 +322,10 @@ public class ElementalFireNatureReactionsConfig {
             "Controls base radius, duration, scan interval, and vertical ceiling of steam clouds.");
 
     STEAM_CLOUD_RADIUS = BUILDER
-            .comment("蒸汽云的基础半径（格）。",
+            .comment("蒸汽云的基础半径（格），上限 32 格（原版云半径硬上限）。",
                     "Base radius (blocks) for steam clouds.",
                     "Default: 2.0 / 默认：2.0")
-            .defineInRange("steam_cloud_radius", 2.0, 0.5, 1000.0);
+            .defineInRange("steam_cloud_radius", 2.0, 0.5, 32.0);
 
     STEAM_RADIUS_PER_LEVEL = BUILDER
             .comment("每增加一级（潮湿层数），蒸汽云增加的半径（格）。",
@@ -372,10 +372,10 @@ public class ElementalFireNatureReactionsConfig {
             .defineInRange("steam_condensation_delay", 100, 1, 24000);
 
     STEAM_CONDENSATION_RADIUS = BUILDER
-            .comment("低温蒸汽云的半径（格）。",
+            .comment("低温蒸汽云的半径（格），上限 32 格（原版云半径硬上限）。",
                     "Radius (blocks) for Low-Heat Steam clouds.",
                     "Default: 3.0 / 默认：3.0")
-            .defineInRange("steam_condensation_radius", 3.0, 0.5, 1000.0);
+            .defineInRange("steam_condensation_radius", 3.0, 0.5, 32.0);
 
     STEAM_CONDENSATION_DURATION_BASE = BUILDER
             .comment("低温蒸汽云的基础持续时间（Tick）。",
@@ -656,7 +656,9 @@ public class ElementalFireNatureReactionsConfig {
 
     BUILDER.push("scorched_damage_multipliers");
     BUILDER.comment("Elemental Damage Multipliers against Scorched Targets",
-                    "对灼烧目标的元素伤害倍率");
+                    "对灼烧目标的元素伤害倍率",
+                    "Also multiplies the per-second Scorched damage tick for targets of that element.",
+                    "同时作为该属性目标每秒灼烧伤害的倍率。");
 
     SCORCHED_FIRE_DMG_MULTIPLIER = BUILDER
             .comment("Damage multiplier when Fire attacks a scorched target.",

@@ -438,7 +438,9 @@ public final class ElementalThunderFrostReactionsConfig {
 
         COUNTER_LIGHTNING_DAMAGE = BUILDER
                 .comment("雷霆反制召唤的闪电造成的伤害。",
+                         "该伤害无视雷霆属性抗性与静电免疫黑名单，只被创造模式、无敌与伤害免疫拦截。",
                          "Damage dealt by the lightning bolt summoned by Thunder Counter.",
+                         "This damage ignores Thunder resistance and the static immunity blacklist; only creative mode, invulnerability and damage immunity stop it.",
                          "Default: 2.0 / 默认：2.0")
                 .defineInRange("lightning_damage", 2.0, 0.0, 100.0);
 
@@ -886,10 +888,11 @@ public final class ElementalThunderFrostReactionsConfig {
 
 
         FROST_COUNTER_MAX_RADIUS = BUILDER
-                .comment("冰暴霜冻环的最大半径（格）。达到此半径后霜冻环消失。",
-                         "Maximum radius (blocks) of the Ice Burst frost ring. The ring disappears upon reaching this radius.",
-                         "Default: 8.0 / 默认：8.0")
-                .defineInRange("max_radius", 8.0, 1.0, 50.0);
+                .comment("冰暴霜冻环的最大半径（格）。达到此半径后霜冻环消失。上限 32 格（原版云半径硬上限）。",
+                         "Maximum radius (blocks) of the Ice Burst frost ring. The ring disappears upon reaching this radius. Capped at 32 by the vanilla cloud radius limit.",
+                         "Default: 8.0 / 默认：8.0",
+                         "Range: 1.0 ~ 32.0")
+                .defineInRange("max_radius", 8.0, 1.0, 32.0);
 
 
         FROST_COUNTER_EXPANSION_SPEED = BUILDER

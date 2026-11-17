@@ -29,11 +29,12 @@ public final class BiomeAttributeBias {
             Map<ElementType, Double> customBias = CustomBiomeBias.getCustomBias(biomeId);
             double totalCustom = customBias.values().stream().mapToDouble(Double::doubleValue).sum();
             if (totalCustom > 0) {
-                double roll = RANDOM.nextDouble() * totalCustom;
+                double scale = totalCustom > 100.0 ? 100.0 / totalCustom : 1.0;
+                double roll = RANDOM.nextDouble() * 100.0;
                 double current = 0;
                 for (Map.Entry<ElementType, Double> entry : customBias.entrySet()) {
                     if (entry.getValue() > 0) {
-                        current += entry.getValue();
+                        current += entry.getValue() * scale;
                         if (roll < current) {
                             return entry.getKey();
                         }

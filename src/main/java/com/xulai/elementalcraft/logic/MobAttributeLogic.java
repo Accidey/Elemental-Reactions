@@ -298,6 +298,7 @@ public class MobAttributeLogic {
     private static final String NBT_FLEE_STUCK_TICKS = "EC_FleeStuckTicks";
     private static final String NBT_FLEE_LAST_X = "EC_FleeLastX";
     private static final String NBT_FLEE_LAST_Z = "EC_FleeLastZ";
+    private static final String NBT_FLEE_ORIGINAL_NO_AI = "EC_FleeOriginalNoAi";
     private static final int MAX_FLEE_TICKS = 200;
     private static final String NBT_DISORIENTED = "ec_disoriented";
     private static final int DISORIENTED_TICKS = 10;
@@ -384,6 +385,9 @@ public class MobAttributeLogic {
         if (target instanceof Mob mob) {
             mob.setTarget(null);
             mob.setLastHurtByMob(null);
+            if (!data.contains(NBT_FLEE_ORIGINAL_NO_AI)) {
+                data.putBoolean(NBT_FLEE_ORIGINAL_NO_AI, mob.isNoAi());
+            }
             mob.setNoAi(true);
         }
         double moveDx = path[0] - target.getX();
@@ -546,7 +550,12 @@ public class MobAttributeLogic {
             if (entity.hasEffect(ModMobEffects.FREEZE) || entity.hasEffect(ModMobEffects.PARALYSIS)) {
                 return;
             }
-            mob.setNoAi(false);
+            if (data.contains(NBT_FLEE_ORIGINAL_NO_AI)) {
+                mob.setNoAi(data.getBooleanOr(NBT_FLEE_ORIGINAL_NO_AI, false));
+                data.remove(NBT_FLEE_ORIGINAL_NO_AI);
+            } else {
+                mob.setNoAi(false);
+            }
         }
     }
 

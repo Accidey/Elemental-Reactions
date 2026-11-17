@@ -17,6 +17,5 @@ public class PotionStackHandler {
         event.modify(Items.POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
         event.modify(Items.SPLASH_POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
         event.modify(Items.LINGERING_POTION, (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
-        ElementalCraft.LOGGER.info("[ElementalCraft] 原版药水堆叠上限已改为 64");
     }
 }
