@@ -218,7 +218,11 @@ public class ElementalCraft {
     }
 
     public static void reloadAllConfigs() {
-        ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
+        try {
+            ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
+        } catch (Exception e) {
+            LOGGER.warn("[ElementalCraft] 配置重载失败: {}", e.getMessage());
+        }
         ElementalConfig.refreshCache();
         CustomBiomeBias.clearCache();
         ForcedAttributeHelper.clearCache();

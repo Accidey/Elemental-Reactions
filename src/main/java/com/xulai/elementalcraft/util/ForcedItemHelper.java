@@ -225,6 +225,7 @@ public final class ForcedItemHelper {
 
         int result = segmentMin + ThreadLocalRandom.current().nextInt(segmentMax - segmentMin + 1);
         int rounded = Math.round(result / 5.0f) * 5;
+        if (rounded < min) rounded = min;
         if (rounded > max) rounded = max;
         return rounded;
     }
