@@ -80,14 +80,14 @@ public class InventoryAutoForceEvents {
         if (armorData != null && armorData.enhanceType() != null && armorData.enhancePoints() > 0) {
             desired.putString("enhance", armorData.enhanceType().getId());
             int enhancePerLevel = ElementalConfig.getStrengthPerLevel();
-            int enhanceMaxLevel = Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel);
+            int enhanceMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel));
             enhanceLevel = Math.max(1, Math.min(enhanceMaxLevel, armorData.enhancePoints() / enhancePerLevel));
             desired.putInt("enhanceLevel", enhanceLevel);
         }
         if (armorData != null && armorData.resistType() != null && armorData.resistPoints() > 0) {
             desired.putString("resist", armorData.resistType().getId());
             int resistPerLevel = ElementalConfig.getResistPerLevel();
-            int resistMaxLevel = Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel);
+            int resistMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel));
             resistLevel = Math.max(1, Math.min(resistMaxLevel, armorData.resistPoints() / resistPerLevel));
             desired.putInt("resistLevel", resistLevel);
         }

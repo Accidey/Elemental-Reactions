@@ -10,6 +10,7 @@ import com.xulai.elementalcraft.config.ElementalThunderFrostReactionsConfig;
 import com.xulai.elementalcraft.config.ElementalVisualConfig;
 import com.xulai.elementalcraft.config.ForcedItemConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
+import com.xulai.elementalcraft.event.ElementalEnchantmentHandler;
 import com.xulai.elementalcraft.event.TooltipEvents;
 import com.xulai.elementalcraft.network.FireCounterLockPacket;
 import com.xulai.elementalcraft.potion.ModMobEffects;
@@ -62,9 +63,11 @@ public class ElementalCraft {
         modEventBus.addListener(this::onConfigReload);
         modEventBus.addListener(this::onConfigLoad);
         modEventBus.addListener(this::registerPayloads);
+        modEventBus.addListener(ElementalEnchantmentHandler::onBuildCreativeTab);
 
         NeoForge.EVENT_BUS.register(TooltipEvents.class);
         NeoForge.EVENT_BUS.register(ModCommands.class);
+        NeoForge.EVENT_BUS.addListener(ElementalEnchantmentHandler::onAnvilUpdate);
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListeners);
     }
 

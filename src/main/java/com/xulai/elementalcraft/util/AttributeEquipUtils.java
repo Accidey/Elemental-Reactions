@@ -41,8 +41,7 @@ public class AttributeEquipUtils {
             levels[chosen]++;
         }
 
-        int maxConfigLevel = ElementalConfig.getMaxStatCap() / pointsPerLevel;
-        if (maxConfigLevel <= 0) maxConfigLevel = 1;
+        int maxConfigLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / pointsPerLevel));
 
         for (int i = 0; i < pieceCount; i++) {
             if (levels[i] > maxConfigLevel) levels[i] = maxConfigLevel;
@@ -67,8 +66,7 @@ public class AttributeEquipUtils {
 
         if (pointsPerLevelDivider <= 0) pointsPerLevelDivider = 1;
 
-        int maxConfigLevel = ElementalConfig.getMaxStatCap() / pointsPerLevelDivider;
-        if (maxConfigLevel <= 0) maxConfigLevel = 1;
+        int maxConfigLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / pointsPerLevelDivider));
 
         int enhLv = (enhPoints > 0) ? Math.max(1, Math.min(maxConfigLevel, enhPoints / pointsPerLevelDivider)) : 0;
         int resLv = (resPoints > 0) ? Math.max(1, Math.min(maxConfigLevel, resPoints / pointsPerLevelDivider)) : 0;
