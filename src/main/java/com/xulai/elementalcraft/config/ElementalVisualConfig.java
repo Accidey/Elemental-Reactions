@@ -498,17 +498,22 @@ public class ElementalVisualConfig {
                 .push("global");
 
         GLOBAL_VISIBILITY_CHECK_ENABLED = BUILDER
-                .comment("Whether to check if the projectile is within players' view distance before spawning particles. Disabling may increase server load.",
+                .comment(
                         "是否在生成粒子前检查投射物是否在玩家视距内。禁用可能增加服务器负载。",
-                        "Default: true / 默认：true")
+                        "Whether to check if the projectile is within players' view distance before spawning particles. Disabling may increase server load.",
+                        "Default: true / 默认：true"
+                )
                 .define("visibility_check_enabled", true);
 
         BUILDER.comment(" ");
 
         GLOBAL_VIEW_DISTANCE_MULTIPLIER = BUILDER
-                .comment("Multiplier for the view distance threshold. Larger values make particles visible from farther away.",
+                .comment(
                         "视距阈值的倍数。值越大，粒子在更远处可见。",
-                        "Default: 1.0 / 默认：1.0")
+                        "Multiplier for the view distance threshold. Larger values make particles visible from farther away.",
+                        "Default: 1.0 / 默认：1.0",
+                        "Range: 0.5 ~ 3.0"
+                )
                 .defineInRange("view_distance_multiplier", 1.0, 0.5, 3.0);
 
         BUILDER.pop();
@@ -516,133 +521,180 @@ public class ElementalVisualConfig {
         BUILDER.comment("Fire Attribute Visuals", "赤焰属性特效")
                 .push("fire_visuals");
 
+        BUILDER.comment(" ");
+
         FIRE_MELEE_ENABLED = BUILDER
-                .comment("Whether to enable Fire attribute melee visual effects (Swing Trail & Impact).",
+                .comment(
                         "是否开启赤焰属性的近战视觉特效（包含挥动轨迹和命中爆裂）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Fire attribute melee visual effects (Swing Trail & Impact).",
+                        "Default: true / 默认：true"
+                )
                 .define("fire_melee_enabled", true);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ENABLED = BUILDER
-                .comment("Whether to enable Fire attribute ranged visual effects (Projectile Trail & Impact).",
+                .comment(
                         "是否开启赤焰属性的远程视觉特效（包含弹射物飞行拖尾和命中爆裂）。",
-                        "Disable this can improve performance on servers with many entities.",
                         "在实体较多的服务器上关闭此项可以提高性能。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Fire attribute ranged visual effects (Projectile Trail & Impact).",
+                        "Disable this can improve performance on servers with many entities.",
+                        "Default: true / 默认：true"
+                )
                 .define("fire_ranged_enabled", true);
 
         BUILDER.comment("Fire Melee Swing Visuals", "赤焰近战挥动特效")
                 .push("melee");
 
+        BUILDER.comment(" ");
+
         FIRE_MELEE_RADIUS = BUILDER
-                .comment("Radius of the melee swing arc (in blocks). Larger values make the arc wider.",
+                .comment(
                         "近战挥动弧形的半径（方块距离）。数值越大，弧形范围越宽。",
-                        "Default: 2.2 / 默认：2.2")
+                        "Radius of the melee swing arc (in blocks). Larger values make the arc wider.",
+                        "Default: 2.2 / 默认：2.2",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("radius", 2.2, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_BASE_ANGLE_DEGREES = BUILDER
-                .comment("Base angle of the swing arc in degrees. This angle is multiplied by the angle multiplier.",
+                .comment(
                         "挥动弧形的基准角度（度数）。该角度会与角度乘数相乘得到最终角度。",
-                        "Default: 50.0 / 默认：50.0")
+                        "Base angle of the swing arc in degrees. This angle is multiplied by the angle multiplier.",
+                        "Default: 50.0 / 默认：50.0",
+                        "Range: 10.0 ~ 180.0"
+                )
                 .defineInRange("base_angle_degrees", 50.0, 10.0, 180.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_ANGLE_MULTIPLIER_BASE = BUILDER
-                .comment("Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                .comment(
                         "挥动角度的基础乘数。最终角度 = 基准角度 × (基础乘数 + 等级 × 每等级增量)。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("angle_multiplier_base", 0.3, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_ANGLE_MULTIPLIER_PER_TIER = BUILDER
-                .comment("Additional angle multiplier per visual tier. Higher tiers make the swing wider.",
+                .comment(
                         "每个视觉等级增加的额外角度乘数。等级越高，挥动范围越宽。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Additional angle multiplier per visual tier. Higher tiers make the swing wider.",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("angle_multiplier_per_tier", 0.2, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_PARTICLE_COUNT_BASE = BUILDER
-                .comment("Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                .comment(
                         "挥动弧线上粒子的基础数量。实际数量 = 基数 × 角度乘数 + 偏移量。",
-                        "Default: 15 / 默认：15")
+                        "Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                        "Default: 15 / 默认：15",
+                        "Range: 5 ~ 50"
+                )
                 .defineInRange("particle_count_base", 15, 5, 50);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_PARTICLE_COUNT_OFFSET = BUILDER
-                .comment("Offset added to the particle count. Prevents zero particles at low multipliers.",
+                .comment(
                         "粒子数量的偏移值，避免乘数过小时粒子数为零。",
-                        "Default: 3 / 默认：3")
+                        "Offset added to the particle count. Prevents zero particles at low multipliers.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("particle_count_offset", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_WAVE_AMPLITUDE = BUILDER
-                .comment("Amplitude of the sine wave offset along the arc. Adds a wavy effect.",
+                .comment(
                         "沿弧形轨迹的正弦波偏移幅度，增加飘动感。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Amplitude of the sine wave offset along the arc. Adds a wavy effect.",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("wave_amplitude", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_WAVE_FREQUENCY = BUILDER
-                .comment("Frequency of the sine wave offset (multiplied by PI). Higher values create more waves.",
+                .comment(
                         "正弦波偏移的频率（乘以π后的倍数）。值越大，波动越密集。",
-                        "Default: 4.0 / 默认：4.0")
+                        "Frequency of the sine wave offset (multiplied by PI). Higher values create more waves.",
+                        "Default: 4.0 / 默认：4.0",
+                        "Range: 0.0 ~ 10.0"
+                )
                 .defineInRange("wave_frequency", 4.0, 0.0, 10.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_SOUL_FLAME_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning a Soul Flame particle per position when tier >= 2.",
+                .comment(
                         "当视觉等级 ≥ 2 时，每个粒子位置生成灵魂火焰粒子的概率（0-1）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Probability (0-1) of spawning a Soul Flame particle per position when tier >= 2.",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("soul_flame_chance", 0.4, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_LAVA_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning a Lava particle per position when tier >= 3.",
+                .comment(
                         "当视觉等级 ≥ 3 时，每个粒子位置生成熔岩粒子的概率（0-1）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Probability (0-1) of spawning a Lava particle per position when tier >= 3.",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("lava_chance", 0.3, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_SOUL_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning a Soul particle per position when tier >= 4.",
+                .comment(
                         "当视觉等级 ≥ 4 时，每个粒子位置生成灵魂粒子的概率（0-1）。",
-                        "Default: 0.25 / 默认：0.25")
+                        "Probability (0-1) of spawning a Soul particle per position when tier >= 4.",
+                        "Default: 0.25 / 默认：0.25",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("soul_chance", 0.25, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_ENABLE_SOUL_FLAME = BUILDER
-                .comment("Whether to allow Soul Flame particles in melee swings (tier >= 2).",
+                .comment(
                         "是否允许在近战挥动中生成灵魂火焰粒子（等级 ≥ 2）。",
-                        "Default: true / 默认：true")
+                        "Whether to allow Soul Flame particles in melee swings (tier >= 2).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_soul_flame", true);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_ENABLE_LAVA = BUILDER
-                .comment("Whether to allow Lava particles in melee swings (tier >= 3).",
+                .comment(
                         "是否允许在近战挥动中生成熔岩粒子（等级 ≥ 3）。",
-                        "Default: true / 默认：true")
+                        "Whether to allow Lava particles in melee swings (tier >= 3).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_lava", true);
 
         BUILDER.comment(" ");
 
         FIRE_MELEE_ENABLE_SOUL = BUILDER
-                .comment("Whether to allow Soul particles in melee swings (tier >= 4).",
+                .comment(
                         "是否允许在近战挥动中生成灵魂粒子（等级 ≥ 4）。",
-                        "Default: true / 默认：true")
+                        "Whether to allow Soul particles in melee swings (tier >= 4).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_soul", true);
 
         BUILDER.pop();
@@ -653,66 +705,90 @@ public class ElementalVisualConfig {
         BUILDER.comment("Helix Geometry", "螺旋线几何参数")
                 .push("geometry");
 
+        BUILDER.comment(" ");
+
         FIRE_RANGED_OUTER_REVERSE_ROTATION = BUILDER
-                .comment("Whether the outer helix rotates in reverse direction (clockwise).",
+                .comment(
                         "外圈螺旋线是否反向旋转（顺时针）。",
-                        "Default: true / 默认：true")
+                        "Whether the outer helix rotates in reverse direction (clockwise).",
+                        "Default: true / 默认：true"
+                )
                 .define("outer_reverse_rotation", true);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_INNER_REVERSE_ROTATION = BUILDER
-                .comment("Whether the inner helix rotates in reverse direction.",
+                .comment(
                         "内圈螺旋线是否反向旋转。",
-                        "Default: false / 默认：false")
+                        "Whether the inner helix rotates in reverse direction.",
+                        "Default: false / 默认：false"
+                )
                 .define("inner_reverse_rotation", false);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_CONE_MAX_RADIUS = BUILDER
-                .comment("Maximum radius of the outer helix (in blocks).",
+                .comment(
                         "外圈螺旋线的最大半径（方块）。",
-                        "Default: 2.4 / 默认：2.4")
+                        "Maximum radius of the outer helix (in blocks).",
+                        "Default: 2.4 / 默认：2.4",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("cone_max_radius", 2.4, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_BACK_OFFSET_START = BUILDER
-                .comment("Offset distance behind the projectile where the helix starts (in blocks).",
+                .comment(
                         "螺旋线起点位于投射物后方的偏移距离（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Offset distance behind the projectile where the helix starts (in blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 2.0"
+                )
                 .defineInRange("back_offset_start", 0.3, 0.0, 2.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ROTATION_SPEED = BUILDER
-                .comment("Rotation speed of the helix (radians per tick). Higher values spin faster.",
+                .comment(
                         "螺旋线的旋转角速度（弧度/ tick）。值越大旋转越快。",
-                        "Default: 3.0 / 默认：3.0")
+                        "Rotation speed of the helix (radians per tick). Higher values spin faster.",
+                        "Default: 3.0 / 默认：3.0",
+                        "Range: 0.5 ~ 10.0"
+                )
                 .defineInRange("rotation_speed", 3.0, 0.5, 10.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_INNER_RADIUS_FACTOR = BUILDER
-                .comment("Factor applied to outer radius to get inner helix radius (inner = outer * factor).",
+                .comment(
                         "内圈螺旋线半径相对于外圈半径的因子（内圈半径 = 外圈半径 × 因子）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Factor applied to outer radius to get inner helix radius (inner = outer * factor).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("inner_radius_factor", 0.5, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_INNER_DELAY_TICKS = BUILDER
-                .comment("Delay in ticks before the inner helix starts to appear.",
+                .comment(
                         "内圈螺旋线开始出现的延迟时间（tick）。",
-                        "Default: 2 / 默认：2")
+                        "Delay in ticks before the inner helix starts to appear.",
+                        "Default: 2 / 默认：2",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("inner_delay_ticks", 2, 0, 20);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ACTIVATION_INTERVAL = BUILDER
-                .comment("How many ticks between activating additional helix strands.",
+                .comment(
                         "激活额外螺旋线的间隔（tick）。",
-                        "Default: 1 / 默认：1")
+                        "How many ticks between activating additional helix strands.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("activation_interval", 1, 1, 10);
 
         BUILDER.pop();
@@ -720,74 +796,100 @@ public class ElementalVisualConfig {
         BUILDER.comment("Particle Density", "粒子密度参数")
                 .push("density");
 
+        BUILDER.comment(" ");
+
         FIRE_RANGED_OUTER_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of outer helix strands per visual tier. Total strands = tier * this value.",
+                .comment(
                         "每个视觉等级的外圈螺旋线条数。总线条数 = 等级 × 此值。",
-                        "Default: 2 / 默认：2")
+                        "Number of outer helix strands per visual tier. Total strands = tier * this value.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("outer_helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_INNER_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of inner helix strands per visual tier. Total strands = tier * this value.",
+                .comment(
                         "每个视觉等级的内圈螺旋线条数。总线条数 = 等级 × 此值。",
-                        "Default: 2 / 默认：2")
+                        "Number of inner helix strands per visual tier. Total strands = tier * this value.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("inner_helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_TRAIL_LAVA_PARTICLE_COUNT = BUILDER
-                .comment("Number of lava particles emitted at the tail each tick.",
+                .comment(
                         "每 tick 在尾部生成的熔岩粒子数量。",
-                        "Default: 3 / 默认：3")
+                        "Number of lava particles emitted at the tail each tick.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("trail_lava_particle_count", 3, 0, 10);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_TRAIL_SOUL_PARTICLE_COUNT = BUILDER
-                .comment("Number of soul particles emitted at the tail each tick.",
+                .comment(
                         "每 tick 在尾部生成的灵魂粒子数量。",
-                        "Default: 2 / 默认：2")
+                        "Number of soul particles emitted at the tail each tick.",
+                        "Default: 2 / 默认：2",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("trail_soul_particle_count", 2, 0, 10);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_TRAIL_LAVA_SPREAD = BUILDER
-                .comment("Random spread range for lava particles (blocks).",
+                .comment(
                         "熔岩粒子的随机偏移范围（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Random spread range for lava particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("trail_lava_spread", 0.4, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_TRAIL_SOUL_SPREAD = BUILDER
-                .comment("Random spread range for soul particles (blocks).",
+                .comment(
                         "灵魂粒子的随机偏移范围（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Random spread range for soul particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("trail_soul_spread", 0.5, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ENABLE_OUTER_HELIX = BUILDER
-                .comment("Whether to generate the outer helix (fire particles).",
+                .comment(
                         "是否生成外圈螺旋线（火焰粒子）。",
-                        "Default: true / 默认：true")
+                        "Whether to generate the outer helix (fire particles).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_outer_helix", true);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ENABLE_INNER_HELIX = BUILDER
-                .comment("Whether to generate the inner helix (soul fire particles).",
+                .comment(
                         "是否生成内圈螺旋线（灵魂火焰粒子）。",
-                        "Default: true / 默认：true")
+                        "Whether to generate the inner helix (soul fire particles).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_inner_helix", true);
 
         BUILDER.comment(" ");
 
         FIRE_RANGED_ENABLE_TRAIL_PARTICLES = BUILDER
-                .comment("Whether to generate the tail scattered particles (lava and soul).",
+                .comment(
                         "是否生成尾部散落粒子（熔岩和灵魂）。",
-                        "Default: true / 默认：true")
+                        "Whether to generate the tail scattered particles (lava and soul).",
+                        "Default: true / 默认：true"
+                )
                 .define("enable_trail_particles", true);
 
         BUILDER.pop();
@@ -796,131 +898,177 @@ public class ElementalVisualConfig {
         BUILDER.comment("Fire Impact Explosion Visuals", "赤焰命中爆裂特效")
                 .push("impact");
 
+        BUILDER.comment(" ");
+
         FIRE_IMPACT_FLAME_PARTICLE_COUNT_PER_TIER = BUILDER
-                .comment("Number of flame particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的火焰粒子数量。总数 = 等级 × 此值。",
-                        "Default: 5 / 默认：5")
+                        "Number of flame particles per visual tier. Total = tier * this value.",
+                        "Default: 5 / 默认：5",
+                        "Range: 1 ~ 30"
+                )
                 .defineInRange("flame_particle_count_per_tier", 5, 1, 30);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_FLAME_SPREAD = BUILDER
-                .comment("Spread radius of flame particles (blocks).",
+                .comment(
                         "火焰粒子的扩散半径（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Spread radius of flame particles (blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("flame_spread", 0.3, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_LAVA_ENABLED = BUILDER
-                .comment("Whether to enable lava particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成熔岩粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to enable lava particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("lava_enabled", true);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_LAVA_PARTICLE_COUNT_PER_TIER = BUILDER
-                .comment("Number of lava particles per visual tier when tier >= 3. Total = tier * this value.",
+                .comment(
                         "当等级 ≥ 3 时，每个视觉等级的熔岩粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of lava particles per visual tier when tier >= 3. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 1 ~ 20"
+                )
                 .defineInRange("lava_particle_count_per_tier", 4, 1, 20);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_LAVA_SPREAD = BUILDER
-                .comment("Spread radius of lava particles (blocks).",
+                .comment(
                         "熔岩粒子的扩散半径（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Spread radius of lava particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("lava_spread", 0.5, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SOUL_FLAME_ENABLED = BUILDER
-                .comment("Whether to enable soul flame particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成灵魂火焰粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to enable soul flame particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("soul_flame_enabled", true);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SOUL_FLAME_COUNT = BUILDER
-                .comment("Fixed number of soul flame particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，命中时生成的灵魂火焰粒子固定数量。",
-                        "Default: 15 / 默认：15")
+                        "Fixed number of soul flame particles on impact when tier >= 3.",
+                        "Default: 15 / 默认：15",
+                        "Range: 0 ~ 50"
+                )
                 .defineInRange("soul_flame_count", 15, 0, 50);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SOUL_FLAME_SPREAD = BUILDER
-                .comment("Spread radius of soul flame particles (blocks).",
+                .comment(
                         "灵魂火焰粒子的扩散半径（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Spread radius of soul flame particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("soul_flame_spread", 0.4, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_CAMPFIRE_SMOKE_ENABLED = BUILDER
-                .comment("Whether to enable campfire smoke particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成篝火烟雾粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to enable campfire smoke particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("campfire_smoke_enabled", true);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SMOKE_COUNT = BUILDER
-                .comment("Fixed number of smoke particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，命中时生成的烟雾粒子固定数量。",
-                        "Default: 5 / 默认：5")
+                        "Fixed number of smoke particles on impact when tier >= 3.",
+                        "Default: 5 / 默认：5",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("smoke_count", 5, 0, 20);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SMOKE_SPREAD_XZ = BUILDER
-                .comment("Horizontal spread radius of smoke particles (blocks).",
+                .comment(
                         "烟雾粒子的水平扩散半径（方块）。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Horizontal spread radius of smoke particles (blocks).",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("smoke_spread_xz", 0.2, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FIRE_IMPACT_SMOKE_SPREAD_Y = BUILDER
-                .comment("Vertical spread radius of smoke particles (blocks).",
+                .comment(
                         "烟雾粒子的垂直扩散半径（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Vertical spread radius of smoke particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.0 ~ 1.5"
+                )
                 .defineInRange("smoke_spread_y", 0.5, 0.0, 1.5);
 
         BUILDER.comment("Fire Mob Footprint Visuals", "赤焰生物移动足迹特效")
                 .push("mob_aura");
 
+        BUILDER.comment(" ");
+
         FIRE_MOB_ENABLED = BUILDER
-                .comment("Whether to enable the Fire mob footprint: flame particles spawn at a moving Fire-attribute creature's feet, leaving a fiery trail that marks the creature and its enhancement tier from afar.",
+                .comment(
                         "是否开启赤焰生物移动足迹特效：赤焰属性生物移动时脚下生成火焰粒子，形成火焰足迹，用于远距离识别赤焰属性生物及其强化等级。",
-                        "Default: true / 默认：true")
+                        "Whether to enable the Fire mob footprint: flame particles spawn at a moving Fire-attribute creature's feet, leaving a fiery trail that marks the creature and its enhancement tier from afar.",
+                        "Default: true / 默认：true"
+                )
                 .define("fire_mob_enabled", true);
 
         BUILDER.comment(" ");
 
         FIRE_MOB_PARTICLES_PER_TIER = BUILDER
-                .comment("Flame particles spawned per tick per tier while the creature is moving. Total per tick = particles_per_tier * tier.",
+                .comment(
                         "赤焰生物移动时每 tick 每等级生成的火焰粒子数。每 tick 总数 = 每等级粒子数 × 等级。",
-                        "Default: 1 / 默认：1")
+                        "Flame particles spawned per tick per tier while the creature is moving. Total per tick = particles_per_tier * tier.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("particles_per_tier", 1, 1, 8);
 
         BUILDER.comment(" ");
 
         FIRE_MOB_HIDE_WHEN_INVISIBLE = BUILDER
-                .comment("Whether to hide the effect on entities with the Invisibility effect.",
+                .comment(
                         "是否在生物拥有隐形效果时隐藏特效。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on entities with the Invisibility effect.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_when_invisible", true);
 
         BUILDER.comment(" ");
 
         FIRE_MOB_HIDE_SELF_FIRST_PERSON = BUILDER
-                .comment("Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                .comment(
                         "是否仅在第一人称下隐藏本地玩家自己的特效。第三人称仍正常渲染。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_self_first_person", true);
 
         BUILDER.pop();
@@ -929,69 +1077,92 @@ public class ElementalVisualConfig {
         BUILDER.comment("Nature Attribute Visuals", "自然属性特效")
                 .push("nature_visuals");
 
+        BUILDER.comment(" ");
+
         NATURE_MELEE_ENABLED = BUILDER
-                .comment("Whether to enable Nature attribute melee visual effects (Blossom Sever & Impact).",
+                .comment(
                         "是否开启自然属性的近战视觉特效（包含落英斩和极速生长）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Nature attribute melee visual effects (Blossom Sever & Impact).",
+                        "Default: true / 默认：true"
+                )
                 .define("nature_melee_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_ENABLED = BUILDER
-                .comment("Whether to enable Nature attribute ranged visual effects (Flora Bolt).",
+                .comment(
                         "是否开启自然属性的远程视觉特效（包含花神之箭双螺旋轨迹）。",
-                        "Disable this can improve performance on servers with many entities.",
                         "在实体较多的服务器上关闭此项可以提高性能。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Nature attribute ranged visual effects (Flora Bolt).",
+                        "Disable this can improve performance on servers with many entities.",
+                        "Default: true / 默认：true"
+                )
                 .define("nature_ranged_enabled", true);
 
         BUILDER.comment("Nature Mob Falling Petals Visuals", "自然属性生物移动飘花特效")
                 .push("mob_aura");
 
+        BUILDER.comment(" ");
+
         NATURE_MOB_ENABLED = BUILDER
-                .comment("Whether to enable the Nature mob falling petals: cherry blossom petals spawn at random positions on a moving Nature-attribute creature's body and drift down, marking the creature and its enhancement tier from afar.",
+                .comment(
                         "是否开启自然属性生物移动飘花特效：自然属性生物移动时身上随机位置飘落樱花花瓣，用于远距离识别自然属性生物及其强化等级。",
-                        "Default: true / 默认：true")
+                        "Whether to enable the Nature mob falling petals: cherry blossom petals spawn at random positions on a moving Nature-attribute creature's body and drift down, marking the creature and its enhancement tier from afar.",
+                        "Default: true / 默认：true"
+                )
                 .define("nature_mob_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_MOB_PARTICLES_PER_TIER = BUILDER
-                .comment("Fixed number of petals spawned per tick while the creature is moving. This value no longer scales with tier.",
+                .comment(
                         "自然属性生物移动时每 tick 生成的樱花花瓣固定数量。该值不再随强化等级增加。",
-                        "Default: 1 / 默认：1")
+                        "Fixed number of petals spawned per tick while the creature is moving. This value no longer scales with tier.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("particles_per_tier", 1, 1, 8);
 
         BUILDER.comment(" ");
 
         NATURE_MOB_SPAWN_HEIGHT_OFFSET = BUILDER
-                .comment("Extra vertical extension above the entity's body where petals can spawn, in blocks. Petals spawn at random positions within the body bounding box plus this extra extension.",
+                .comment(
                         "花瓣生成点的额外垂直扩展范围（方块）。花瓣在生物包围盒内的随机位置生成，并额外向上扩展此高度。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Extra vertical extension above the entity's body where petals can spawn, in blocks. Petals spawn at random positions within the body bounding box plus this extra extension.",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 3.0"
+                )
                 .defineInRange("spawn_height_offset", 0.3, 0.0, 3.0);
 
         BUILDER.comment(" ");
 
         NATURE_MOB_HORIZONTAL_SPEED = BUILDER
-                .comment("Maximum random horizontal speed given to spawned petals (blocks/tick). Adds a gentle outward drift.",
+                .comment(
                         "花瓣生成时获得的随机水平速度上限（方块/tick）。带来轻微向外飘散。",
-                        "Default: 0.05 / 默认：0.05")
+                        "Maximum random horizontal speed given to spawned petals (blocks/tick). Adds a gentle outward drift.",
+                        "Default: 0.05 / 默认：0.05",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("horizontal_speed", 0.05, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         NATURE_MOB_HIDE_WHEN_INVISIBLE = BUILDER
-                .comment("Whether to hide the effect on entities with the Invisibility effect.",
+                .comment(
                         "是否在生物拥有隐形效果时隐藏特效。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on entities with the Invisibility effect.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_when_invisible", true);
 
         BUILDER.comment(" ");
 
         NATURE_MOB_HIDE_SELF_FIRST_PERSON = BUILDER
-                .comment("Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                .comment(
                         "是否仅在第一人称下隐藏本地玩家自己的特效。第三人称仍正常渲染。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_self_first_person", true);
 
         BUILDER.pop();
@@ -999,122 +1170,167 @@ public class ElementalVisualConfig {
         BUILDER.comment("Nature Melee Swing Visuals", "自然近战挥动特效")
                 .push("melee");
 
+        BUILDER.comment(" ");
+
         NATURE_MELEE_RADIUS = BUILDER
-                .comment("Radius of the melee swing arc (in blocks).",
+                .comment(
                         "近战挥动弧形的半径（方块）。",
-                        "Default: 2.2 / 默认：2.2")
+                        "Radius of the melee swing arc (in blocks).",
+                        "Default: 2.2 / 默认：2.2",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("radius", 2.2, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_BASE_ANGLE_DEGREES = BUILDER
-                .comment("Base angle of the swing arc in degrees.",
+                .comment(
                         "挥动弧形的基准角度（度数）。",
-                        "Default: 50.0 / 默认：50.0")
+                        "Base angle of the swing arc in degrees.",
+                        "Default: 50.0 / 默认：50.0",
+                        "Range: 10.0 ~ 180.0"
+                )
                 .defineInRange("base_angle_degrees", 50.0, 10.0, 180.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_ANGLE_MULTIPLIER_BASE = BUILDER
-                .comment("Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                .comment(
                         "挥动角度的基础乘数。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("angle_multiplier_base", 0.3, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_ANGLE_MULTIPLIER_PER_TIER = BUILDER
-                .comment("Additional angle multiplier per visual tier.",
+                .comment(
                         "每个视觉等级增加的额外角度乘数。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Additional angle multiplier per visual tier.",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("angle_multiplier_per_tier", 0.2, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_PARTICLE_COUNT_BASE = BUILDER
-                .comment("Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                .comment(
                         "挥动弧线上粒子的基础数量。",
-                        "Default: 15 / 默认：15")
+                        "Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                        "Default: 15 / 默认：15",
+                        "Range: 5 ~ 50"
+                )
                 .defineInRange("particle_count_base", 15, 5, 50);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_PARTICLE_COUNT_OFFSET = BUILDER
-                .comment("Offset added to the particle count.",
+                .comment(
                         "粒子数量的偏移值。",
-                        "Default: 3 / 默认：3")
+                        "Offset added to the particle count.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("particle_count_offset", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_WAVE_AMPLITUDE = BUILDER
-                .comment("Amplitude of the sine wave offset along the arc.",
+                .comment(
                         "正弦波偏移幅度。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Amplitude of the sine wave offset along the arc.",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("wave_amplitude", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_WAVE_FREQUENCY = BUILDER
-                .comment("Frequency of the sine wave offset (multiplied by PI).",
+                .comment(
                         "正弦波偏移的频率（乘以π）。",
-                        "Default: 4.0 / 默认：4.0")
+                        "Frequency of the sine wave offset (multiplied by PI).",
+                        "Default: 4.0 / 默认：4.0",
+                        "Range: 0.0 ~ 10.0"
+                )
                 .defineInRange("wave_frequency", 4.0, 0.0, 10.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_COMPOSTER_SPEED_XZ = BUILDER
-                .comment("Horizontal speed multiplier for composter particles (multiplied by look direction).",
+                .comment(
                         "堆肥粒子的水平速度系数（乘以视线方向）。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Horizontal speed multiplier for composter particles (multiplied by look direction).",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("composter_speed_xz", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_SPORE_BLOSSOM_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning a spore blossom particle per position.",
+                .comment(
                         "每个粒子位置生成孢子花粒子的概率（0-1）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Probability (0-1) of spawning a spore blossom particle per position.",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("spore_blossom_chance", 0.4, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_CHERRY_LEAVES_ENABLED = BUILDER
-                .comment("Whether to allow cherry leaves particles (tier >= 3).",
+                .comment(
                         "是否允许樱花叶粒子（等级 ≥ 3）。",
-                        "Default: true / 默认：true")
+                        "Whether to allow cherry leaves particles (tier >= 3).",
+                        "Default: true / 默认：true"
+                )
                 .define("cherry_leaves_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_CHERRY_LEAVES_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning a cherry leaves particle when tier >= 3 and progress > min_progress.",
+                .comment(
                         "樱花叶粒子生成概率（等级 ≥ 3 且进度大于最小进度）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Probability (0-1) of spawning a cherry leaves particle when tier >= 3 and progress > min_progress.",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("cherry_leaves_chance", 0.5, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_CHERRY_LEAVES_MIN_PROGRESS = BUILDER
-                .comment("Minimum progress (0-1) along the arc for cherry leaves particles to appear.",
+                .comment(
                         "樱花叶粒子出现的最小进度（0-1）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Minimum progress (0-1) along the arc for cherry leaves particles to appear.",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("cherry_leaves_min_progress", 0.3, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_WAX_ON_ENABLED = BUILDER
-                .comment("Whether to allow wax on particles (tier >= 4).",
+                .comment(
                         "是否允许打蜡粒子（等级 ≥ 4）。",
-                        "Default: true / 默认：true")
+                        "Whether to allow wax on particles (tier >= 4).",
+                        "Default: true / 默认：true"
+                )
                 .define("wax_on_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_MELEE_WAX_ON_MIN_PROGRESS = BUILDER
-                .comment("Minimum progress (0-1) along the arc for wax on particles to appear.",
+                .comment(
                         "打蜡粒子出现的最小进度（0-1）。",
-                        "Default: 0.8 / 默认：0.8")
+                        "Minimum progress (0-1) along the arc for wax on particles to appear.",
+                        "Default: 0.8 / 默认：0.8",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("wax_on_min_progress", 0.8, 0.0, 1.0);
 
         BUILDER.pop();
@@ -1125,82 +1341,112 @@ public class ElementalVisualConfig {
         BUILDER.comment("Helix Geometry", "螺旋线几何参数")
                 .push("geometry");
 
+        BUILDER.comment(" ");
+
         NATURE_RANGED_CONE_MAX_RADIUS = BUILDER
-                .comment("Maximum radius of the main helix (in blocks).",
+                .comment(
                         "主螺旋线的最大半径（方块）。",
-                        "Default: 2.4 / 默认：2.4")
+                        "Maximum radius of the main helix (in blocks).",
+                        "Default: 2.4 / 默认：2.4",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("cone_max_radius", 2.4, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_BACK_OFFSET_START = BUILDER
-                .comment("Offset distance behind the projectile where the helix starts (in blocks).",
+                .comment(
                         "螺旋线起点位于投射物后方的偏移距离（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Offset distance behind the projectile where the helix starts (in blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 2.0"
+                )
                 .defineInRange("back_offset_start", 0.3, 0.0, 2.0);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_ROTATION_SPEED = BUILDER
-                .comment("Rotation speed of the helix (radians per tick).",
+                .comment(
                         "螺旋线的旋转角速度（弧度/tick）。",
-                        "Default: 3.0 / 默认：3.0")
+                        "Rotation speed of the helix (radians per tick).",
+                        "Default: 3.0 / 默认：3.0",
+                        "Range: 0.5 ~ 10.0"
+                )
                 .defineInRange("rotation_speed", 3.0, 0.5, 10.0);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_OUTER_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of main helix strands per visual tier. Total strands = tier * this value.",
+                .comment(
                         "每个视觉等级的主螺旋线条数。总线条数 = 等级 × 此值。",
-                        "Default: 2 / 默认：2")
+                        "Number of main helix strands per visual tier. Total strands = tier * this value.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("outer_helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_ACTIVATION_INTERVAL = BUILDER
-                .comment("How many ticks between activating additional helix strands.",
+                .comment(
                         "激活额外螺旋线的间隔（tick）。",
-                        "Default: 1 / 默认：1")
+                        "How many ticks between activating additional helix strands.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("activation_interval", 1, 1, 10);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_TAIL_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of tail helix strands per visual tier.",
+                .comment(
                         "每个视觉等级的尾部螺旋线条数。",
-                        "Default: 2 / 默认：2")
+                        "Number of tail helix strands per visual tier.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("tail_helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_TAIL_DELAY_TICKS = BUILDER
-                .comment("Delay in ticks before the tail helix starts to appear.",
+                .comment(
                         "尾部螺旋线开始出现的延迟时间（tick）。",
-                        "Default: 3 / 默认：3")
+                        "Delay in ticks before the tail helix starts to appear.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("tail_delay_ticks", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_TAIL_RADIUS_FACTOR = BUILDER
-                .comment("Factor applied to main radius to get tail helix radius (tail = main * factor).",
+                .comment(
                         "尾部螺旋线半径相对于主半径的因子（尾部半径 = 主半径 × 因子）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Factor applied to main radius to get tail helix radius (tail = main * factor).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("tail_radius_factor", 0.5, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_OUTER_REVERSE_ROTATION = BUILDER
-                .comment("Whether the main helix rotates in reverse direction (clockwise).",
+                .comment(
                         "主螺旋线是否反向旋转（顺时针）。",
-                        "Default: true / 默认：true")
+                        "Whether the main helix rotates in reverse direction (clockwise).",
+                        "Default: true / 默认：true"
+                )
                 .define("outer_reverse_rotation", true);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_TAIL_REVERSE_ROTATION = BUILDER
-                .comment("Whether the tail helix rotates in reverse direction.",
+                .comment(
                         "尾部螺旋线是否反向旋转。",
-                        "Default: false / 默认：false")
+                        "Whether the tail helix rotates in reverse direction.",
+                        "Default: false / 默认：false"
+                )
                 .define("tail_reverse_rotation", false);
 
         BUILDER.pop();
@@ -1208,34 +1454,47 @@ public class ElementalVisualConfig {
         BUILDER.comment("Particle Density", "粒子密度参数")
                 .push("density");
 
+        BUILDER.comment(" ");
+
         NATURE_RANGED_MAIN_PARTICLE_COUNT = BUILDER
-                .comment("Number of particles spawned per main helix point.",
+                .comment(
                         "主螺旋线每个点生成的粒子数。",
-                        "Default: 2 / 默认：2")
+                        "Number of particles spawned per main helix point.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("main_particle_count", 2, 1, 10);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_TAIL_PARTICLE_COUNT = BUILDER
-                .comment("Number of particles spawned per tail helix point.",
+                .comment(
                         "尾部螺旋线每个点生成的粒子数。",
-                        "Default: 2 / 默认：2")
+                        "Number of particles spawned per tail helix point.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("tail_particle_count", 2, 1, 10);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_CENTER_PARTICLE_ENABLED = BUILDER
-                .comment("Whether to spawn an extra particle at the tail center.",
+                .comment(
                         "是否在尾部中心生成额外粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn an extra particle at the tail center.",
+                        "Default: true / 默认：true"
+                )
                 .define("center_particle_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_RANGED_CENTER_PARTICLE_COUNT = BUILDER
-                .comment("Number of particles spawned at the tail center.",
+                .comment(
                         "尾部中心生成的粒子数量。",
-                        "Default: 1 / 默认：1")
+                        "Number of particles spawned at the tail center.",
+                        "Default: 1 / 默认：1",
+                        "Range: 0 ~ 5"
+                )
                 .defineInRange("center_particle_count", 1, 0, 5);
 
         BUILDER.pop();
@@ -1244,106 +1503,145 @@ public class ElementalVisualConfig {
         BUILDER.comment("Nature Impact Explosion Visuals", "自然命中爆裂特效")
                 .push("impact");
 
+        BUILDER.comment(" ");
+
         NATURE_IMPACT_HAPPY_VILLAGER_COUNT_PER_TIER = BUILDER
-                .comment("Number of happy villager particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的 Happy Villager 粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of happy villager particles per visual tier. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 1 ~ 30"
+                )
                 .defineInRange("happy_villager_count_per_tier", 4, 1, 30);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_HAPPY_VILLAGER_SPREAD = BUILDER
-                .comment("Spread radius of happy villager particles (blocks).",
+                .comment(
                         "Happy Villager 粒子的扩散半径（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Spread radius of happy villager particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("happy_villager_spread", 0.4, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_HAPPY_VILLAGER_SPEED = BUILDER
-                .comment("Speed of happy villager particles.",
+                .comment(
                         "Happy Villager 粒子的速度。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Speed of happy villager particles.",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("happy_villager_speed", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_SPORE_BLOSSOM_ENABLED = BUILDER
-                .comment("Whether to spawn spore blossom particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成孢子花粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn spore blossom particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("spore_blossom_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_SPORE_BLOSSOM_COUNT = BUILDER
-                .comment("Number of spore blossom particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，孢子花粒子数量。",
-                        "Default: 12 / 默认：12")
+                        "Number of spore blossom particles on impact when tier >= 3.",
+                        "Default: 12 / 默认：12",
+                        "Range: 0 ~ 50"
+                )
                 .defineInRange("spore_blossom_count", 12, 0, 50);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_SPORE_BLOSSOM_SPREAD_XZ = BUILDER
-                .comment("Horizontal spread radius of spore blossom particles (blocks).",
+                .comment(
                         "孢子花粒子的水平扩散半径（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Horizontal spread radius of spore blossom particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.0 ~ 1.5"
+                )
                 .defineInRange("spore_blossom_spread_xz", 0.5, 0.0, 1.5);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_SPORE_BLOSSOM_SPREAD_Y = BUILDER
-                .comment("Vertical spread radius of spore blossom particles (blocks).",
+                .comment(
                         "孢子花粒子的垂直扩散半径（方块）。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Vertical spread radius of spore blossom particles (blocks).",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("spore_blossom_spread_y", 0.2, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_SPORE_BLOSSOM_SPEED = BUILDER
-                .comment("Speed of spore blossom particles.",
+                .comment(
                         "孢子花粒子的速度。",
-                        "Default: 0.01 / 默认：0.01")
+                        "Speed of spore blossom particles.",
+                        "Default: 0.01 / 默认：0.01",
+                        "Range: 0.0 ~ 0.2"
+                )
                 .defineInRange("spore_blossom_speed", 0.01, 0.0, 0.2);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_CHERRY_LEAVES_ENABLED = BUILDER
-                .comment("Whether to spawn cherry leaves particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成樱花叶粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn cherry leaves particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("cherry_leaves_enabled", true);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_CHERRY_LEAVES_COUNT = BUILDER
-                .comment("Number of cherry leaves particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，樱花叶粒子数量。",
-                        "Default: 8 / 默认：8")
+                        "Number of cherry leaves particles on impact when tier >= 3.",
+                        "Default: 8 / 默认：8",
+                        "Range: 0 ~ 50"
+                )
                 .defineInRange("cherry_leaves_count", 8, 0, 50);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_CHERRY_LEAVES_SPREAD_XZ = BUILDER
-                .comment("Horizontal spread radius of cherry leaves particles (blocks).",
+                .comment(
                         "樱花叶粒子的水平扩散半径（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Horizontal spread radius of cherry leaves particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.5"
+                )
                 .defineInRange("cherry_leaves_spread_xz", 0.4, 0.0, 1.5);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_CHERRY_LEAVES_SPREAD_Y = BUILDER
-                .comment("Vertical spread radius of cherry leaves particles (blocks).",
+                .comment(
                         "樱花叶粒子的垂直扩散半径（方块）。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Vertical spread radius of cherry leaves particles (blocks).",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("cherry_leaves_spread_y", 0.1, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         NATURE_IMPACT_CHERRY_LEAVES_SPEED = BUILDER
-                .comment("Speed of cherry leaves particles.",
+                .comment(
                         "樱花叶粒子的速度。",
-                        "Default: 0.05 / 默认：0.05")
+                        "Speed of cherry leaves particles.",
+                        "Default: 0.05 / 默认：0.05",
+                        "Range: 0.0 ~ 0.2"
+                )
                 .defineInRange("cherry_leaves_speed", 0.05, 0.0, 0.2);
 
         BUILDER.pop();
@@ -1352,98 +1650,135 @@ public class ElementalVisualConfig {
         BUILDER.comment("Paralysis Visuals", "麻痹特效")
                 .push("paralysis_visual");
 
+        BUILDER.comment(" ");
+
         PARALYSIS_VISUAL_ENABLED = BUILDER
-                .comment("Whether to enable paralysis visual effects (spiral thunder sparks around entity).",
+                .comment(
                         "是否开启麻痹视觉特效（闪电粒子环绕生物螺旋上升）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable paralysis visual effects (spiral thunder sparks around entity).",
+                        "Default: true / 默认：true"
+                )
                 .define("enabled", true);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPIRAL_BASE_COUNT = BUILDER
-                .comment("Base number of spiral strands at 1 stack.",
+                .comment(
                         "1层麻痹时的基础螺旋线条数。",
-                        "Default: 1 / 默认：1")
+                        "Base number of spiral strands at 1 stack.",
+                        "Default: 1 / 默认：1",
+                        "Range: 0 ~ 8"
+                )
                 .defineInRange("spiral_base_count", 1, 0, 8);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPIRAL_COUNT_PER_STACK = BUILDER
-                .comment("Additional spiral strands per paralysis stack. Total = base + per_stack * stacks.",
+                .comment(
                         "每层麻痹额外增加的螺旋线条数。总数 = 基础 + 每层 × 层数。",
-                        "Default: 1 / 默认：1")
+                        "Additional spiral strands per paralysis stack. Total = base + per_stack * stacks.",
+                        "Default: 1 / 默认：1",
+                        "Range: 0 ~ 4"
+                )
                 .defineInRange("spiral_count_per_stack", 1, 0, 4);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPIRAL_RADIUS = BUILDER
-                .comment("Radius of the spiral around the entity (blocks).",
+                .comment(
                         "螺旋环绕半径（方块）。",
-                        "Default: 0.8 / 默认：0.8")
+                        "Radius of the spiral around the entity (blocks).",
+                        "Default: 0.8 / 默认：0.8",
+                        "Range: 0.3 ~ 3.0"
+                )
                 .defineInRange("spiral_radius", 0.8, 0.3, 3.0);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPIRAL_ROTATION_SPEED = BUILDER
-                .comment("Rotation speed of the spiral (radians per tick).",
+                .comment(
                         "螺旋旋转速度（弧度/tick）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Rotation speed of the spiral (radians per tick).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.05 ~ 2.0"
+                )
                 .defineInRange("spiral_rotation_speed", 0.3, 0.05, 2.0);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPIRAL_RISE_SPEED = BUILDER
-                .comment("Upward drift speed of spiral particles.",
+                .comment(
                         "螺旋粒子的向上飘动速度。",
-                        "Default: 0.04 / 默认：0.04")
+                        "Upward drift speed of spiral particles.",
+                        "Default: 0.04 / 默认：0.04",
+                        "Range: 0.005 ~ 0.2"
+                )
                 .defineInRange("spiral_rise_speed", 0.04, 0.005, 0.2);
 
         BUILDER.comment(" ");
 
         PARALYSIS_DUST_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning yellow dust particles per tick.",
+                .comment(
                         "每tick生成黄白电光尘埃粒子的概率（0-1）。",
-                        "Default: 0.7 / 默认：0.7")
+                        "Probability (0-1) of spawning yellow dust particles per tick.",
+                        "Default: 0.7 / 默认：0.7",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("dust_chance", 0.7, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         PARALYSIS_DUST_COUNT_MIN = BUILDER
-                .comment("Minimum dust particles per spawn.",
+                .comment(
                         "每次生成尘埃粒子的最小数量。",
-                        "Default: 2 / 默认：2")
+                        "Minimum dust particles per spawn.",
+                        "Default: 2 / 默认：2",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("dust_count_min", 2, 0, 10);
 
         BUILDER.comment(" ");
 
         PARALYSIS_DUST_COUNT_MAX = BUILDER
-                .comment("Maximum dust particles per spawn (exclusive, like Random.nextInt(max)).",
+                .comment(
                         "每次生成尘埃粒子的最大数量（不含，类似 Random.nextInt(max)）。",
-                        "Default: 5 / 默认：5")
+                        "Maximum dust particles per spawn (exclusive, like Random.nextInt(max)).",
+                        "Default: 5 / 默认：5",
+                        "Range: 1 ~ 15"
+                )
                 .defineInRange("dust_count_max", 5, 1, 15);
 
         BUILDER.comment(" ");
 
         PARALYSIS_DUST_SIZE = BUILDER
-                .comment("Size of the yellow dust particles.",
+                .comment(
                         "黄白电光尘埃粒子的大小。",
-                        "Default: 1.0 / 默认：1.0")
+                        "Size of the yellow dust particles.",
+                        "Default: 1.0 / 默认：1.0",
+                        "Range: 0.3 ~ 3.0"
+                )
                 .defineInRange("dust_size", 1.0, 0.3, 3.0);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPARK_CHANCE = BUILDER
-                .comment("Probability (0-1) of spawning electric spark burst per tick.",
+                .comment(
                         "每tick生成电火花爆发的概率（0-1）。",
-                        "Default: 0.35 / 默认：0.35")
+                        "Probability (0-1) of spawning electric spark burst per tick.",
+                        "Default: 0.35 / 默认：0.35",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("spark_chance", 0.35, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         PARALYSIS_SPARK_COUNT = BUILDER
-                .comment("Number of electric sparks per burst.",
+                .comment(
                         "每次电火花爆发的粒子数量。",
-                        "Default: 4 / 默认：4")
+                        "Number of electric sparks per burst.",
+                        "Default: 4 / 默认：4",
+                        "Range: 0 ~ 15"
+                )
                 .defineInRange("spark_count", 4, 0, 15);
 
         BUILDER.pop();
@@ -1451,77 +1786,103 @@ public class ElementalVisualConfig {
         BUILDER.comment("Thunder Attribute Visuals", "雷霆属性特效")
                 .push("thunder_visuals");
 
+        BUILDER.comment(" ");
+
         THUNDER_MELEE_ENABLED = BUILDER
-                .comment("Whether to enable Thunder attribute melee visual effects (Arc Swing & Impact).",
+                .comment(
                         "是否开启雷霆属性的近战视觉特效（包含电弧挥动和命中爆裂）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Thunder attribute melee visual effects (Arc Swing & Impact).",
+                        "Default: true / 默认：true"
+                )
                 .define("thunder_melee_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_ENABLED = BUILDER
-                .comment("Whether to enable Thunder attribute ranged visual effects (Spiral Lightning Trail).",
+                .comment(
                         "是否开启雷霆属性的远程视觉特效（包含螺旋闪电拖尾）。",
-                        "Disable this can improve performance on servers with many entities.",
                         "在实体较多的服务器上关闭此项可以提高性能。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Thunder attribute ranged visual effects (Spiral Lightning Trail).",
+                        "Disable this can improve performance on servers with many entities.",
+                        "Default: true / 默认：true"
+                )
                 .define("thunder_ranged_enabled", true);
 
         BUILDER.comment("Thunder Mob Spark Visuals", "雷霆生物电火花特效")
                 .push("mob_aura");
 
+        BUILDER.comment(" ");
+
         THUNDER_MOB_ENABLED = BUILDER
-                .comment("Whether to enable the Thunder mob spark effect: electric sparks intermittently flash at random positions around a Thunder-attribute creature's body, marking the creature and its enhancement tier.",
+                .comment(
                         "是否开启雷霆生物电火花特效：雷霆属性生物身体周围随机位置间歇闪现电火花，用于识别雷霆属性生物及其强化等级。",
-                        "Default: true / 默认：true")
+                        "Whether to enable the Thunder mob spark effect: electric sparks intermittently flash at random positions around a Thunder-attribute creature's body, marking the creature and its enhancement tier.",
+                        "Default: true / 默认：true"
+                )
                 .define("thunder_mob_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_PARTICLES_PER_TIER = BUILDER
-                .comment("Sparks spawned per batch per tier. Total per batch = particles_per_tier * tier.",
+                .comment(
                         "每次生成时每等级的电火花数量。每批总数 = 每等级火花数 × 等级。",
-                        "Default: 1 / 默认：1")
+                        "Sparks spawned per batch per tier. Total per batch = particles_per_tier * tier.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("particles_per_tier", 1, 1, 8);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_SPAWN_INTERVAL = BUILDER
-                .comment("How many ticks between each spark batch. Larger values mean fewer sparks.",
+                .comment(
                         "每隔多少 tick 生成一批电火花。数值越大，电火花越少。",
-                        "Default: 20 / 默认：20")
+                        "How many ticks between each spark batch. Larger values mean fewer sparks.",
+                        "Default: 20 / 默认：20",
+                        "Range: 1 ~ 200"
+                )
                 .defineInRange("spawn_interval", 20, 1, 200);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_RADIUS = BUILDER
-                .comment("Horizontal radius around the creature where sparks are spawned, in blocks. Sparks float in a cylinder of this radius.",
+                .comment(
                         "电火花在生物周围的水平生成半径（方块）。火花悬浮在此半径的圆柱形空间内。",
-                        "Default: 1.0 / 默认：1.0")
+                        "Horizontal radius around the creature where sparks are spawned, in blocks. Sparks float in a cylinder of this radius.",
+                        "Default: 1.0 / 默认：1.0",
+                        "Range: 0.2 ~ 4.0"
+                )
                 .defineInRange("radius", 1.0, 0.2, 4.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_HEIGHT_OFFSET = BUILDER
-                .comment("Extra height above the creature's head where sparks may spawn, in blocks. Sparks appear at random heights from the feet up to head height plus this offset.",
+                .comment(
                         "电火花可生成在生物头顶之上的额外高度（方块）。火花在脚底到头顶加上此偏移的高度范围内随机出现。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Extra height above the creature's head where sparks may spawn, in blocks. Sparks appear at random heights from the feet up to head height plus this offset.",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.0 ~ 3.0"
+                )
                 .defineInRange("height_offset", 0.5, 0.0, 3.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_HIDE_WHEN_INVISIBLE = BUILDER
-                .comment("Whether to hide the effect on entities with the Invisibility effect.",
+                .comment(
                         "是否在生物拥有隐形效果时隐藏特效。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on entities with the Invisibility effect.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_when_invisible", true);
 
         BUILDER.comment(" ");
 
         THUNDER_MOB_HIDE_SELF_FIRST_PERSON = BUILDER
-                .comment("Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                .comment(
                         "是否仅在第一人称下隐藏本地玩家自己的特效。第三人称仍正常渲染。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_self_first_person", true);
 
         BUILDER.pop();
@@ -1529,98 +1890,135 @@ public class ElementalVisualConfig {
         BUILDER.comment("Thunder Melee Swing Visuals", "雷霆近战挥动特效")
                 .push("melee");
 
+        BUILDER.comment(" ");
+
         THUNDER_MELEE_RADIUS = BUILDER
-                .comment("Radius of the melee swing arc (in blocks).",
+                .comment(
                         "近战挥动弧形的半径（方块）。",
-                        "Default: 2.2 / 默认：2.2")
+                        "Radius of the melee swing arc (in blocks).",
+                        "Default: 2.2 / 默认：2.2",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("radius", 2.2, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_BASE_ANGLE_DEGREES = BUILDER
-                .comment("Base angle of the swing arc in degrees.",
+                .comment(
                         "挥动弧形的基准角度（度数）。",
-                        "Default: 50.0 / 默认：50.0")
+                        "Base angle of the swing arc in degrees.",
+                        "Default: 50.0 / 默认：50.0",
+                        "Range: 10.0 ~ 180.0"
+                )
                 .defineInRange("base_angle_degrees", 50.0, 10.0, 180.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_ANGLE_MULTIPLIER_BASE = BUILDER
-                .comment("Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                .comment(
                         "挥动角度的基础乘数。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("angle_multiplier_base", 0.3, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_ANGLE_MULTIPLIER_PER_TIER = BUILDER
-                .comment("Additional angle multiplier per visual tier.",
+                .comment(
                         "每个视觉等级增加的额外角度乘数。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Additional angle multiplier per visual tier.",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("angle_multiplier_per_tier", 0.2, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_PARTICLE_COUNT_BASE = BUILDER
-                .comment("Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                .comment(
                         "挥动弧线上粒子的基础数量。",
-                        "Default: 15 / 默认：15")
+                        "Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                        "Default: 15 / 默认：15",
+                        "Range: 5 ~ 50"
+                )
                 .defineInRange("particle_count_base", 15, 5, 50);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_PARTICLE_COUNT_OFFSET = BUILDER
-                .comment("Offset added to the particle count.",
+                .comment(
                         "粒子数量的偏移值。",
-                        "Default: 3 / 默认：3")
+                        "Offset added to the particle count.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("particle_count_offset", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_FORWARD_OFFSET_FACTOR = BUILDER
-                .comment("Forward offset factor for particle positions (multiplied by cos(angle) * radius).",
+                .comment(
                         "粒子位置的前向偏移系数（乘以 cos(angle) * radius）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Forward offset factor for particle positions (multiplied by cos(angle) * radius).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.2 ~ 1.0"
+                )
                 .defineInRange("forward_offset_factor", 0.5, 0.2, 1.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_FALL_SPEED = BUILDER
-                .comment("Vertical fall speed of particles (negative = downward).",
+                .comment(
                         "粒子的垂直下落速度（负值表示向下）。",
-                        "Default: -0.01 / 默认：-0.01")
+                        "Vertical fall speed of particles (negative = downward).",
+                        "Default: -0.01 / 默认：-0.01",
+                        "Range: -0.1 ~ 0.1"
+                )
                 .defineInRange("fall_speed", -0.01, -0.1, 0.1);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_GLOW_CHANCE_TIER2 = BUILDER
-                .comment("Probability (0-1) of spawning an extra GLOW particle per position when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，每个粒子位置额外生成 GLOW 粒子的概率（0-1）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Probability (0-1) of spawning an extra GLOW particle per position when tier >= 2.",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("glow_chance_tier2", 0.4, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_REVERSE_PORTAL_CHANCE_TIER3 = BUILDER
-                .comment("Probability (0-1) of spawning a REVERSE_PORTAL particle per position when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，每个粒子位置生成 REVERSE_PORTAL 粒子的概率（0-1）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Probability (0-1) of spawning a REVERSE_PORTAL particle per position when tier >= 3.",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("reverse_portal_chance_tier3", 0.3, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_ARC_LINE_ENABLED = BUILDER
-                .comment("Whether to spawn arc line particles at the swing ends when tier >= 4.",
+                .comment(
                         "当等级 ≥ 4 时，是否在挥动两端生成弧形连线粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn arc line particles at the swing ends when tier >= 4.",
+                        "Default: true / 默认：true"
+                )
                 .define("arc_line_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_MELEE_ARC_LINE_STEP_FACTOR = BUILDER
-                .comment("Step density factor for arc line particles. Number of steps = distance * factor.",
+                .comment(
                         "弧形连线粒子的步数密度因子。步数 = 距离 × 因子。",
-                        "Default: 4.0 / 默认：4.0")
+                        "Step density factor for arc line particles. Number of steps = distance * factor.",
+                        "Default: 4.0 / 默认：4.0",
+                        "Range: 1.0 ~ 10.0"
+                )
                 .defineInRange("arc_line_step_factor", 4.0, 1.0, 10.0);
 
         BUILDER.pop();
@@ -1631,42 +2029,59 @@ public class ElementalVisualConfig {
         BUILDER.comment("Helix Geometry", "螺旋线几何参数")
                 .push("geometry");
 
+        BUILDER.comment(" ");
+
         THUNDER_RANGED_CONE_MAX_RADIUS = BUILDER
-                .comment("Maximum radius of the helix (in blocks).",
+                .comment(
                         "螺旋线的最大半径（方块）。",
-                        "Default: 2.4 / 默认：2.4")
+                        "Maximum radius of the helix (in blocks).",
+                        "Default: 2.4 / 默认：2.4",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("cone_max_radius", 2.4, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_BACK_OFFSET_START = BUILDER
-                .comment("Offset distance behind the projectile where the helix starts (in blocks).",
+                .comment(
                         "螺旋线起点位于投射物后方的偏移距离（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Offset distance behind the projectile where the helix starts (in blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 2.0"
+                )
                 .defineInRange("back_offset_start", 0.3, 0.0, 2.0);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_ROTATION_SPEED = BUILDER
-                .comment("Rotation speed of the helix (radians per tick).",
+                .comment(
                         "螺旋线的旋转角速度（弧度/tick）。",
-                        "Default: 6.0 / 默认：6.0")
+                        "Rotation speed of the helix (radians per tick).",
+                        "Default: 6.0 / 默认：6.0",
+                        "Range: 0.5 ~ 15.0"
+                )
                 .defineInRange("rotation_speed", 6.0, 0.5, 15.0);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of helix strands per visual tier. Total strands = tier * this value.",
+                .comment(
                         "每个视觉等级的螺旋线条数。总线条数 = 等级 × 此值。",
-                        "Default: 2 / 默认：2")
+                        "Number of helix strands per visual tier. Total strands = tier * this value.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_ACTIVATION_INTERVAL = BUILDER
-                .comment("How many ticks between activating additional helix strands.",
+                .comment(
                         "激活额外螺旋线的间隔（tick）。",
-                        "Default: 1 / 默认：1")
+                        "How many ticks between activating additional helix strands.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("activation_interval", 1, 1, 10);
 
         BUILDER.pop();
@@ -1674,10 +2089,15 @@ public class ElementalVisualConfig {
         BUILDER.comment("Particle Density", "粒子密度参数")
                 .push("density");
 
+        BUILDER.comment(" ");
+
         THUNDER_RANGED_MAIN_PARTICLE_COUNT = BUILDER
-                .comment("Number of particles spawned per helix point (Thunder Spark particle).",
+                .comment(
                         "每个螺旋线点生成的粒子数量（雷电火花粒子）。",
-                        "Default: 48 / 默认：48")
+                        "Number of particles spawned per helix point (Thunder Spark particle).",
+                        "Default: 48 / 默认：48",
+                        "Range: 1 ~ 100"
+                )
                 .defineInRange("main_particle_count", 1, 1, 100);
 
         BUILDER.pop();
@@ -1685,82 +2105,111 @@ public class ElementalVisualConfig {
         BUILDER.comment("Tail Particles", "尾部粒子")
                 .push("tail");
 
+        BUILDER.comment(" ");
+
         THUNDER_RANGED_TAIL_END_ROD_ENABLED = BUILDER
-                .comment("Whether to spawn END_ROD particles at the tail when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，是否在尾部生成 END_ROD 粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn END_ROD particles at the tail when tier >= 2.",
+                        "Default: true / 默认：true"
+                )
                 .define("tail_end_rod_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_END_ROD_COUNT = BUILDER
-                .comment("Number of END_ROD particles spawned at the tail.",
+                .comment(
                         "尾部生成的 END_ROD 粒子数量。",
-                        "Default: 3 / 默认：3")
+                        "Number of END_ROD particles spawned at the tail.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("tail_end_rod_count", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_REVERSE_PORTAL_ENABLED = BUILDER
-                .comment("Whether to spawn REVERSE_PORTAL particles at the tail when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在尾部生成 REVERSE_PORTAL 粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn REVERSE_PORTAL particles at the tail when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("tail_reverse_portal_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_REVERSE_PORTAL_GROUPS = BUILDER
-                .comment("Number of groups of REVERSE_PORTAL particles.",
+                .comment(
                         "REVERSE_PORTAL 粒子的组数。",
-                        "Default: 3 / 默认：3")
+                        "Number of groups of REVERSE_PORTAL particles.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("tail_reverse_portal_groups", 3, 0, 10);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_REVERSE_PORTAL_COUNT = BUILDER
-                .comment("Number of particles per REVERSE_PORTAL group.",
+                .comment(
                         "每组 REVERSE_PORTAL 粒子的数量。",
-                        "Default: 5 / 默认：5")
+                        "Number of particles per REVERSE_PORTAL group.",
+                        "Default: 5 / 默认：5",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("tail_reverse_portal_count", 5, 0, 20);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_REVERSE_PORTAL_SPREAD = BUILDER
-                .comment("Random spread range for REVERSE_PORTAL particles (blocks).",
+                .comment(
                         "REVERSE_PORTAL 粒子的随机偏移范围（方块）。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Random spread range for REVERSE_PORTAL particles (blocks).",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("tail_reverse_portal_spread", 0.2, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_DRAGON_BREATH_ENABLED = BUILDER
-                .comment("Whether to spawn DRAGON_BREATH particles at the tail when tier >= 4.",
+                .comment(
                         "当等级 ≥ 4 时，是否在尾部生成 DRAGON_BREATH 粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn DRAGON_BREATH particles at the tail when tier >= 4.",
+                        "Default: true / 默认：true"
+                )
                 .define("tail_dragon_breath_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_DRAGON_BREATH_GROUPS = BUILDER
-                .comment("Number of groups of DRAGON_BREATH particles.",
+                .comment(
                         "DRAGON_BREATH 粒子的组数。",
-                        "Default: 2 / 默认：2")
+                        "Number of groups of DRAGON_BREATH particles.",
+                        "Default: 2 / 默认：2",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("tail_dragon_breath_groups", 2, 0, 10);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_DRAGON_BREATH_COUNT = BUILDER
-                .comment("Number of particles per DRAGON_BREATH group.",
+                .comment(
                         "每组 DRAGON_BREATH 粒子的数量。",
-                        "Default: 1 / 默认：1")
+                        "Number of particles per DRAGON_BREATH group.",
+                        "Default: 1 / 默认：1",
+                        "Range: 0 ~ 10"
+                )
                 .defineInRange("tail_dragon_breath_count", 1, 0, 10);
 
         BUILDER.comment(" ");
 
         THUNDER_RANGED_TAIL_DRAGON_BREATH_SPREAD = BUILDER
-                .comment("Random spread range for DRAGON_BREATH particles (blocks).",
+                .comment(
                         "DRAGON_BREATH 粒子的随机偏移范围（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Random spread range for DRAGON_BREATH particles (blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("tail_dragon_breath_spread", 0.3, 0.0, 1.0);
 
         BUILDER.pop();
@@ -1769,82 +2218,112 @@ public class ElementalVisualConfig {
         BUILDER.comment("Thunder Impact Explosion Visuals", "雷霆命中爆裂特效")
                 .push("impact");
 
+        BUILDER.comment(" ");
+
         THUNDER_IMPACT_GLOW_COUNT_PER_TIER = BUILDER
-                .comment("Number of GLOW particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的 GLOW 粒子数量。总数 = 等级 × 此值。",
-                        "Default: 8 / 默认：8")
+                        "Number of GLOW particles per visual tier. Total = tier * this value.",
+                        "Default: 8 / 默认：8",
+                        "Range: 1 ~ 50"
+                )
                 .defineInRange("glow_count_per_tier", 8, 1, 50);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_GLOW_SPREAD = BUILDER
-                .comment("Spread radius of GLOW particles (blocks).",
+                .comment(
                         "GLOW 粒子的扩散半径（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Spread radius of GLOW particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("glow_spread", 0.5, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_GLOW_SPEED = BUILDER
-                .comment("Speed of GLOW particles.",
+                .comment(
                         "GLOW 粒子的速度。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Speed of GLOW particles.",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("glow_speed", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_END_ROD_COUNT_PER_TIER = BUILDER
-                .comment("Number of END_ROD particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的 END_ROD 粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of END_ROD particles per visual tier. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 0 ~ 50"
+                )
                 .defineInRange("end_rod_count_per_tier", 4, 0, 50);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_END_ROD_SPREAD = BUILDER
-                .comment("Spread radius of END_ROD particles (blocks).",
+                .comment(
                         "END_ROD 粒子的扩散半径（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Spread radius of END_ROD particles (blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.5"
+                )
                 .defineInRange("end_rod_spread", 0.3, 0.0, 1.5);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_END_ROD_SPEED = BUILDER
-                .comment("Speed of END_ROD particles.",
+                .comment(
                         "END_ROD 粒子的速度。",
-                        "Default: 0.05 / 默认：0.05")
+                        "Speed of END_ROD particles.",
+                        "Default: 0.05 / 默认：0.05",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("end_rod_speed", 0.05, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_EXTRA_END_ROD_ENABLED = BUILDER
-                .comment("Whether to spawn extra END_ROD particles around the target when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，是否在目标周围生成额外的 END_ROD 粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn extra END_ROD particles around the target when tier >= 2.",
+                        "Default: true / 默认：true"
+                )
                 .define("extra_end_rod_enabled", true);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_EXTRA_END_ROD_COUNT_PER_TIER = BUILDER
-                .comment("Number of extra END_ROD particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每等级的额外 END_ROD 粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of extra END_ROD particles per visual tier. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 0 ~ 30"
+                )
                 .defineInRange("extra_end_rod_count_per_tier", 4, 0, 30);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_EXTRA_END_ROD_HORIZONTAL_SPREAD = BUILDER
-                .comment("Horizontal spread range for extra END_ROD particles (blocks).",
+                .comment(
                         "额外 END_ROD 粒子的水平扩散范围（方块）。",
-                        "Default: 1.2 / 默认：1.2")
+                        "Horizontal spread range for extra END_ROD particles (blocks).",
+                        "Default: 1.2 / 默认：1.2",
+                        "Range: 0.0 ~ 3.0"
+                )
                 .defineInRange("extra_end_rod_horizontal_spread", 1.2, 0.0, 3.0);
 
         BUILDER.comment(" ");
 
         THUNDER_IMPACT_EXTRA_END_ROD_VERTICAL_RANDOM = BUILDER
-                .comment("Whether to randomize vertical position of extra END_ROD particles (otherwise fixed at half height).",
+                .comment(
                         "是否随机化额外 END_ROD 粒子的垂直位置（否则固定在半高）。",
-                        "Default: true / 默认：true")
+                        "Whether to randomize vertical position of extra END_ROD particles (otherwise fixed at half height).",
+                        "Default: true / 默认：true"
+                )
                 .define("extra_end_rod_vertical_random", true);
 
         BUILDER.pop();
@@ -1853,53 +2332,70 @@ public class ElementalVisualConfig {
         BUILDER.comment("Frost Attribute Visuals", "冰霜属性特效")
                 .push("frost_visuals");
 
+        BUILDER.comment(" ");
+
         FROST_MELEE_ENABLED = BUILDER
-                .comment("Whether to enable Frost attribute melee visual effects (Swing Trail & Impact).",
+                .comment(
                         "是否开启冰霜属性的近战视觉特效（包含挥动轨迹和命中爆裂）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Frost attribute melee visual effects (Swing Trail & Impact).",
+                        "Default: true / 默认：true"
+                )
                 .define("frost_melee_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_ENABLED = BUILDER
-                .comment("Whether to enable Frost attribute ranged visual effects (Projectile Trail & Impact).",
+                .comment(
                         "是否开启冰霜属性的远程视觉特效（包含弹射物飞行拖尾和命中爆裂）。",
-                        "Disable this can improve performance on servers with many entities.",
                         "在实体较多的服务器上关闭此项可以提高性能。",
-                        "Default: true / 默认：true")
+                        "Whether to enable Frost attribute ranged visual effects (Projectile Trail & Impact).",
+                        "Disable this can improve performance on servers with many entities.",
+                        "Default: true / 默认：true"
+                )
                 .define("frost_ranged_enabled", true);
 
         BUILDER.comment("Frost Mob Footprint Visuals", "冰霜生物移动足迹特效")
                 .push("mob_aura");
 
+        BUILDER.comment(" ");
+
         FROST_MOB_ENABLED = BUILDER
-                .comment("Whether to enable the Frost mob footprint: snowflake particles spawn at a moving Frost-attribute creature's feet, leaving a frosty trail that marks the creature and its enhancement tier from afar.",
+                .comment(
                         "是否开启冰霜生物移动足迹特效：冰霜属性生物移动时脚下生成雪花粒子，形成霜雪足迹，用于远距离识别冰霜属性生物及其强化等级。",
-                        "Default: true / 默认：true")
+                        "Whether to enable the Frost mob footprint: snowflake particles spawn at a moving Frost-attribute creature's feet, leaving a frosty trail that marks the creature and its enhancement tier from afar.",
+                        "Default: true / 默认：true"
+                )
                 .define("frost_mob_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_MOB_PARTICLES_PER_TIER = BUILDER
-                .comment("Snowflake particles spawned per tick per tier while the creature is moving. Total per tick = particles_per_tier * tier.",
+                .comment(
                         "冰霜属性生物移动时每 tick 每等级生成的雪花粒子数。每 tick 总数 = 每等级粒子数 × 等级。",
-                        "Default: 1 / 默认：1")
+                        "Snowflake particles spawned per tick per tier while the creature is moving. Total per tick = particles_per_tier * tier.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("particles_per_tier", 1, 1, 8);
 
         BUILDER.comment(" ");
 
         FROST_MOB_HIDE_WHEN_INVISIBLE = BUILDER
-                .comment("Whether to hide the effect on entities with the Invisibility effect.",
+                .comment(
                         "是否在生物拥有隐形效果时隐藏特效。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on entities with the Invisibility effect.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_when_invisible", true);
 
         BUILDER.comment(" ");
 
         FROST_MOB_HIDE_SELF_FIRST_PERSON = BUILDER
-                .comment("Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                .comment(
                         "是否仅在第一人称下隐藏本地玩家自己的特效。第三人称仍正常渲染。",
-                        "Default: true / 默认：true")
+                        "Whether to hide the effect on the local player in first-person view. Third-person view still renders it.",
+                        "Default: true / 默认：true"
+                )
                 .define("hide_self_first_person", true);
 
         BUILDER.pop();
@@ -1907,114 +2403,157 @@ public class ElementalVisualConfig {
         BUILDER.comment("Frost Melee Swing Visuals", "冰霜近战挥动特效")
                 .push("melee");
 
+        BUILDER.comment(" ");
+
         FROST_MELEE_RADIUS = BUILDER
-                .comment("Radius of the melee swing arc (in blocks).",
+                .comment(
                         "近战挥动弧形的半径（方块）。",
-                        "Default: 2.4 / 默认：2.4")
+                        "Radius of the melee swing arc (in blocks).",
+                        "Default: 2.4 / 默认：2.4",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("radius", 2.4, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_BASE_ANGLE_DEGREES = BUILDER
-                .comment("Base angle of the swing arc in degrees.",
+                .comment(
                         "挥动弧形的基准角度（度数）。",
-                        "Default: 50.0 / 默认：50.0")
+                        "Base angle of the swing arc in degrees.",
+                        "Default: 50.0 / 默认：50.0",
+                        "Range: 10.0 ~ 180.0"
+                )
                 .defineInRange("base_angle_degrees", 50.0, 10.0, 180.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_ANGLE_MULTIPLIER_BASE = BUILDER
-                .comment("Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                .comment(
                         "挥动角度的基础乘数。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Base multiplier for the swing angle. Final angle = base_angle * (base_multiplier + tier * per_tier).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("angle_multiplier_base", 0.3, 0.1, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_ANGLE_MULTIPLIER_PER_TIER = BUILDER
-                .comment("Additional angle multiplier per visual tier.",
+                .comment(
                         "每个视觉等级增加的额外角度乘数。",
-                        "Default: 0.2 / 默认：0.2")
+                        "Additional angle multiplier per visual tier.",
+                        "Default: 0.2 / 默认：0.2",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("angle_multiplier_per_tier", 0.2, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_PARTICLE_COUNT_BASE = BUILDER
-                .comment("Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                .comment(
                         "挥动弧线上粒子的基础数量。",
-                        "Default: 15 / 默认：15")
+                        "Base number of particles along the swing arc. Actual count = base * angle_multiplier + offset.",
+                        "Default: 15 / 默认：15",
+                        "Range: 5 ~ 50"
+                )
                 .defineInRange("particle_count_base", 15, 5, 50);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_PARTICLE_COUNT_OFFSET = BUILDER
-                .comment("Offset added to the particle count.",
+                .comment(
                         "粒子数量的偏移值。",
-                        "Default: 3 / 默认：3")
+                        "Offset added to the particle count.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("particle_count_offset", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_WAVE_AMPLITUDE = BUILDER
-                .comment("Amplitude of the sine wave offset along the arc.",
+                .comment(
                         "正弦波偏移幅度。",
-                        "Default: 0.12 / 默认：0.12")
+                        "Amplitude of the sine wave offset along the arc.",
+                        "Default: 0.12 / 默认：0.12",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("wave_amplitude", 0.12, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_WAVE_FREQUENCY = BUILDER
-                .comment("Frequency of the sine wave offset (multiplied by PI).",
+                .comment(
                         "正弦波偏移的频率（乘以π）。",
-                        "Default: 4.0 / 默认：4.0")
+                        "Frequency of the sine wave offset (multiplied by PI).",
+                        "Default: 4.0 / 默认：4.0",
+                        "Range: 0.0 ~ 10.0"
+                )
                 .defineInRange("wave_frequency", 4.0, 0.0, 10.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_GLOW_CHANCE_TIER2 = BUILDER
-                .comment("Probability (0-1) of spawning a custom frost snowflake particle per position when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，每个粒子位置生成自定义冰霜雪花粒子的概率（0-1）。",
-                        "Default: 0.35 / 默认：0.35")
+                        "Probability (0-1) of spawning a custom frost snowflake particle per position when tier >= 2.",
+                        "Default: 0.35 / 默认：0.35",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("glow_chance_tier2", 0.35, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_SHARD_CHANCE_TIER3 = BUILDER
-                .comment("Probability (0-1) of spawning a snowball (shard) particle per position when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，每个粒子位置生成雪球（碎片）粒子的概率（0-1）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Probability (0-1) of spawning a snowball (shard) particle per position when tier >= 3.",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("shard_chance_tier3", 0.3, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_MIST_CHANCE_TIER3 = BUILDER
-                .comment("Probability (0-1) of spawning a CLOUD (mist) particle per position when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，每个粒子位置生成云雾粒子的概率（0-1）。",
-                        "Default: 0.25 / 默认：0.25")
+                        "Probability (0-1) of spawning a CLOUD (mist) particle per position when tier >= 3.",
+                        "Default: 0.25 / 默认：0.25",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("mist_chance_tier3", 0.25, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_ASH_CHANCE_TIER4 = BUILDER
-                .comment("Probability (0-1) of spawning an extra snowflake particle per position when tier >= 4.",
+                .comment(
                         "当等级 ≥ 4 时，每个粒子位置生成额外雪花粒子的概率（0-1）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Probability (0-1) of spawning an extra snowflake particle per position when tier >= 4.",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("ash_chance_tier4", 0.4, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_MIST_LINE_ENABLED = BUILDER
-                .comment("Whether to spawn CLOUD (mist) line between swing ends when tier >= 4.",
+                .comment(
                         "当等级 ≥ 4 时，是否在挥动两端之间生成云雾连线。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn CLOUD (mist) line between swing ends when tier >= 4.",
+                        "Default: true / 默认：true"
+                )
                 .define("mist_line_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_MELEE_MIST_LINE_STEP_FACTOR = BUILDER
-                .comment("Step density factor for mist line particles. Number of steps = distance * factor.",
+                .comment(
                         "云雾连线粒子的步数密度因子。步数 = 距离 × 因子。",
-                        "Default: 3.0 / 默认：3.0")
+                        "Step density factor for mist line particles. Number of steps = distance * factor.",
+                        "Default: 3.0 / 默认：3.0",
+                        "Range: 1.0 ~ 10.0"
+                )
                 .defineInRange("mist_line_step_factor", 3.0, 1.0, 10.0);
 
         BUILDER.pop();
@@ -2025,82 +2564,113 @@ public class ElementalVisualConfig {
         BUILDER.comment("Helix Geometry", "螺旋线几何参数")
                 .push("geometry");
 
+        BUILDER.comment(" ");
+
         FROST_RANGED_CONE_MAX_RADIUS = BUILDER
-                .comment("Maximum radius of the outer helix (in blocks).",
+                .comment(
                         "外圈螺旋线的最大半径（方块）。",
-                        "Default: 2.4 / 默认：2.4")
+                        "Maximum radius of the outer helix (in blocks).",
+                        "Default: 2.4 / 默认：2.4",
+                        "Range: 0.5 ~ 5.0"
+                )
                 .defineInRange("cone_max_radius", 2.4, 0.5, 5.0);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_BACK_OFFSET_START = BUILDER
-                .comment("Offset distance behind the projectile where the helix starts (in blocks).",
+                .comment(
                         "螺旋线起点位于投射物后方的偏移距离（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Offset distance behind the projectile where the helix starts (in blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 2.0"
+                )
                 .defineInRange("back_offset_start", 0.3, 0.0, 2.0);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_ROTATION_SPEED = BUILDER
-                .comment("Rotation speed of the helix (radians per tick).",
+                .comment(
                         "螺旋线的旋转角速度（弧度/tick）。",
-                        "Default: 3.5 / 默认：3.5")
+                        "Rotation speed of the helix (radians per tick).",
+                        "Default: 3.5 / 默认：3.5",
+                        "Range: 0.5 ~ 10.0"
+                )
                 .defineInRange("rotation_speed", 3.5, 0.5, 10.0);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_ACTIVATION_INTERVAL = BUILDER
-                .comment("How many ticks between activating additional helix strands.",
+                .comment(
                         "激活额外螺旋线的间隔（tick）。",
-                        "Default: 1 / 默认：1")
+                        "How many ticks between activating additional helix strands.",
+                        "Default: 1 / 默认：1",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("activation_interval", 1, 1, 10);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_HELIX_COUNT_PER_TIER = BUILDER
-                .comment("Number of outer helix strands per visual tier. Total strands = tier * this value.",
+                .comment(
                         "每个视觉等级的外圈螺旋线条数。总线条数 = 等级 × 此值。",
-                        "Default: 2 / 默认：2")
+                        "Number of outer helix strands per visual tier. Total strands = tier * this value.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 8"
+                )
                 .defineInRange("helix_count_per_tier", 2, 1, 8);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_RING_PARTICLE_COUNT = BUILDER
-                .comment("Number of CLOUD particles per outer helix point.",
+                .comment(
                         "外圈螺旋线每个点生成的云雾粒子数量。",
-                        "Default: 3 / 默认：3")
+                        "Number of CLOUD particles per outer helix point.",
+                        "Default: 3 / 默认：3",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("ring_particle_count", 3, 1, 10);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_INNER_CORE_ENABLED = BUILDER
-                .comment("Whether to enable the inner core helix.",
+                .comment(
                         "是否开启内圈螺旋线。",
-                        "Default: true / 默认：true")
+                        "Whether to enable the inner core helix.",
+                        "Default: true / 默认：true"
+                )
                 .define("inner_core_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_INNER_CORE_COUNT = BUILDER
-                .comment("Number of custom frost snowflake particles per inner helix point.",
+                .comment(
                         "内圈螺旋线每个点生成的自定义冰霜雪花粒子数量。",
-                        "Default: 2 / 默认：2")
+                        "Number of custom frost snowflake particles per inner helix point.",
+                        "Default: 2 / 默认：2",
+                        "Range: 1 ~ 10"
+                )
                 .defineInRange("inner_core_count", 2, 1, 10);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_INNER_DELAY_TICKS = BUILDER
-                .comment("Delay in ticks before the inner core helix starts to appear.",
+                .comment(
                         "内圈螺旋线开始出现的延迟时间（tick）。",
-                        "Default: 3 / 默认：3")
+                        "Delay in ticks before the inner core helix starts to appear.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("inner_delay_ticks", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_INNER_RADIUS_FACTOR = BUILDER
-                .comment("Factor applied to outer radius to get inner helix radius (inner = outer * factor).",
+                .comment(
                         "内圈螺旋线半径相对于外圈半径的因子（内圈半径 = 外圈半径 × 因子）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Factor applied to outer radius to get inner helix radius (inner = outer * factor).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.1 ~ 1.0"
+                )
                 .defineInRange("inner_radius_factor", 0.4, 0.1, 1.0);
 
         BUILDER.pop();
@@ -2108,50 +2678,68 @@ public class ElementalVisualConfig {
         BUILDER.comment("Tail Particles", "尾部粒子")
                 .push("tail");
 
+        BUILDER.comment(" ");
+
         FROST_RANGED_TAIL_MIST_ENABLED = BUILDER
-                .comment("Whether to spawn CLOUD (mist) particles at the tail when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，是否在尾部生成云雾粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn CLOUD (mist) particles at the tail when tier >= 2.",
+                        "Default: true / 默认：true"
+                )
                 .define("tail_mist_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_TAIL_MIST_COUNT = BUILDER
-                .comment("Number of CLOUD particles spawned at the tail when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，尾部生成的云雾粒子数量。",
-                        "Default: 4 / 默认：4")
+                        "Number of CLOUD particles spawned at the tail when tier >= 2.",
+                        "Default: 4 / 默认：4",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("tail_mist_count", 4, 0, 20);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_TAIL_MIST_SPREAD = BUILDER
-                .comment("Random spread range for tail mist particles (blocks).",
+                .comment(
                         "尾部云雾粒子的随机偏移范围（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Random spread range for tail mist particles (blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("tail_mist_spread", 0.3, 0.0, 1.0);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_TAIL_SHARD_ENABLED = BUILDER
-                .comment("Whether to spawn snowball (shard) particles at the tail when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在尾部生成雪球（碎片）粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to spawn snowball (shard) particles at the tail when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("tail_shard_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_TAIL_SHARD_COUNT = BUILDER
-                .comment("Number of snowball particles spawned at the tail when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，尾部生成的雪球粒子数量。",
-                        "Default: 3 / 默认：3")
+                        "Number of snowball particles spawned at the tail when tier >= 3.",
+                        "Default: 3 / 默认：3",
+                        "Range: 0 ~ 20"
+                )
                 .defineInRange("tail_shard_count", 3, 0, 20);
 
         BUILDER.comment(" ");
 
         FROST_RANGED_TAIL_SHARD_SPREAD = BUILDER
-                .comment("Random spread range for tail shard particles (blocks).",
+                .comment(
                         "尾部碎片粒子的随机偏移范围（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Random spread range for tail shard particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.0 ~ 1.0"
+                )
                 .defineInRange("tail_shard_spread", 0.4, 0.0, 1.0);
 
         BUILDER.pop();
@@ -2160,138 +2748,188 @@ public class ElementalVisualConfig {
         BUILDER.comment("Frost Impact Explosion Visuals", "冰霜命中爆裂特效")
                 .push("impact");
 
+        BUILDER.comment(" ");
+
         FROST_IMPACT_SNOWFLAKE_COUNT_PER_TIER = BUILDER
-                .comment("Number of snowflake particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的雪花粒子数量。总数 = 等级 × 此值。",
-                        "Default: 6 / 默认：6")
+                        "Number of snowflake particles per visual tier. Total = tier * this value.",
+                        "Default: 6 / 默认：6",
+                        "Range: 1 ~ 30"
+                )
                 .defineInRange("snowflake_count_per_tier", 6, 1, 30);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_SNOWFLAKE_SPREAD = BUILDER
-                .comment("Spread radius of snowflake particles (blocks).",
+                .comment(
                         "雪花粒子的扩散半径（方块）。",
-                        "Default: 0.4 / 默认：0.4")
+                        "Spread radius of snowflake particles (blocks).",
+                        "Default: 0.4 / 默认：0.4",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("snowflake_spread", 0.4, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_SNOWFLAKE_SPEED = BUILDER
-                .comment("Speed of snowflake particles.",
+                .comment(
                         "雪花粒子的速度。",
-                        "Default: 0.1 / 默认：0.1")
+                        "Speed of snowflake particles.",
+                        "Default: 0.1 / 默认：0.1",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("snowflake_speed", 0.1, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_SHARD_COUNT_PER_TIER = BUILDER
-                .comment("Number of snowball (shard) particles per visual tier. Total = tier * this value.",
+                .comment(
                         "每个视觉等级的雪球（碎片）粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of snowball (shard) particles per visual tier. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 1 ~ 20"
+                )
                 .defineInRange("shard_count_per_tier", 4, 1, 20);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_SHARD_SPREAD = BUILDER
-                .comment("Spread radius of snowball particles (blocks).",
+                .comment(
                         "雪球粒子的扩散半径（方块）。",
-                        "Default: 0.3 / 默认：0.3")
+                        "Spread radius of snowball particles (blocks).",
+                        "Default: 0.3 / 默认：0.3",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("shard_spread", 0.3, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_SHARD_SPEED = BUILDER
-                .comment("Speed of snowball particles.",
+                .comment(
                         "雪球粒子的速度。",
-                        "Default: 0.15 / 默认：0.15")
+                        "Speed of snowball particles.",
+                        "Default: 0.15 / 默认：0.15",
+                        "Range: 0.0 ~ 0.5"
+                )
                 .defineInRange("shard_speed", 0.15, 0.0, 0.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_GLOW_ENABLED = BUILDER
-                .comment("Whether to enable custom frost snowflake particles on impact when tier >= 2.",
+                .comment(
                         "当等级 ≥ 2 时，是否在命中时生成自定义冰霜雪花粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to enable custom frost snowflake particles on impact when tier >= 2.",
+                        "Default: true / 默认：true"
+                )
                 .define("glow_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_GLOW_COUNT_PER_TIER = BUILDER
-                .comment("Number of custom frost snowflake particles per visual tier when tier >= 2. Total = tier * this value.",
+                .comment(
                         "当等级 ≥ 2 时，每个视觉等级的自定义冰霜雪花粒子数量。总数 = 等级 × 此值。",
-                        "Default: 4 / 默认：4")
+                        "Number of custom frost snowflake particles per visual tier when tier >= 2. Total = tier * this value.",
+                        "Default: 4 / 默认：4",
+                        "Range: 1 ~ 30"
+                )
                 .defineInRange("glow_count_per_tier", 4, 1, 30);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_GLOW_SPREAD = BUILDER
-                .comment("Spread radius of custom frost snowflake particles (blocks).",
+                .comment(
                         "自定义冰霜雪花粒子的扩散半径（方块）。",
-                        "Default: 0.6 / 默认：0.6")
+                        "Spread radius of custom frost snowflake particles (blocks).",
+                        "Default: 0.6 / 默认：0.6",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("glow_spread", 0.6, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_MIST_ENABLED = BUILDER
-                .comment("Whether to enable CLOUD (mist) particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，是否在命中时生成云雾粒子。",
-                        "Default: true / 默认：true")
+                        "Whether to enable CLOUD (mist) particles on impact when tier >= 3.",
+                        "Default: true / 默认：true"
+                )
                 .define("mist_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_MIST_COUNT = BUILDER
-                .comment("Fixed number of CLOUD particles on impact when tier >= 3.",
+                .comment(
                         "当等级 ≥ 3 时，命中时生成的云雾粒子固定数量。",
-                        "Default: 10 / 默认：10")
+                        "Fixed number of CLOUD particles on impact when tier >= 3.",
+                        "Default: 10 / 默认：10",
+                        "Range: 0 ~ 50"
+                )
                 .defineInRange("mist_count", 10, 0, 50);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_MIST_SPREAD = BUILDER
-                .comment("Spread radius of mist particles (blocks).",
+                .comment(
                         "云雾粒子的扩散半径（方块）。",
-                        "Default: 0.5 / 默认：0.5")
+                        "Spread radius of mist particles (blocks).",
+                        "Default: 0.5 / 默认：0.5",
+                        "Range: 0.1 ~ 1.5"
+                )
                 .defineInRange("mist_spread", 0.5, 0.1, 1.5);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_MIST_SPEED = BUILDER
-                .comment("Speed of mist particles.",
+                .comment(
                         "云雾粒子的速度。",
-                        "Default: 0.02 / 默认：0.02")
+                        "Speed of mist particles.",
+                        "Default: 0.02 / 默认：0.02",
+                        "Range: 0.0 ~ 0.2"
+                )
                 .defineInRange("mist_speed", 0.02, 0.0, 0.2);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_BLIZZARD_ENABLED = BUILDER
-                .comment("Whether to enable blizzard ring effects on impact when tier >= 4.",
+                .comment(
                         "当等级 ≥ 4 时，是否在命中时生成暴风雪环效果。",
-                        "Default: true / 默认：true")
+                        "Whether to enable blizzard ring effects on impact when tier >= 4.",
+                        "Default: true / 默认：true"
+                )
                 .define("blizzard_enabled", true);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_BLIZZARD_RING_COUNT = BUILDER
-                .comment("Number of particles in the blizzard ring.",
+                .comment(
                         "暴风雪环的粒子数量。",
-                        "Default: 16 / 默认：16")
+                        "Number of particles in the blizzard ring.",
+                        "Default: 16 / 默认：16",
+                        "Range: 4 ~ 60"
+                )
                 .defineInRange("blizzard_ring_count", 16, 4, 60);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_BLIZZARD_RING_RADIUS = BUILDER
-                .comment("Radius of the blizzard ring (blocks).",
+                .comment(
                         "暴风雪环的半径（方块）。",
-                        "Default: 1.8 / 默认：1.8")
+                        "Radius of the blizzard ring (blocks).",
+                        "Default: 1.8 / 默认：1.8",
+                        "Range: 0.5 ~ 4.0"
+                )
                 .defineInRange("blizzard_ring_radius", 1.8, 0.5, 4.0);
 
         BUILDER.comment(" ");
 
         FROST_IMPACT_BLIZZARD_MIST_COUNT = BUILDER
-                .comment("Number of mist (CLOUD) particles to scatter within the blizzard ring.",
+                .comment(
                         "暴风雪环内散布的云雾粒子数量。",
-                        "Default: 8 / 默认：8")
+                        "Number of mist (CLOUD) particles to scatter within the blizzard ring.",
+                        "Default: 8 / 默认：8",
+                        "Range: 0 ~ 30"
+                )
                 .defineInRange("blizzard_mist_count", 8, 0, 30);
 
         BUILDER.pop();
@@ -2299,11 +2937,15 @@ public class ElementalVisualConfig {
         BUILDER.comment("Ice Burst (Frost Counter) Visuals", "冰暴（冰霜反制）特效")
                 .push("ice_burst");
 
+        BUILDER.comment(" ");
+
         FROST_COUNTER_CLOUD_INTERVAL = BUILDER
-                .comment("Interval (in ticks) between each cold steam cloud particle generation.",
-                         "冰暴生成低温蒸汽云粒子的间隔时间（刻）。",
-                         "Default: 10 / 默认：10",
-                         "Range: 1 ~ 100")
+                .comment(
+                        "冰暴生成低温蒸汽云粒子的间隔时间（刻）。",
+                        "Interval (in ticks) between each cold steam cloud particle generation.",
+                        "Default: 10 / 默认：10",
+                        "Range: 1 ~ 100"
+                )
                 .defineInRange("cloud_interval", 10, 1, 100);
 
         BUILDER.pop();
@@ -2313,10 +2955,14 @@ public class ElementalVisualConfig {
         BUILDER.comment("Scorched Aura Visuals", "灼烧光环特效")
                 .push("scorched_aura");
 
+        BUILDER.comment(" ");
+
         SCORCHED_AURA_ENABLED = BUILDER
-                .comment("Whether to enable scorched aura visual effects (flame ring at feet of scorched entities with sufficient fire power).",
+                .comment(
                         "是否开启灼烧光环视觉特效（赤焰强化足够的灼烧实体脚底显示火焰光环）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable scorched aura visual effects (flame ring at feet of scorched entities with sufficient fire power).",
+                        "Default: true / 默认：true"
+                )
                 .define("enabled", true);
 
         BUILDER.pop();
@@ -2324,10 +2970,14 @@ public class ElementalVisualConfig {
         BUILDER.comment("Static Shock Aura Visuals", "静电光环特效")
                 .push("static_shock_aura");
 
+        BUILDER.comment(" ");
+
         STATIC_SHOCK_AURA_ENABLED = BUILDER
-                .comment("Whether to enable static shock aura visual effects (electric ring around entity with shock stacks).",
+                .comment(
                         "是否开启静电光环视觉特效（拥有静电层数的实体周围显示电网光环）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable static shock aura visual effects (electric ring around entity with shock stacks).",
+                        "Default: true / 默认：true"
+                )
                 .define("enabled", true);
 
         BUILDER.pop();
@@ -2335,10 +2985,14 @@ public class ElementalVisualConfig {
         BUILDER.comment("Frostbite Aura Visuals", "霜冻光环特效")
                 .push("frostbite_aura");
 
+        BUILDER.comment(" ");
+
         FROSTBITE_AURA_ENABLED = BUILDER
-                .comment("Whether to enable frostbite aura visual effects (frost ring and snowflake particles around entity with frostbite stacks).",
+                .comment(
                         "是否开启霜冻光环视觉特效（拥有霜冻层数的实体周围显示冰霜光环和雪花粒子）。",
-                        "Default: true / 默认：true")
+                        "Whether to enable frostbite aura visual effects (frost ring and snowflake particles around entity with frostbite stacks).",
+                        "Default: true / 默认：true"
+                )
                 .define("enabled", true);
 
         BUILDER.pop();
@@ -2599,3 +3253,4 @@ public class ElementalVisualConfig {
         frostCounterCloudInterval = FROST_COUNTER_CLOUD_INTERVAL.get();
     }
 }
+
