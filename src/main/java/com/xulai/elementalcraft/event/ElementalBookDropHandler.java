@@ -68,8 +68,8 @@ public class ElementalBookDropHandler {
 
         int strengthPerLevel = ElementalConfig.getStrengthPerLevel();
         int resistPerLevel = ElementalConfig.getResistPerLevel();
-        int maxEnhanceLevel = Math.max(1, ElementalConfig.getMaxStatCap() / Math.max(1, strengthPerLevel));
-        int maxResistLevel = Math.max(1, ElementalConfig.getMaxStatCap() / Math.max(1, resistPerLevel));
+        int maxEnhanceLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / Math.max(1, strengthPerLevel)));
+        int maxResistLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / Math.max(1, resistPerLevel)));
 
         List<BookCandidate> candidates = new ArrayList<>();
         if (attackType != null && attackType != ElementType.NONE) {
@@ -103,7 +103,7 @@ public class ElementalBookDropHandler {
         if (ench != null) {
             ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(
                     book.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY));
-            mutable.set(ench, candidate.level);
+            mutable.set(ench, Math.max(1, Math.min(255, candidate.level)));
             book.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
         }
         return book;
