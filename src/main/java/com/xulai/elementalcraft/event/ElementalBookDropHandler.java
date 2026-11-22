@@ -66,10 +66,10 @@ public class ElementalBookDropHandler {
         int enhancePoints = data.getIntOr(NBT_DROP_ENHANCE_POINTS, 0);
         int resistPoints = data.getIntOr(NBT_DROP_RESIST_POINTS, 0);
 
-        int strengthPerLevel = ElementalConfig.getStrengthPerLevel();
-        int resistPerLevel = ElementalConfig.getResistPerLevel();
-        int maxEnhanceLevel = Math.max(1, ElementalConfig.getMaxStatCap() / strengthPerLevel);
-        int maxResistLevel = Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel);
+        int strengthPerLevel = Math.max(1, ElementalConfig.getStrengthPerLevel());
+        int resistPerLevel = Math.max(1, ElementalConfig.getResistPerLevel());
+        int maxEnhanceLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / strengthPerLevel));
+        int maxResistLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel));
 
         List<BookCandidate> candidates = new ArrayList<>();
         if (attackType != null && attackType != ElementType.NONE) {

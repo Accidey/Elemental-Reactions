@@ -118,9 +118,8 @@ public class InventoryAutoForceEvents {
 
                 if (targetEnhance != null) {
                     int enhancePerLevel = ElementalConfig.getStrengthPerLevel();
-                    int enhanceMaxLevel = Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel);
-                    int level = Math.max(1, Math.min(enhanceMaxLevel,
-                            Math.min(targetEnhance.value().getMaxLevel(), armorData.enhancePoints() / enhancePerLevel)));
+                    int enhanceMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel));
+                    int level = Math.max(1, Math.min(enhanceMaxLevel, armorData.enhancePoints() / enhancePerLevel));
                     forcedData.putString("enhance", armorData.enhanceType().getId());
 
                     if (isTracked) {
@@ -159,9 +158,8 @@ public class InventoryAutoForceEvents {
 
                 if (targetResist != null) {
                     int resistPerLevel = ElementalConfig.getResistPerLevel();
-                    int resistMaxLevel = Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel);
-                    int level = Math.max(1, Math.min(resistMaxLevel,
-                            Math.min(targetResist.value().getMaxLevel(), armorData.resistPoints() / resistPerLevel)));
+                    int resistMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel));
+                    int level = Math.max(1, Math.min(resistMaxLevel, armorData.resistPoints() / resistPerLevel));
                     forcedData.putString("resist", armorData.resistType().getId());
 
                     if (isTracked) {
