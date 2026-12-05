@@ -38,3 +38,6 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+### CI workflow (not pushed) ###
+.github/workflows/build.yml
