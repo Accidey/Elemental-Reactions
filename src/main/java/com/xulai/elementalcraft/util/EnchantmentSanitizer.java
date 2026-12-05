@@ -13,6 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,7 +99,7 @@ public final class EnchantmentSanitizer {
     }
 
     public static boolean sanitizeContainer(Container container, HolderLookup.RegistryLookup<Enchantment> lookup) {
-        if (container instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) return false;
+        if (hasUnexpandedLootTable(container)) return false;
         boolean changed = false;
         int size = container.getContainerSize();
         for (int i = 0; i < size; i++) {
@@ -109,6 +110,16 @@ public final class EnchantmentSanitizer {
             changed = true;
         }
         return changed;
+    }
+
+    private static boolean hasUnexpandedLootTable(Container container) {
+        if (container instanceof RandomizableContainer randomizable) {
+            return randomizable.getLootTable() != null;
+        }
+        if (container instanceof ContainerEntity containerEntity) {
+            return containerEntity.getContainerLootTable() != null;
+        }
+        return false;
     }
 
     public static boolean sanitizeEntity(Entity entity, HolderLookup.RegistryLookup<Enchantment> lookup) {
