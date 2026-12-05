@@ -43,7 +43,12 @@ public class ForcedItemCommand {
                                                     }
                                                     return builder.buildFuture();
                                                 })
-                                                .executes(ctx -> addWeaponForced(ctx, StringArgumentType.getString(ctx, "element")))
+                                                .executes(ctx -> addWeaponForced(ctx, StringArgumentType.getString(ctx, "element"), ""))
+                                                .then(Commands.argument("enhance_points", StringArgumentType.string())
+                                                        .executes(ctx -> addWeaponForced(ctx,
+                                                                StringArgumentType.getString(ctx, "element"),
+                                                                getStr(ctx, "enhance_points")))
+                                                )
                                         )
                                 )
                                 .then(Commands.literal("remove")
@@ -135,7 +140,7 @@ public class ForcedItemCommand {
         return trimmed;
     }
 
-    private static int addWeaponForced(CommandContext<CommandSourceStack> ctx, String elementRaw) {
+    private static int addWeaponForced(CommandContext<CommandSourceStack> ctx, String elementRaw, String enhanceInput) {
         if (!(ctx.getSource().getEntity() instanceof ServerPlayer player)) {
             ctx.getSource().sendFailure(Component.translatable("command.elementalcraft.only_players"));
             return 0;
@@ -161,6 +166,13 @@ public class ForcedItemCommand {
             return 0;
         }
 
+        String enhanceStr = enhanceInput == null ? "" : enhanceInput.trim();
+        boolean withEnhance = !enhanceStr.isEmpty();
+        if (withEnhance && !isValidPoints(enhanceStr)) {
+            player.sendSystemMessage(Component.translatable("command.elementalcraft.invalid_points", enhanceStr));
+            return 0;
+        }
+
         String itemId = stack.getItem().builtInRegistryHolder().key().identifier().toString();
 
         List<String> currentWeapons = new ArrayList<>(ForcedItemConfig.FORCED_WEAPONS.get());
@@ -174,11 +186,11 @@ public class ForcedItemCommand {
             return 0;
         }
 
-        String newLine = itemId + "," + type.getId();
+        String newLine = itemId + "," + type.getId() + (withEnhance ? "," + enhanceStr : "");
 
         List<String> list = new ArrayList<>(ForcedItemConfig.FORCED_WEAPONS.get());
         list.add(newLine);
-ForcedItemConfig.FORCED_WEAPONS.set(list);
+        ForcedItemConfig.FORCED_WEAPONS.set(list);
         try {
             ForcedItemConfig.SPEC.save();
         } catch (Exception e) {
@@ -188,7 +200,11 @@ ForcedItemConfig.FORCED_WEAPONS.set(list);
 
         ForcedItemHelper.clearCache();
 
-        player.sendSystemMessage(Component.translatable("command.elementalcraft.forceditem.weapon.add_success", stack.getHoverName(), type.getDisplayName()));
+        if (withEnhance) {
+            player.sendSystemMessage(Component.translatable("command.elementalcraft.forceditem.weapon.add_success_enhance", stack.getHoverName(), type.getDisplayName(), enhanceStr));
+        } else {
+            player.sendSystemMessage(Component.translatable("command.elementalcraft.forceditem.weapon.add_success", stack.getHoverName(), type.getDisplayName()));
+        }
         player.sendSystemMessage(Component.literal("§7" + newLine));
         player.sendSystemMessage(Component.translatable("command.elementalcraft.forceditem.saved"));
 
@@ -215,7 +231,7 @@ ForcedItemConfig.FORCED_WEAPONS.set(list);
         list.removeIf(s -> normalizeLine(s).startsWith(targetPrefix));
         int removed = oldSize - list.size();
 
-ForcedItemConfig.FORCED_WEAPONS.set(list);
+        ForcedItemConfig.FORCED_WEAPONS.set(list);
         try {
             ForcedItemConfig.SPEC.save();
         } catch (Exception e) {
@@ -260,7 +276,12 @@ ForcedItemConfig.FORCED_WEAPONS.set(list);
         String resistStr = resistInput.isBlank() ? "0" : resistInput.trim();
 
         if (!isValidPoints(enhanceStr) || !isValidPoints(resistStr)) {
-            player.sendSystemMessage(Component.translatable("command.elementalcraft.invalid_points"));
+            player.sendSystemMessage(Component.translatable("command.elementalcraft.invalid_points", enhanceStr));
+            return 0;
+        }
+
+        if (ForcedItemHelper.maxPointsOf(enhanceStr) <= 0 && ForcedItemHelper.maxPointsOf(resistStr) <= 0) {
+            player.sendSystemMessage(Component.translatable("command.elementalcraft.forceditem.armor.need_points"));
             return 0;
         }
 
@@ -285,7 +306,7 @@ ForcedItemConfig.FORCED_WEAPONS.set(list);
 
         List<String> list = new ArrayList<>(ForcedItemConfig.FORCED_ARMOR.get());
         list.add(newLine);
-ForcedItemConfig.FORCED_ARMOR.set(list);
+        ForcedItemConfig.FORCED_ARMOR.set(list);
         try {
             ForcedItemConfig.SPEC.save();
         } catch (Exception e) {
@@ -322,7 +343,7 @@ ForcedItemConfig.FORCED_ARMOR.set(list);
         list.removeIf(s -> normalizeLine(s).startsWith(targetPrefix));
         int removed = oldSize - list.size();
 
-ForcedItemConfig.FORCED_ARMOR.set(list);
+        ForcedItemConfig.FORCED_ARMOR.set(list);
         try {
             ForcedItemConfig.SPEC.save();
         } catch (Exception e) {

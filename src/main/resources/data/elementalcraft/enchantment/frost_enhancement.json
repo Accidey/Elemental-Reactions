@@ -1,4 +1,4 @@
-{
+﻿{
   "anvil_cost": 8,
   "description": {
     "translate": "enchantment.elementalcraft.frost_enhancement"
@@ -14,13 +14,12 @@
     "base": 10,
     "per_level_above_first": 10
   },
-  "primary_items": "#minecraft:enchantable/armor",
   "slots": [
     "head",
     "chest",
     "legs",
     "feet"
   ],
-  "supported_items": "#minecraft:enchantable/armor",
+  "supported_items": "#elemental:legacy_enchantable",
   "weight": 2
 }

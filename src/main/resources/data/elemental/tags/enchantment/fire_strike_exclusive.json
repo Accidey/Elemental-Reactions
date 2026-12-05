@@ -1,0 +1,10 @@
+{
+  "values": [
+    "elemental:nature_strike",
+    "elemental:frost_strike",
+    "elemental:thunder_strike",
+    "minecraft:fire_aspect",
+    "minecraft:flame",
+    "minecraft:channeling"
+  ]
+}

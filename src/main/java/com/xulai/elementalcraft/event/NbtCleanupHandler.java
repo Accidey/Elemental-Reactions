@@ -2,6 +2,7 @@ package com.xulai.elementalcraft.event;
 
 import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.potion.DrownHelper;
+import com.xulai.elementalcraft.util.EnchantmentSanitizer;
 import com.xulai.elementalcraft.potion.ModMobEffects;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
@@ -15,16 +16,19 @@ public class NbtCleanupHandler {
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         cleanupStaleData(event.getEntity());
+        EnchantmentSanitizer.sanitizePlayer(event.getEntity());
     }
 
     @SubscribeEvent
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         com.xulai.elementalcraft.util.DebugMode.remove(event.getEntity());
+        EnchantmentSanitizer.sanitizePlayer(event.getEntity());
     }
 
     @SubscribeEvent
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         cleanupStaleData(event.getEntity());
+        EnchantmentSanitizer.sanitizePlayer(event.getEntity());
     }
 
     private static void cleanupStaleData(Player player) {
