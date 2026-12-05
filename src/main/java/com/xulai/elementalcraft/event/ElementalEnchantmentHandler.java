@@ -67,9 +67,10 @@ public final class ElementalEnchantmentHandler {
             applicable = true;
             int current = enchantments.getLevel(holder);
             int merged = entry.getIntValue();
+            int baseline = base.is(Items.ENCHANTED_BOOK) ? Math.max(current, merged) : current;
             merged = current == merged ? merged + 1 : Math.max(merged, current);
             int level = EnchantmentSanitizer.capLevel(holder, merged);
-            if (level <= current) continue;
+            if (level <= baseline) continue;
             enchantments.set(holder, level);
             cost += level;
             changed = true;
