@@ -20,6 +20,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -88,7 +89,7 @@ public final class EnchantmentSanitizer {
     }
 
     public static boolean sanitizeContainer(Container container, HolderLookup.RegistryLookup<Enchantment> lookup) {
-        if (container instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) return false;
+        if (hasUnexpandedLootTable(container)) return false;
         boolean changed = false;
         int size = container.getContainerSize();
         for (int i = 0; i < size; i++) {
@@ -99,6 +100,16 @@ public final class EnchantmentSanitizer {
             changed = true;
         }
         return changed;
+    }
+
+    private static boolean hasUnexpandedLootTable(Container container) {
+        if (container instanceof RandomizableContainer randomizable) {
+            return randomizable.getLootTable() != null;
+        }
+        if (container instanceof ContainerEntity containerEntity) {
+            return containerEntity.getLootTable() != null;
+        }
+        return false;
     }
 
     public static boolean sanitizeEntity(Entity entity, HolderLookup.RegistryLookup<Enchantment> lookup) {
