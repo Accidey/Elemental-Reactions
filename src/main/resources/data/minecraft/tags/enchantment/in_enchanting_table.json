@@ -1,0 +1,16 @@
+{
+  "values": [
+    "elemental:fire_strike",
+    "elemental:frost_strike",
+    "elemental:thunder_strike",
+    "elemental:nature_strike",
+    "elemental:fire_enhancement",
+    "elemental:frost_enhancement",
+    "elemental:thunder_enhancement",
+    "elemental:nature_enhancement",
+    "elemental:fire_resistance",
+    "elemental:frost_resistance",
+    "elemental:thunder_resistance",
+    "elemental:nature_resistance"
+  ]
+}

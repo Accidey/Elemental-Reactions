@@ -4,10 +4,13 @@ import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.config.ElementalConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
 import com.xulai.elementalcraft.util.ElementType;
+import com.xulai.elementalcraft.util.ElementUtils;
+import com.xulai.elementalcraft.util.EnchantmentSanitizer;
 import com.xulai.elementalcraft.util.ForcedItemHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -18,6 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @EventBusSubscriber(modid = ElementalCraft.MODID)
@@ -27,6 +31,14 @@ public class InventoryAutoForceEvents {
 
     private static final String TAG_FORCED_DATA = "elementalcraft_forced_data";
 
+    private static final EquipmentSlot[] PROCESSED_SLOTS = {
+            EquipmentSlot.HEAD,
+            EquipmentSlot.CHEST,
+            EquipmentSlot.LEGS,
+            EquipmentSlot.FEET,
+            EquipmentSlot.OFFHAND
+    };
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
@@ -34,15 +46,13 @@ public class InventoryAutoForceEvents {
 
         if (player.tickCount % 100 != 0) return;
 
+        EnchantmentSanitizer.sanitizePlayer(player);
         processList(player.getInventory().getNonEquipmentItems(), player);
-        for (var slot : new net.minecraft.world.entity.EquipmentSlot[]{
-                net.minecraft.world.entity.EquipmentSlot.HEAD,
-                net.minecraft.world.entity.EquipmentSlot.CHEST,
-                net.minecraft.world.entity.EquipmentSlot.LEGS,
-                net.minecraft.world.entity.EquipmentSlot.FEET,
-                net.minecraft.world.entity.EquipmentSlot.OFFHAND}) {
-            processList(java.util.List.of(player.getItemBySlot(slot)), player);
+        List<ItemStack> equipment = new ArrayList<>();
+        for (EquipmentSlot slot : PROCESSED_SLOTS) {
+            equipment.add(player.getItemBySlot(slot));
         }
+        processList(equipment, player);
     }
 
     private static void processList(List<ItemStack> stacks, Player player) {
@@ -73,124 +83,72 @@ public class InventoryAutoForceEvents {
     public static void applyForcedAttributes(ItemStack stack, boolean isTracked) {
         if (stack.isEmpty()) return;
 
+        ForcedItemHelper.WeaponData weaponData = ForcedItemHelper.getForcedWeapon(stack.getItem());
+        ForcedItemHelper.ArmorData armorData = ForcedItemHelper.getForcedArmor(stack.getItem());
+
+        CompoundTag desired = new CompoundTag();
+        int enhanceLevel = 0;
+        int resistLevel = 0;
+
+        if (weaponData != null && weaponData.attackType() != null && weaponData.attackType() != ElementType.NONE) {
+            desired.putString("attack", weaponData.attackType().getId());
+            if (weaponData.enhancePoints() > 0) {
+                ElementType enhanceElement = ElementUtils.getAttackElement(stack);
+                if (enhanceElement == ElementType.NONE) {
+                    enhanceElement = weaponData.attackType();
+                }
+                desired.putString("enhance", enhanceElement.getId());
+                enhanceLevel = computeEnhanceLevel(weaponData.enhancePoints());
+                desired.putInt("enhanceLevel", enhanceLevel);
+            }
+        }
+        if (armorData != null && armorData.enhanceType() != null && armorData.enhancePoints() > 0) {
+            desired.putString("enhance", armorData.enhanceType().getId());
+            enhanceLevel = computeEnhanceLevel(armorData.enhancePoints());
+            desired.putInt("enhanceLevel", enhanceLevel);
+        }
+        if (armorData != null && armorData.resistType() != null && armorData.resistPoints() > 0) {
+            desired.putString("resist", armorData.resistType().getId());
+            int resistPerLevel = Math.max(1, ElementalConfig.getResistPerLevel());
+            int resistMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel));
+            resistLevel = Math.max(1, Math.min(resistMaxLevel, armorData.resistPoints() / resistPerLevel));
+            desired.putInt("resistLevel", resistLevel);
+        }
+
+        if (isTracked) {
+            if (desired.equals(storedForcedData(stack))) return;
+            removeForcedAttributes(stack);
+        }
+
         boolean changed = false;
         var componentType = EnchantmentHelper.getComponentType(stack);
         ItemEnchantments currentEnchants = stack.getOrDefault(componentType, ItemEnchantments.EMPTY);
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(currentEnchants);
-        CompoundTag forcedData = new CompoundTag();
 
-        ForcedItemHelper.WeaponData weaponData = ForcedItemHelper.getForcedWeapon(stack.getItem());
-        if (weaponData != null && weaponData.attackType() != null) {
-            Holder<Enchantment> targetEnchant = getAttackEnchantment(weaponData.attackType());
-
-            if (targetEnchant != null) {
-                forcedData.putString("attack", weaponData.attackType().getId());
-
-                Holder<Enchantment> currentAttackEnchant = null;
-                for (ElementType type : ElementType.values()) {
-                    if (type == ElementType.NONE) continue;
-                    Holder<Enchantment> e = getAttackEnchantment(type);
-                    if (e != null && mutable.getLevel(e) > 0) {
-                        currentAttackEnchant = e;
-                        break;
-                    }
-                }
-
-                if (isTracked) {
-                    if (currentAttackEnchant != targetEnchant) {
-                        if (currentAttackEnchant != null) mutable.set(currentAttackEnchant, 0);
-                        mutable.set(targetEnchant, 1);
-                        changed = true;
-                    }
-                } else {
-                    if (currentAttackEnchant == null) {
-                        mutable.set(targetEnchant, 1);
-                        changed = true;
-                    }
-                }
+        if (desired.contains("attack")) {
+            ElementType type = ElementType.fromId(desired.getStringOr("attack", ""));
+            Holder<Enchantment> targetEnchant = getAttackEnchantment(type);
+            if (targetEnchant != null && !hasElementalEnchant(mutable, true)) {
+                mutable.set(targetEnchant, 1);
+                changed = true;
             }
         }
 
-        ForcedItemHelper.ArmorData armorData = ForcedItemHelper.getForcedArmor(stack.getItem());
-        if (armorData != null) {
-            if (armorData.enhanceType() != null && armorData.enhancePoints() > 0) {
-                Holder<Enchantment> targetEnhance = getEnhancementEnchantment(armorData.enhanceType());
-
-                if (targetEnhance != null) {
-                    int enhancePerLevel = ElementalConfig.getStrengthPerLevel();
-                    int enhanceMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel));
-                    int level = Math.max(1, Math.min(enhanceMaxLevel, armorData.enhancePoints() / enhancePerLevel));
-                    forcedData.putString("enhance", armorData.enhanceType().getId());
-
-                    if (isTracked) {
-                        for (ElementType type : ElementType.values()) {
-                            if (type == ElementType.NONE) continue;
-                            Holder<Enchantment> e = getEnhancementEnchantment(type);
-                            if (e != null && e != targetEnhance && mutable.getLevel(e) > 0) {
-                                mutable.set(e, 0);
-                                changed = true;
-                            }
-                        }
-                        if (mutable.getLevel(targetEnhance) != level) {
-                            mutable.set(targetEnhance, level);
-                            changed = true;
-                        }
-                    } else {
-                        boolean hasEnhance = false;
-                        for (ElementType type : ElementType.values()) {
-                            if (type == ElementType.NONE) continue;
-                            Holder<Enchantment> e = getEnhancementEnchantment(type);
-                            if (e != null && mutable.getLevel(e) > 0) {
-                                hasEnhance = true;
-                                break;
-                            }
-                        }
-                        if (!hasEnhance) {
-                            mutable.set(targetEnhance, level);
-                            changed = true;
-                        }
-                    }
-                }
+        if (desired.contains("enhance") && enhanceLevel > 0) {
+            ElementType type = ElementType.fromId(desired.getStringOr("enhance", ""));
+            Holder<Enchantment> targetEnhance = getEnhancementEnchantment(type);
+            if (targetEnhance != null && !hasElementalEnchant(mutable, false)) {
+                mutable.set(targetEnhance, enhanceLevel);
+                changed = true;
             }
+        }
 
-            if (armorData.resistType() != null && armorData.resistPoints() > 0) {
-                Holder<Enchantment> targetResist = getResistanceEnchantment(armorData.resistType());
-
-                if (targetResist != null) {
-                    int resistPerLevel = ElementalConfig.getResistPerLevel();
-                    int resistMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / resistPerLevel));
-                    int level = Math.max(1, Math.min(resistMaxLevel, armorData.resistPoints() / resistPerLevel));
-                    forcedData.putString("resist", armorData.resistType().getId());
-
-                    if (isTracked) {
-                        for (ElementType type : ElementType.values()) {
-                            if (type == ElementType.NONE) continue;
-                            Holder<Enchantment> e = getResistanceEnchantment(type);
-                            if (e != null && e != targetResist && mutable.getLevel(e) > 0) {
-                                mutable.set(e, 0);
-                                changed = true;
-                            }
-                        }
-                        if (mutable.getLevel(targetResist) != level) {
-                            mutable.set(targetResist, level);
-                            changed = true;
-                        }
-                    } else {
-                        boolean hasResist = false;
-                        for (ElementType type : ElementType.values()) {
-                            if (type == ElementType.NONE) continue;
-                            Holder<Enchantment> e = getResistanceEnchantment(type);
-                            if (e != null && mutable.getLevel(e) > 0) {
-                                hasResist = true;
-                                break;
-                            }
-                        }
-                        if (!hasResist) {
-                            mutable.set(targetResist, level);
-                            changed = true;
-                        }
-                    }
-                }
+        if (desired.contains("resist") && resistLevel > 0) {
+            ElementType type = ElementType.fromId(desired.getStringOr("resist", ""));
+            Holder<Enchantment> targetResist = getResistanceEnchantment(type);
+            if (targetResist != null && !hasElementalResistance(mutable)) {
+                mutable.set(targetResist, resistLevel);
+                changed = true;
             }
         }
 
@@ -198,7 +156,39 @@ public class InventoryAutoForceEvents {
             stack.set(componentType, mutable.toImmutable());
         }
 
-        writeForcedTag(stack, forcedData);
+        writeForcedTag(stack, desired);
+    }
+
+    private static int computeEnhanceLevel(int points) {
+        int perLevel = Math.max(1, ElementalConfig.getStrengthPerLevel());
+        int maxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / perLevel));
+        return Math.max(1, Math.min(maxLevel, points / perLevel));
+    }
+
+    private static boolean hasElementalEnchant(ItemEnchantments.Mutable mutable, boolean attack) {
+        for (ElementType type : ElementType.values()) {
+            if (type == ElementType.NONE) continue;
+            Holder<Enchantment> e = attack ? getAttackEnchantment(type) : getEnhancementEnchantment(type);
+            if (e != null && mutable.getLevel(e) > 0) return true;
+        }
+        return false;
+    }
+
+    private static boolean hasElementalResistance(ItemEnchantments.Mutable mutable) {
+        for (ElementType type : ElementType.values()) {
+            if (type == ElementType.NONE) continue;
+            Holder<Enchantment> e = getResistanceEnchantment(type);
+            if (e != null && mutable.getLevel(e) > 0) return true;
+        }
+        return false;
+    }
+
+    private static CompoundTag storedForcedData(ItemStack stack) {
+        CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+        if (customData == null) return new CompoundTag();
+        CompoundTag tag = customData.copyTag();
+        if (!tag.getBooleanOr(TAG_FORCED, false) || !tag.contains(TAG_FORCED_DATA)) return new CompoundTag();
+        return tag.getCompoundOrEmpty(TAG_FORCED_DATA);
     }
 
     private static void writeForcedTag(ItemStack stack, CompoundTag forcedData) {
@@ -230,7 +220,7 @@ public class InventoryAutoForceEvents {
         boolean changed = false;
 
         if (tag.contains(TAG_FORCED_DATA)) {
-            CompoundTag data = tag.getCompound(TAG_FORCED_DATA).orElse(new CompoundTag());
+            CompoundTag data = tag.getCompoundOrEmpty(TAG_FORCED_DATA);
 
             if (data.contains("attack")) {
                 ElementType type = ElementType.fromId(data.getStringOr("attack", ""));

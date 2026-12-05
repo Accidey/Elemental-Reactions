@@ -1,6 +1,5 @@
 package com.xulai.elementalcraft.enchantment;
 
-import com.xulai.elementalcraft.ElementalCraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +11,8 @@ import net.neoforged.neoforge.common.CommonHooks;
 import java.util.function.Supplier;
 
 public class ModEnchantments {
+
+    public static final String ENCHANTMENT_NAMESPACE = "elemental";
 
     public static final Supplier<Holder<Enchantment>> FIRE_STRIKE = holder("fire_strike");
     public static final Supplier<Holder<Enchantment>> NATURE_STRIKE = holder("nature_strike");
@@ -30,7 +31,7 @@ public class ModEnchantments {
 
     private static Supplier<Holder<Enchantment>> holder(String name) {
         ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT,
-                Identifier.fromNamespaceAndPath(ElementalCraft.MODID, name));
+                Identifier.fromNamespaceAndPath(ENCHANTMENT_NAMESPACE, name));
         return () -> vanilla(key);
     }
 
