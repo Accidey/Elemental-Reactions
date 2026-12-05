@@ -1,7 +1,6 @@
 package com.xulai.elementalcraft.enchantment;
 
 import com.google.common.collect.Multimap;
-import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.util.ElementType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -19,11 +18,10 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModEnchantments {
 
-
-
+    public static final String ENCHANTMENT_NAMESPACE = "elemental";
 
     public static final DeferredRegister<Enchantment> ENCHANTMENTS =
-            DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, ElementalCraft.MODID);
+            DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, ENCHANTMENT_NAMESPACE);
 
 
 

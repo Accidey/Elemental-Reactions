@@ -87,6 +87,7 @@ public class ElementalCraft {
 
         MinecraftForge.EVENT_BUS.register(TooltipEvents.class);
         MinecraftForge.EVENT_BUS.register(ModCommands.class);
+        MinecraftForge.EVENT_BUS.register(com.xulai.elementalcraft.event.ElementalEnchantmentHandler.class);
         MinecraftForge.EVENT_BUS.addListener(this::onAddReloadListeners);
     }
 
