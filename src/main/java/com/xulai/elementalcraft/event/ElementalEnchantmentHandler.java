@@ -3,11 +3,12 @@ package com.xulai.elementalcraft.event;
 import com.xulai.elementalcraft.config.ElementalConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
 import com.xulai.elementalcraft.util.ElementType;
+import com.xulai.elementalcraft.util.EnchantmentSanitizer;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
@@ -20,9 +21,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Predicate;
 
 public final class ElementalEnchantmentHandler {
-    private static final int MAX_ENCHANTMENT_LEVEL = 255;
 
     private ElementalEnchantmentHandler() {
     }
@@ -47,27 +48,37 @@ public final class ElementalEnchantmentHandler {
         if (base.isEmpty() || !EnchantmentHelper.canStoreEnchantments(base)) return;
         if (!addition.has(DataComponents.STORED_ENCHANTMENTS)) return;
 
-        DataComponentType<ItemEnchantments> componentType = EnchantmentHelper.getComponentType(base);
+        HolderLookup.RegistryLookup<Enchantment> lookup = EnchantmentSanitizer.lookup(event.getPlayer().registryAccess());
+        if (lookup == null) return;
+
+        ItemStack result = base.copy();
+        EnchantmentSanitizer.sanitize(result, lookup);
+        DataComponentType<ItemEnchantments> componentType = EnchantmentHelper.getComponentType(result);
         ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(
-                base.getOrDefault(componentType, ItemEnchantments.EMPTY));
+                EnchantmentHelper.getEnchantmentsForCrafting(result));
         ItemEnchantments added = EnchantmentHelper.getEnchantmentsForCrafting(addition);
 
         int cost = 1;
         boolean changed = false;
+        boolean applicable = false;
         for (var entry : added.entrySet()) {
-            Holder<Enchantment> holder = entry.getKey();
+            Holder<Enchantment> holder = EnchantmentSanitizer.toCurrent(entry.getKey(), lookup);
             if (!base.supportsEnchantment(holder)) continue;
+            applicable = true;
             int current = enchantments.getLevel(holder);
-            int level = entry.getIntValue();
-            level = current == level ? level + 1 : Math.max(level, current);
-            level = clampElementalLevel(holder, level);
+            int merged = entry.getIntValue();
+            merged = current == merged ? merged + 1 : Math.max(merged, current);
+            int level = EnchantmentSanitizer.capLevel(holder, merged);
+            if (level <= current) continue;
             enchantments.set(holder, level);
             cost += level;
             changed = true;
         }
-        if (!changed) return;
+        if (!changed) {
+            if (applicable) event.setCanceled(true);
+            return;
+        }
 
-        ItemStack result = base.copy();
         result.set(componentType, enchantments.toImmutable());
         String name = event.getName();
         if (name != null && !name.isBlank()) {
@@ -82,12 +93,12 @@ public final class ElementalEnchantmentHandler {
                                               CreativeModeTab.TabVisibility visibility,
                                               Collection<ItemStack> entries) {
         for (ItemStack stack : List.copyOf(entries)) {
-            if (isElementalStatBook(stack)) {
+            if (isManagedBook(stack)) {
                 event.remove(stack, visibility);
             }
         }
-        int enhanceLevel = configuredLevel(ElementalConfig.getStrengthPerLevel());
-        int resistLevel = configuredLevel(ElementalConfig.getResistPerLevel());
+        int enhanceLevel = EnchantmentSanitizer.maxLevel(ElementalConfig.getStrengthPerLevel());
+        int resistLevel = EnchantmentSanitizer.maxLevel(ElementalConfig.getResistPerLevel());
         for (ElementType type : ElementType.values()) {
             if (type == ElementType.NONE) continue;
             ItemStack enhanceBook = createBook(getEnhancementEnchantment(type), enhanceLevel);
@@ -95,27 +106,6 @@ public final class ElementalEnchantmentHandler {
             ItemStack resistBook = createBook(getResistanceEnchantment(type), resistLevel);
             if (!resistBook.isEmpty()) event.accept(resistBook, visibility);
         }
-    }
-
-    private static int configuredLevel(int perLevel) {
-        int cap = ElementalConfig.getMaxStatCap();
-        int level = Math.max(1, cap / Math.max(1, perLevel));
-        return Math.min(MAX_ENCHANTMENT_LEVEL, level);
-    }
-
-    private static int clampElementalLevel(Holder<Enchantment> holder, int level) {
-        ResourceLocation id = holder.unwrapKey().map(key -> key.location()).orElse(null);
-        if (id == null || !id.getNamespace().equals(ModEnchantments.ENCHANTMENT_NAMESPACE)) return level;
-        String path = id.getPath();
-        int max;
-        if (path.endsWith("_enhancement")) {
-            max = configuredLevel(ElementalConfig.getStrengthPerLevel());
-        } else if (path.endsWith("_resistance")) {
-            max = configuredLevel(ElementalConfig.getResistPerLevel());
-        } else {
-            return level;
-        }
-        return Math.max(1, Math.min(max, level));
     }
 
     private static ItemStack createBook(Holder<Enchantment> enchantment, int level) {
@@ -128,12 +118,19 @@ public final class ElementalEnchantmentHandler {
     }
 
     private static boolean isElementalStatBook(ItemStack stack) {
+        return bookMatches(stack, EnchantmentSanitizer::isStatEnchantment);
+    }
+
+    private static boolean isManagedBook(ItemStack stack) {
+        return bookMatches(stack, holder ->
+                EnchantmentSanitizer.isLegacy(holder) || EnchantmentSanitizer.isStatEnchantment(holder));
+    }
+
+    private static boolean bookMatches(ItemStack stack, Predicate<Holder<Enchantment>> filter) {
         if (!stack.is(Items.ENCHANTED_BOOK)) return false;
         ItemEnchantments enchantments = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         for (Holder<Enchantment> holder : enchantments.keySet()) {
-            ResourceLocation id = holder.unwrapKey().map(key -> key.location()).orElse(null);
-            if (id == null || !id.getNamespace().equals(ModEnchantments.ENCHANTMENT_NAMESPACE)) continue;
-            if (id.getPath().endsWith("_enhancement") || id.getPath().endsWith("_resistance")) return true;
+            if (filter.test(holder)) return true;
         }
         return false;
     }
