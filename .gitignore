@@ -41,3 +41,6 @@ repo/
 
 ### Third-party reference sources ###
 Jade-26.3-fabric/
+
+### CI workflow (not pushed) ###
+.github/workflows/build.yml
