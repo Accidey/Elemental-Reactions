@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
@@ -87,11 +88,14 @@ public final class EnchantmentSanitizer {
     }
 
     public static boolean sanitizeContainer(Container container, HolderLookup.RegistryLookup<Enchantment> lookup) {
+        if (container instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) return false;
         boolean changed = false;
-        for (int i = 0; i < container.getContainerSize(); i++) {
+        int size = container.getContainerSize();
+        for (int i = 0; i < size; i++) {
             ItemStack stack = container.getItem(i);
+            if (stack.isEmpty()) continue;
             if (!sanitize(stack, lookup)) continue;
-            if (container.getItem(i) != stack) container.setItem(i, stack);
+            container.setItem(i, stack);
             changed = true;
         }
         return changed;

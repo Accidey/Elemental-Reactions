@@ -19,7 +19,6 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -29,11 +28,8 @@ public final class ElementalEnchantmentHandler {
     }
 
     public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            replaceElementalBooks(event, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY, event.getParentEntries());
-        } else if (event.getTabKey() == CreativeModeTabs.SEARCH) {
-            replaceElementalBooks(event, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY, event.getSearchEntries());
-        }
+        if (event.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+        replaceElementalBooks(event);
     }
 
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
@@ -90,12 +86,15 @@ public final class ElementalEnchantmentHandler {
         event.setMaterialCost(1);
     }
 
-    private static void replaceElementalBooks(BuildCreativeModeTabContentsEvent event,
-                                              CreativeModeTab.TabVisibility visibility,
-                                              Collection<ItemStack> entries) {
-        for (ItemStack stack : List.copyOf(entries)) {
+    private static void replaceElementalBooks(BuildCreativeModeTabContentsEvent event) {
+        for (ItemStack stack : List.copyOf(event.getParentEntries())) {
             if (isManagedBook(stack)) {
-                event.remove(stack, visibility);
+                event.remove(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            }
+        }
+        for (ItemStack stack : List.copyOf(event.getSearchEntries())) {
+            if (isManagedBook(stack)) {
+                event.remove(stack, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
             }
         }
         int enhanceLevel = EnchantmentSanitizer.maxLevel(ElementalConfig.getStrengthPerLevel());
@@ -103,9 +102,9 @@ public final class ElementalEnchantmentHandler {
         for (ElementType type : ElementType.values()) {
             if (type == ElementType.NONE) continue;
             ItemStack enhanceBook = createBook(getEnhancementEnchantment(type), enhanceLevel);
-            if (!enhanceBook.isEmpty()) event.accept(enhanceBook, visibility);
+            if (!enhanceBook.isEmpty()) event.accept(enhanceBook);
             ItemStack resistBook = createBook(getResistanceEnchantment(type), resistLevel);
-            if (!resistBook.isEmpty()) event.accept(resistBook, visibility);
+            if (!resistBook.isEmpty()) event.accept(resistBook);
         }
     }
 
