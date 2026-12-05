@@ -4,6 +4,8 @@ import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.config.ElementalConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
 import com.xulai.elementalcraft.util.ElementType;
+import com.xulai.elementalcraft.util.ElementUtils;
+import com.xulai.elementalcraft.util.EnchantmentSanitizer;
 import com.xulai.elementalcraft.util.ForcedItemHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -34,6 +36,7 @@ public class InventoryAutoForceEvents {
 
         if (player.tickCount % 100 != 0) return;
 
+        EnchantmentSanitizer.sanitizePlayer(player);
         processList(player.getInventory().items, player);
         processList(player.getInventory().armor, player);
         processList(player.getInventory().offhand, player);
@@ -76,12 +79,19 @@ public class InventoryAutoForceEvents {
 
         if (weaponData != null && weaponData.attackType() != null && weaponData.attackType() != ElementType.NONE) {
             desired.putString("attack", weaponData.attackType().getId());
+            if (weaponData.enhancePoints() > 0) {
+                ElementType enhanceElement = ElementUtils.getAttackElement(stack);
+                if (enhanceElement == ElementType.NONE) {
+                    enhanceElement = weaponData.attackType();
+                }
+                desired.putString("enhance", enhanceElement.getId());
+                enhanceLevel = computeEnhanceLevel(weaponData.enhancePoints());
+                desired.putInt("enhanceLevel", enhanceLevel);
+            }
         }
         if (armorData != null && armorData.enhanceType() != null && armorData.enhancePoints() > 0) {
             desired.putString("enhance", armorData.enhanceType().getId());
-            int enhancePerLevel = ElementalConfig.getStrengthPerLevel();
-            int enhanceMaxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / enhancePerLevel));
-            enhanceLevel = Math.max(1, Math.min(enhanceMaxLevel, armorData.enhancePoints() / enhancePerLevel));
+            enhanceLevel = computeEnhanceLevel(armorData.enhancePoints());
             desired.putInt("enhanceLevel", enhanceLevel);
         }
         if (armorData != null && armorData.resistType() != null && armorData.resistPoints() > 0) {
@@ -134,6 +144,12 @@ public class InventoryAutoForceEvents {
         }
 
         writeForcedTag(stack, desired);
+    }
+
+    private static int computeEnhanceLevel(int points) {
+        int perLevel = ElementalConfig.getStrengthPerLevel();
+        int maxLevel = Math.min(255, Math.max(1, ElementalConfig.getMaxStatCap() / perLevel));
+        return Math.max(1, Math.min(maxLevel, points / perLevel));
     }
 
     private static boolean hasElementalEnchant(ItemEnchantments.Mutable mutable, boolean attack) {

@@ -14,7 +14,9 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class ForcedItemHelper {
 
-    private static final Map<Item, WeaponData> WEAPON_CACHE = new ConcurrentHashMap<>();
+    private static final Map<Item, WeaponTemplate> WEAPON_CACHE = new ConcurrentHashMap<>();
+
+    private static final Map<Item, WeaponData> WEAPON_ROLLED_CACHE = new ConcurrentHashMap<>();
 
     private static final Map<Item, ArmorTemplate> ARMOR_CACHE = new ConcurrentHashMap<>();
 
@@ -28,15 +30,18 @@ public final class ForcedItemHelper {
 
     public static void clearCache() {
         WEAPON_CACHE.clear();
+        WEAPON_ROLLED_CACHE.clear();
         ARMOR_CACHE.clear();
         ARMOR_ROLLED_CACHE.clear();
         weaponsParsed = false;
         armorParsed = false;
     }
 
-    public record WeaponData(ElementType attackType) {}
+    public record WeaponData(ElementType attackType, int enhancePoints) {}
 
     public record ArmorData(ElementType enhanceType, int enhancePoints, ElementType resistType, int resistPoints) {}
+
+    private record WeaponTemplate(ElementType attackType, RangeValue enhanceRange) {}
 
     private record ArmorTemplate(ElementType enhanceType, RangeValue enhanceRange, ElementType resistType, RangeValue resistRange) {}
 
@@ -51,7 +56,16 @@ public final class ForcedItemHelper {
         if (!weaponsParsed) {
             parseWeapons();
         }
-        return WEAPON_CACHE.get(item);
+
+        WeaponTemplate template = WEAPON_CACHE.get(item);
+        if (template == null) return null;
+
+        WeaponData rolled = WEAPON_ROLLED_CACHE.get(item);
+        if (rolled == null) {
+            rolled = new WeaponData(template.attackType(), template.enhanceRange().roll());
+            WEAPON_ROLLED_CACHE.put(item, rolled);
+        }
+        return rolled;
     }
 
     public static ArmorData getForcedArmor(Item item) {
@@ -85,7 +99,11 @@ public final class ForcedItemHelper {
                     ElementalCraft.LOGGER.warn("[ElementalCraft] Invalid attack element in forced weapon entry: {}", line);
                     continue;
                 }
-                WEAPON_CACHE.put(item, new WeaponData(attack));
+
+                RangeValue enhanceRange = parts.length >= 3
+                        ? parsePointsRange(parts[2])
+                        : new RangeValue(0, 0, true);
+                WEAPON_CACHE.put(item, new WeaponTemplate(attack, enhanceRange));
             } catch (Exception e) {
                 ElementalCraft.LOGGER.warn("[ElementalCraft] Failed to parse forced weapon entry: {}", line, e);
             }

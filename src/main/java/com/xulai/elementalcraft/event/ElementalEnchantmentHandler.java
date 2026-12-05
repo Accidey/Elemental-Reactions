@@ -1,6 +1,5 @@
 package com.xulai.elementalcraft.event;
 
-import com.xulai.elementalcraft.ElementalCraft;
 import com.xulai.elementalcraft.config.ElementalConfig;
 import com.xulai.elementalcraft.enchantment.ModEnchantments;
 import com.xulai.elementalcraft.util.ElementType;
@@ -106,7 +105,7 @@ public final class ElementalEnchantmentHandler {
 
     private static int clampElementalLevel(Holder<Enchantment> holder, int level) {
         ResourceLocation id = holder.unwrapKey().map(key -> key.location()).orElse(null);
-        if (id == null || !id.getNamespace().equals(ElementalCraft.MODID)) return level;
+        if (id == null || !id.getNamespace().equals(ModEnchantments.ENCHANTMENT_NAMESPACE)) return level;
         String path = id.getPath();
         int max;
         if (path.endsWith("_enhancement")) {
@@ -133,7 +132,7 @@ public final class ElementalEnchantmentHandler {
         ItemEnchantments enchantments = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         for (Holder<Enchantment> holder : enchantments.keySet()) {
             ResourceLocation id = holder.unwrapKey().map(key -> key.location()).orElse(null);
-            if (id == null || !id.getNamespace().equals(ElementalCraft.MODID)) continue;
+            if (id == null || !id.getNamespace().equals(ModEnchantments.ENCHANTMENT_NAMESPACE)) continue;
             if (id.getPath().endsWith("_enhancement") || id.getPath().endsWith("_resistance")) return true;
         }
         return false;

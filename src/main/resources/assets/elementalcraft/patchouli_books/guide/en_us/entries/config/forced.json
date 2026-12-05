@@ -15,6 +15,11 @@
     },
     {
       "type": "patchouli:text",
+      "title": "forced_weapons · Matching enhancement (experimental)",
+      "text": "Append a third field, enhancement points, to a weapon entry.$(br2)$(thing)\"modid:item_id,element,enh_points\"$()$(br2)Example:$(br2)$(thing)\"minecraft:netherite_sword,fire,200\"$()$(br2)Besides its Aspect, the weapon gains $(l)same-element enhancement$(): it follows the weapon's actual attack element, uses armour's level conversion and per-piece cap, and adds to the armour you wear, even when that armour is already at its cap.$(br2)Leave the field empty to add the attack attribute only."
+    },
+    {
+      "type": "patchouli:text",
       "title": "forced_armor",
       "text": "In the same file:$(br2)$(thing)\"modid:item_id,enh_element,enh_points,res_element,res_points\"$()$(br2)Example:$(br2)$(thing)\"minecraft:iron_chestplate,frost,50,fire,25\"$()$(br2)Points may be a single number or a range such as $(thing)20-60$(); ranges are rolled from the tier weights in the common config.$(br2)The enchantment level an item actually receives is derived from the config: level = points ÷ points-per-level, capped at $(thing)max_stat_cap ÷ points-per-level$() per piece. Under defaults that is $(thing)level V$(); raising $(thing)max_stat_cap$() or the per-level points relaxes the cap."
     },

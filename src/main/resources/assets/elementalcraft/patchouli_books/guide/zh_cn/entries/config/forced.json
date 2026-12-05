@@ -15,6 +15,11 @@
     },
     {
       "type": "patchouli:text",
+      "title": "forced_weapons · 同属性强化（实验性）",
+      "text": "实验性功能：在武器条目末尾追加第三个字段——强化点数。$(br2)$(thing)\"模组:物品ID,元素,强化点数\"$()$(br2)例如：$(br2)$(thing)\"minecraft:netherite_sword,fire,200\"$()$(br2)武器在属性攻击之外还会获得$(l)同属性强化$()：属性跟随武器实际的攻击属性，等级换算与单件上限和护甲相同，并与玩家自身护甲的强化相加，护甲点数已满时同样生效。$(br2)不填点数时只添加属性攻击。"
+    },
+    {
+      "type": "patchouli:text",
       "title": "forced_armor",
       "text": "同一个文件中：$(br2)$(thing)\"模组:物品ID,强化元素,强化点数,抗性元素,抗性点数\"$()$(br2)例如：$(br2)$(thing)\"minecraft:iron_chestplate,frost,50,fire,25\"$()$(br2)点数可以是单个数字或区间，例如 $(thing)20-60$()；区间会按主配置中的分档权重抽取。$(br2)物品实际获得的附魔等级由配置推导：等级 = 点数 ÷ 每级点数，单件上限 = $(thing)max_stat_cap ÷ 每级点数$()。默认配置下即 $(thing)V 级$()；调高 $(thing)max_stat_cap$() 或每级点数可放宽上限。"
     },

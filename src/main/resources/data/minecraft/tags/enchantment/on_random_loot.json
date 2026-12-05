@@ -1,8 +1,8 @@
 {
   "values": [
-    "elementalcraft:fire_strike",
-    "elementalcraft:frost_strike",
-    "elementalcraft:thunder_strike",
-    "elementalcraft:nature_strike"
+    "elemental:fire_strike",
+    "elemental:frost_strike",
+    "elemental:thunder_strike",
+    "elemental:nature_strike"
   ]
 }

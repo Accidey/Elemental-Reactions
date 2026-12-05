@@ -1,16 +1,16 @@
 {
   "values": [
-    "elementalcraft:fire_strike",
-    "elementalcraft:frost_strike",
-    "elementalcraft:thunder_strike",
-    "elementalcraft:nature_strike",
-    "elementalcraft:fire_enhancement",
-    "elementalcraft:frost_enhancement",
-    "elementalcraft:thunder_enhancement",
-    "elementalcraft:nature_enhancement",
-    "elementalcraft:fire_resistance",
-    "elementalcraft:frost_resistance",
-    "elementalcraft:thunder_resistance",
-    "elementalcraft:nature_resistance"
+    "elemental:fire_strike",
+    "elemental:frost_strike",
+    "elemental:thunder_strike",
+    "elemental:nature_strike",
+    "elemental:fire_enhancement",
+    "elemental:frost_enhancement",
+    "elemental:thunder_enhancement",
+    "elemental:nature_enhancement",
+    "elemental:fire_resistance",
+    "elemental:frost_resistance",
+    "elemental:thunder_resistance",
+    "elemental:nature_resistance"
   ]
 }

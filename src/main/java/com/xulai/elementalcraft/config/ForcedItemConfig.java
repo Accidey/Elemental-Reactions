@@ -24,17 +24,33 @@ public final class ForcedItemConfig {
                 .push("forced_weapons");
 
         FORCED_WEAPONS = builder
-                .comment("",
-                        "【Forced Weapon Attack Attributes】",
-                        "【强制武器攻击属性】",
-                        "Format: \"ItemID,AttributeID\"",
-                        "格式：\"物品ID,属性ID\"",
-                        "Attribute IDs: fire / frost / thunder / nature",
+                .comment(
+                        "强制武器攻击属性",
+                        "Forced weapon attack attributes",
+                        "格式：\"物品ID,属性ID[,强化点数]\"。",
+                        "第三段可选（实验性功能）：填写后，该武器在攻击属性之外还会获得同属性强化，",
+                        "强化属性跟随武器实际的攻击属性，等级换算与单件上限和 forced_armor 相同，护甲点数已满时依然叠加。",
+                        "不填写时只添加攻击属性，行为与之前一致。",
+                        "点数支持固定值或范围（如 100 或 50-200），范围结果按四个 chance_* 档位掷取，再四舍五入到 5 的倍数。",
                         "属性ID：fire / frost / thunder / nature",
-                        "Examples / 示例：",
-                        "  \"minecraft:diamond_sword,fire\"        # All Diamond Swords force Fire Attack / 所有钻石剑强制赤焰攻击",
-                        "  \"modid:legendary_sword,thunder\"       # Modded Legendary Sword forces Thunder Attack / 魔改神剑强制雷霆攻击",
-                        "  \"minecraft:netherite_axe,frost\"       # Netherite Axe forces Frost Attack / 下界合金斧强制冰霜攻击")
+                        "示例：",
+                        "  \"minecraft:diamond_sword,fire\"            # 所有钻石剑强制赤焰攻击",
+                        "  \"minecraft:netherite_sword,fire,200\"      # 下界合金剑：赤焰攻击 + 赤焰强化 200 点",
+                        "  \"modid:legendary_sword,thunder,50-200\"    # 魔改神剑：雷霆攻击 + 雷霆强化 50~200 点随机",
+                        "  \"minecraft:netherite_axe,frost\"           # 下界合金斧强制冰霜攻击",
+                        "Format: \"ItemID,AttackID[,EnhancePoints]\".",
+                        "The third field is optional (experimental): when set, the weapon also gains an enhancement of the same element.",
+                        "The enhancement follows the weapon's actual attack element; level conversion and the per-piece cap match forced_armor,",
+                        "and it still stacks on top of armor that is already at the cap.",
+                        "Leave it empty to add the attack attribute only (previous behaviour).",
+                        "Points support fixed values or ranges (e.g., 100 or 50-200); ranges are rolled from the four chance_* buckets, then rounded to the nearest 5.",
+                        "Element IDs: fire / frost / thunder / nature",
+                        "Examples:",
+                        "  \"minecraft:diamond_sword,fire\"            # All Diamond Swords force Fire Attack",
+                        "  \"minecraft:netherite_sword,fire,200\"      # Netherite Sword: Fire Attack + Fire Enhancement 200 pts",
+                        "  \"modid:legendary_sword,thunder,50-200\"    # Modded Legendary Sword: Thunder Attack + Thunder Enhancement 50-200 pts",
+                        "  \"minecraft:netherite_axe,frost\"           # Netherite Axe forces Frost Attack",
+                        "Default: [] / 默认：[]")
                 .defineListAllowEmpty("forced_weapons", List.of(), obj -> obj instanceof String);
 
         builder.pop();
